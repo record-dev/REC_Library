@@ -1,5 +1,5 @@
 
----@class REC_Library.Shared.Validator
+---@class RecLib.Shared.Validator
 local Validator = {}
 
 ---Verify if it is empty

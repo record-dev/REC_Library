@@ -1,11 +1,11 @@
 
----@class REC_Library.Server.Class.Manager.ServerManagerConfigBuilder
----@field playerManager? REC_Library.Server.Class.Manager.PlayerManager
----@field entityManager? REC_Library.Server.Class.Manager.EntityManager
----@field ownershipManager? REC_Library.Server.Class.Manager.OwnershipManager
----@field zoneManager? REC_Library.Server.Class.Manager.ZoneManager
----@field sequenceManager? REC_Library.Server.Class.Manager.SequenceManager
----@field onInit? fun( self: REC_Library.Server.Class.Manager.ServerManager, ...): boolean
+---@class RecLib.Server.Class.Manager.ServerManagerConfigBuilder
+---@field playerManager? RecLib.Server.Class.Manager.PlayerManager
+---@field entityManager? RecLib.Server.Class.Manager.EntityManager
+---@field ownershipManager? RecLib.Server.Class.Manager.OwnershipManager
+---@field zoneManager? RecLib.Server.Class.Manager.ZoneManager
+---@field sequenceManager? RecLib.Server.Class.Manager.SequenceManager
+---@field onInit? fun( self: RecLib.Server.Class.Manager.ServerManager, ...): boolean
 local ServerManagerConfigBuilder = {}
 ServerManagerConfigBuilder.__index = ServerManagerConfigBuilder
 
@@ -17,7 +17,7 @@ function ServerManagerConfigBuilder:new()
 end
 
 ---Setter chain method
----@param onInit fun(self: REC_Library.Server.Class.Manager.ServerManager, ...): boolean callback function
+---@param onInit fun(self: RecLib.Server.Class.Manager.ServerManager, ...): boolean callback function
 ---@return self chain method
 function ServerManagerConfigBuilder:setOnInit(onInit)
     if onInit == nil then return self end
@@ -27,7 +27,7 @@ function ServerManagerConfigBuilder:setOnInit(onInit)
 end
 
 ---PlayerManager registration
----@param playerManager REC_Library.Server.Class.Manager.PlayerManager|nil
+---@param playerManager RecLib.Server.Class.Manager.PlayerManager|nil
 ---@return self
 function ServerManagerConfigBuilder:setPlayerManager(playerManager)
     if playerManager == nil then return self end
@@ -37,7 +37,7 @@ function ServerManagerConfigBuilder:setPlayerManager(playerManager)
 end
 
 ---Storing EntityManager instance
----@param entityManager REC_Library.Server.Class.Manager.EntityManager
+---@param entityManager RecLib.Server.Class.Manager.EntityManager
 ---@return self
 function ServerManagerConfigBuilder:setEntityManager(entityManager)
     if entityManager == nil then return self end
@@ -46,7 +46,7 @@ function ServerManagerConfigBuilder:setEntityManager(entityManager)
 end
 
 ---Ownership instance storage
----@param ownershipManager REC_Library.Server.Class.Manager.OwnershipManager|nil
+---@param ownershipManager RecLib.Server.Class.Manager.OwnershipManager|nil
 ---@return self
 function ServerManagerConfigBuilder:setOwnershipManager(ownershipManager)
     if ownershipManager == nil then return self end
@@ -55,7 +55,7 @@ function ServerManagerConfigBuilder:setOwnershipManager(ownershipManager)
 end
 
 ---ConfigBuilder for ZoneManager instantiation
----@param zoneManager REC_Library.Server.Class.Manager.ZoneManager
+---@param zoneManager RecLib.Server.Class.Manager.ZoneManager
 function ServerManagerConfigBuilder:setZoneManager(zoneManager)
     if zoneManager == nil then return self end
     self.zoneManager = zoneManager
@@ -63,7 +63,7 @@ function ServerManagerConfigBuilder:setZoneManager(zoneManager)
 end
 
 ---Storing sequence instances
----@param sequenceManager REC_Library.Server.Class.Manager.SequenceManager
+---@param sequenceManager RecLib.Server.Class.Manager.SequenceManager
 ---@return self
 function ServerManagerConfigBuilder:setSequenceManager(sequenceManager)
     if sequenceManager == nil then return self end

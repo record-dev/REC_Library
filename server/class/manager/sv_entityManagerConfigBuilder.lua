@@ -1,6 +1,6 @@
 
----@class REC_Library.Server.Class.Manager.EntityManagerConfigBuilder
----@field entitiesByUniqueId table<string, REC_Library.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>
+---@class RecLib.Server.Class.Manager.EntityManagerConfigBuilder
+---@field entitiesByUniqueId table<string, RecLib.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>
 ---@field entitiesByZone table<string, table<string, string>>
 local EntityManagerConfigBuilder = {}
 EntityManagerConfigBuilder.__index = EntityManagerConfigBuilder
@@ -24,9 +24,9 @@ function EntityManagerConfigBuilder:build()
 end
 
 
----@class REC_Library.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId
----@field syncType REC_Library.Shared.Enums.EntitySyncType Sync type
----@field entityInstance? REC_Library.Server.Class.Object.Object|REC_Library.Server.Class.Ped.Ped|REC_Library.Server.Class.Vehicle.Vehicle Entity instance
+---@class RecLib.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId
+---@field syncType RecLib.Shared.Enums.EntitySyncType Sync type
+---@field entityInstance? RecLib.Server.Class.Object.Object|RecLib.Server.Class.Ped.Ped|RecLib.Server.Class.Vehicle.Vehicle Entity instance
 ---@field netId? integer NetId
 ---@field creatorId? integer Creator (for network generation)
 ---@field zoneName? string Zone name

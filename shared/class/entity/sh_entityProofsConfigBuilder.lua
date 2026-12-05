@@ -1,5 +1,5 @@
 
----@class REC_Library.Shared.Class.Entity.EntityProofsConfig
+---@class RecLib.Shared.Class.Entity.EntityProofsConfig
 ---@field bullet boolean
 ---@field fire boolean
 ---@field explosion boolean
@@ -9,7 +9,7 @@
 ---@field headshot boolean
 ---@field water boolean
 
----@class REC_Library.Shared.Class.Entity.EntityProofsConfigBuilder: REC_Library.Shared.Class.Entity.EntityProofsConfig
+---@class RecLib.Shared.Class.Entity.EntityProofsConfigBuilder: RecLib.Shared.Class.Entity.EntityProofsConfig
 local EntityProofsConfigBuilder = {}
 EntityProofsConfigBuilder.__index = EntityProofsConfigBuilder
 

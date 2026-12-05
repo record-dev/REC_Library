@@ -1,18 +1,18 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
-local Camera = require "@REC_Library.client.class.camera.cl_camera"
+local Camera = require "@rec_lib.client.class.camera.cl_camera"
 
----@class REC_Library.Client.Class.Camera.CameraManagerConfig
+---@class RecLib.Client.Class.Camera.CameraManagerConfig
 ---@field currentCameraIndex integer
----@field cameras table<integer, REC_Library.Client.Class.Camera.CameraManagerConfig.Camera>
+---@field cameras table<integer, RecLib.Client.Class.Camera.CameraManagerConfig.Camera>
 ---@field centerPosition vector3
 ---@field radius number
 ---@field isSetuped boolean
 ---@field isActive boolean
 
----@class REC_Library.Client.Class.Camera.CameraManagerConfigBuilder: REC_Library.Client.Class.Camera.CameraManagerConfig
+---@class RecLib.Client.Class.Camera.CameraManagerConfigBuilder: RecLib.Client.Class.Camera.CameraManagerConfig
 local CameraManagerConfigBuilder = {}
 CameraManagerConfigBuilder.__index = CameraManagerConfigBuilder
 
@@ -46,8 +46,8 @@ function CameraManagerConfigBuilder:new(centerPosition, radius)
 end
 
 ---Camera coordinate settings
----@param cameraConfigBuilder REC_Library.Client.Class.Camera.CameraConfigBuilder
----@param callbacks? REC_Library.Client.Class.Camera.CameraManagerConfig.Camera.Callbacks
+---@param cameraConfigBuilder RecLib.Client.Class.Camera.CameraConfigBuilder
+---@param callbacks? RecLib.Client.Class.Camera.CameraManagerConfig.Camera.Callbacks
 ---@return self
 function CameraManagerConfigBuilder:setCamera(cameraConfigBuilder, callbacks)
 
@@ -66,12 +66,12 @@ function CameraManagerConfigBuilder:setCamera(cameraConfigBuilder, callbacks)
 end
 
 
----@class REC_Library.Client.Class.Camera.CameraManagerConfig.Camera
----@field instance REC_Library.Client.Class.Camera.Camera
----@field callbacks REC_Library.Client.Class.Camera.CameraManagerConfig.Camera.Callbacks
+---@class RecLib.Client.Class.Camera.CameraManagerConfig.Camera
+---@field instance RecLib.Client.Class.Camera.Camera
+---@field callbacks RecLib.Client.Class.Camera.CameraManagerConfig.Camera.Callbacks
 
----@class REC_Library.Client.Class.Camera.CameraManagerConfig.Camera.Callbacks
----@field onSwitch? fun(self: REC_Library.Client.Class.Camera.CameraManager)
----@field onSwitching? fun(self: REC_Library.Client.Class.Camera.CameraManager)
+---@class RecLib.Client.Class.Camera.CameraManagerConfig.Camera.Callbacks
+---@field onSwitch? fun(self: RecLib.Client.Class.Camera.CameraManager)
+---@field onSwitching? fun(self: RecLib.Client.Class.Camera.CameraManager)
 
 return CameraManagerConfigBuilder

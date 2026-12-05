@@ -5,36 +5,36 @@
 ---     The NUI owns the timer, Lua only remembers what is up so isHelpTextOpen and a NUI reboot work.
 ---]]
 
----@type REC_Library.Shared.Config
-local shCfg = require "@REC_Library.shared.sh_config"
+---@type RecLib.Shared.Config
+local shCfg = require "@rec_lib.shared.sh_config"
 local helpTextCfg = shCfg.ui.helpText
 
----@type REC_Library.Shared.Enums
-local shEnums = require "@REC_Library.shared.sh_enums"
+---@type RecLib.Shared.Enums
+local shEnums = require "@rec_lib.shared.sh_enums"
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@type REC_Library.Client.UI.Nui
-local nui = require "@REC_Library.client.ui.cl_nui"
+---@type RecLib.Client.UI.Nui
+local nui = require "@rec_lib.client.ui.cl_nui"
 
----@type REC_Library.Client.UI.Text
-local text = require "@REC_Library.client.ui.cl_text"
+---@type RecLib.Client.UI.Text
+local text = require "@rec_lib.client.ui.cl_text"
 
----@class REC_Library.Lib.HelpText.Data
+---@class RecLib.Lib.HelpText.Data
 ---@field text string|string[] one string per line, "~INPUT_CONTEXT~" tokens become keycaps, "[E]" too, ~y~ ~s~ ~n~ colour codes are drawn
 ---@field icon? string font awesome class
 ---@field color? string icon and keycap colour (defaults to config.ui.helpText.color)
----@field position? REC_Library.Shared.Enums.HelpTextPosition
+---@field position? RecLib.Shared.Enums.HelpTextPosition
 ---@field duration? integer ms, nil or 0 keeps it until lib.hideHelpText
 ---@field id? string same id updates the help text in place
 
----@class REC_Library.Lib.HelpText.Entry
+---@class RecLib.Lib.HelpText.Entry
 ---@field id string
 ---@field text string
 ---@field icon string|nil
 ---@field color string
----@field position REC_Library.Shared.Enums.HelpTextPosition
+---@field position RecLib.Shared.Enums.HelpTextPosition
 ---@field duration integer 0 stays until hidden
 
 ---@type table<string, true>
@@ -46,7 +46,7 @@ local validPositions = (function ()
     return positions
 end)()
 
----@type { entry: REC_Library.Lib.HelpText.Entry, expiresAt: integer|nil }|nil
+---@type { entry: RecLib.Lib.HelpText.Entry, expiresAt: integer|nil }|nil
 local current = nil
 
 ---[[
@@ -66,8 +66,8 @@ end
 ---[[
 ---     shape the data into what the NUI expects
 ---]]
----@param data REC_Library.Lib.HelpText.Data
----@return REC_Library.Lib.HelpText.Entry|nil
+---@param data RecLib.Lib.HelpText.Data
+---@return RecLib.Lib.HelpText.Entry|nil
 local function build(data)
 
     assert(type(data) == "table", "data must be a table")
@@ -93,7 +93,7 @@ end
 ---[[
 ---     show a help text (replaces the one on screen)
 ---]]
----@param data REC_Library.Lib.HelpText.Data
+---@param data RecLib.Lib.HelpText.Data
 ---@return string|nil id
 function lib.showHelpText(data)
 
@@ -175,8 +175,8 @@ nui:onReady(function ()
     nui:send("helpText", text:remaining(current.entry, current.expiresAt))
 end)
 
-RegisterNetEvent("REC_Library:showHelpText", lib.showHelpText)
-RegisterNetEvent("REC_Library:hideHelpText", lib.hideHelpText)
+RegisterNetEvent("rec_lib:showHelpText", lib.showHelpText)
+RegisterNetEvent("rec_lib:hideHelpText", lib.hideHelpText)
 
 exports("showHelpText", lib.showHelpText)
 exports("hideHelpText", lib.hideHelpText)

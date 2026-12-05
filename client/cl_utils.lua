@@ -1,8 +1,8 @@
 
----@type REC_Library.Shared.Config
-local shCfg = require "@REC_Library.shared.sh_config"
+---@type RecLib.Shared.Config
+local shCfg = require "@rec_lib.shared.sh_config"
 
----@class REC_Library.Client.Utils
+---@class RecLib.Client.Utils
 local utils = {}
 
 ---@param ... any

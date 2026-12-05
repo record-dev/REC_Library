@@ -1,17 +1,17 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
 
----@type REC_Library.Client.Functions
-local clientFunctions = require "@REC_Library.client.cl_functions"
+---@type RecLib.Client.Functions
+local clientFunctions = require "@rec_lib.client.cl_functions"
 
----@class REC_Library.Client.Class.Ped.Ped
----@field info REC_Library.Shared.Class.Ped.PedConfigBuilder
+---@class RecLib.Client.Class.Ped.Ped
+---@field info RecLib.Shared.Class.Ped.PedConfigBuilder
 local Ped = {}
 Ped.__index = Ped
 
----@param config REC_Library.Shared.Class.Ped.PedConfigBuilder
+---@param config RecLib.Shared.Class.Ped.PedConfigBuilder
 ---@return self Ped
 function Ped:new(config)
     local instance = setmetatable({}, self)
@@ -47,7 +47,7 @@ function Ped:newFromNetId(netId)
         return
     end
 
-    ---@type REC_Library.Shared.Class.Ped.PedConfigBuilder
+    ---@type RecLib.Shared.Class.Ped.PedConfigBuilder
     local config = {
         handle = handle,
         netId = netId,
@@ -261,7 +261,7 @@ function Ped:setRelationshipGroup(relationshipGroup)
 end
 
 ---Grant interaction
----@param options? REC_Library.Client.Class.Target.OX.OXTargetConfigBuilder|REC_Library.Client.Class.Target.QB.QBTargetConfigBuilder If you want to overwrite existing targetOptions
+---@param options? RecLib.Client.Class.Target.OX.OXTargetConfigBuilder|RecLib.Client.Class.Target.QB.QBTargetConfigBuilder If you want to overwrite existing targetOptions
 ---@return boolean
 function Ped:addTarget(options)
     local info = self.info

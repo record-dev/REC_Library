@@ -6,7 +6,7 @@
 local command = lib._command
 
 ---@param commandName string | string[]
----@param properties? REC_Library.Lib.Command.Properties
+---@param properties? RecLib.Lib.Command.Properties
 ---@param cb fun(source: integer, args: table<string | integer, any>, raw: string)
 function lib.addCommand(commandName, properties, cb)
 

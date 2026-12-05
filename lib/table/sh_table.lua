@@ -3,7 +3,7 @@
 ---     table (shared)
 ---]]
 
----@class REC_Library.Lib.Table
+---@class RecLib.Lib.Table
 local tbl = {}
 
 ---@param source table

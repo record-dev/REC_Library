@@ -1,5 +1,5 @@
 
----@class REC_Library.Shared.Class.Zone.BoxZoneConfigBuilder
+---@class RecLib.Shared.Class.Zone.BoxZoneConfigBuilder
 ---@field coords vector3
 ---@field size? vector3
 ---@field rotation? number
@@ -7,7 +7,7 @@
 ---@field onExit? fun(...)
 ---@field inside? fun(...)
 ---@field debug? boolean
----@field debugColour REC_Library.Shared.RGBA
+---@field debugColour RecLib.Shared.RGBA
 local BoxZoneConfigBuilder = {}
 BoxZoneConfigBuilder.__index = BoxZoneConfigBuilder
 
@@ -43,7 +43,7 @@ function BoxZoneConfigBuilder:setRotation(rotation)
     self.rotation = rotation return self
 end
 
----@param onEnter fun(self: REC_Library.Shared.Zone.Self)|nil
+---@param onEnter fun(self: RecLib.Shared.Zone.Self)|nil
 ---@return self chain method
 function BoxZoneConfigBuilder:setOnEnter(onEnter)
     if onEnter == nil then return self end
@@ -51,7 +51,7 @@ function BoxZoneConfigBuilder:setOnEnter(onEnter)
     self.onEnter = onEnter return self
 end
 
----@param onExit fun(self: REC_Library.Shared.Zone.Self)|nil
+---@param onExit fun(self: RecLib.Shared.Zone.Self)|nil
 ---@return self chain method
 function BoxZoneConfigBuilder:setOnExit(onExit)
     if onExit == nil then return self end
@@ -59,7 +59,7 @@ function BoxZoneConfigBuilder:setOnExit(onExit)
     self.onExit = onExit return self
 end
 
----@param onInside fun(self: REC_Library.Shared.Zone.Self)|nil
+---@param onInside fun(self: RecLib.Shared.Zone.Self)|nil
 ---@return self chain method
 function BoxZoneConfigBuilder:setOnInside(onInside)
     if onInside == nil then return self end
@@ -76,7 +76,7 @@ function BoxZoneConfigBuilder:setDebug(debug)
 end
 
 ---Set Zone color when debug == true (RGBA)
----@param debugColour REC_Library.Shared.RGBA|nil
+---@param debugColour RecLib.Shared.RGBA|nil
 ---@return self chain method
 function BoxZoneConfigBuilder:setDebugColour(debugColour)
     if debugColour == nil then return self end

@@ -6,37 +6,37 @@
 ---     what changed so a caller may push the value from a tight loop.
 ---]]
 
----@type REC_Library.Shared.Config
-local shCfg = require "@REC_Library.shared.sh_config"
+---@type RecLib.Shared.Config
+local shCfg = require "@rec_lib.shared.sh_config"
 local gaugeCfg = shCfg.ui.gauge
 
----@type REC_Library.Shared.Enums
-local shEnums = require "@REC_Library.shared.sh_enums"
+---@type RecLib.Shared.Enums
+local shEnums = require "@rec_lib.shared.sh_enums"
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@type REC_Library.Client.UI.Nui
-local nui = require "@REC_Library.client.ui.cl_nui"
+---@type RecLib.Client.UI.Nui
+local nui = require "@rec_lib.client.ui.cl_nui"
 
----@type REC_Library.Client.UI.Text
-local text = require "@REC_Library.client.ui.cl_text"
+---@type RecLib.Client.UI.Text
+local text = require "@rec_lib.client.ui.cl_text"
 
----@class REC_Library.Lib.Gauge.Data
+---@class RecLib.Lib.Gauge.Data
 ---@field id? string same id updates the gauge in place, omitted ids are generated
 ---@field value? number 0 to max, default 0
 ---@field max? number default 1.0
 ---@field label? string text drawn above the bar
 ---@field icon? string font awesome class
 ---@field color? string fill colour (defaults to config.ui.gauge.color)
----@field position? REC_Library.Shared.Enums.HelpTextPosition
----@field shape? REC_Library.Lib.Gauge.Shape default "bar"
----@field variant? REC_Library.Lib.Gauge.Variant "card" (default) draws the themed box, "plain" only the bar and the wording like the native DrawRect meter
+---@field position? RecLib.Shared.Enums.HelpTextPosition
+---@field shape? RecLib.Lib.Gauge.Shape default "bar"
+---@field variant? RecLib.Lib.Gauge.Variant "card" (default) draws the themed box, "plain" only the bar and the wording like the native DrawRect meter
 ---@field width? string CSS width of a bar (defaults to config.ui.gauge.width)
 ---@field showValue? boolean draw the percentage next to the label
 ---@field hideWhenEmpty? boolean keep the gauge registered but off screen while the value is 0
 
----@class REC_Library.Lib.Gauge.Patch
+---@class RecLib.Lib.Gauge.Patch
 ---@field value? number
 ---@field max? number
 ---@field label? string
@@ -45,18 +45,18 @@ local text = require "@REC_Library.client.ui.cl_text"
 ---@field showValue? boolean
 ---@field hideWhenEmpty? boolean
 
----@alias REC_Library.Lib.Gauge.Shape "bar" | "ring"
----@alias REC_Library.Lib.Gauge.Variant "card" | "plain"
+---@alias RecLib.Lib.Gauge.Shape "bar" | "ring"
+---@alias RecLib.Lib.Gauge.Variant "card" | "plain"
 
----@class REC_Library.Lib.Gauge.Entry
+---@class RecLib.Lib.Gauge.Entry
 ---@field id string
 ---@field percent integer 0 to 100
 ---@field label string|nil
 ---@field icon string|nil
 ---@field color string
----@field position REC_Library.Shared.Enums.HelpTextPosition
----@field shape REC_Library.Lib.Gauge.Shape
----@field variant REC_Library.Lib.Gauge.Variant
+---@field position RecLib.Shared.Enums.HelpTextPosition
+---@field shape RecLib.Lib.Gauge.Shape
+---@field variant RecLib.Lib.Gauge.Variant
 ---@field width string|nil
 ---@field showValue boolean
 ---@field hideWhenEmpty boolean
@@ -76,7 +76,7 @@ local validShapes = { bar = true, ring = true, }
 ---@type table<string, true>
 local validVariants = { card = true, plain = true, }
 
----@type table<string, { entry: REC_Library.Lib.Gauge.Entry, max: number }>
+---@type table<string, { entry: RecLib.Lib.Gauge.Entry, max: number }>
 local gauges = {}
 
 ---@type string[]
@@ -134,8 +134,8 @@ end
 ---[[
 ---     shape the data into what the NUI expects
 ---]]
----@param data REC_Library.Lib.Gauge.Data
----@return REC_Library.Lib.Gauge.Entry
+---@param data RecLib.Lib.Gauge.Data
+---@return RecLib.Lib.Gauge.Entry
 ---@return number max
 local function build(data)
 
@@ -158,8 +158,8 @@ local function build(data)
     }, max
 end
 
----@param a REC_Library.Lib.Gauge.Entry
----@param b REC_Library.Lib.Gauge.Entry
+---@param a RecLib.Lib.Gauge.Entry
+---@param b RecLib.Lib.Gauge.Entry
 ---@return boolean
 local function same(a, b)
     return a.percent == b.percent
@@ -179,7 +179,7 @@ end
 ---[[
 ---     show a gauge, the same id replaces the one on screen
 ---]]
----@param data REC_Library.Lib.Gauge.Data
+---@param data RecLib.Lib.Gauge.Data
 ---@return string id
 function lib.showGauge(data)
 
@@ -206,7 +206,7 @@ end
 ---     nothing is sent when the change does not move the drawn percentage
 ---]]
 ---@param id string
----@param patch REC_Library.Lib.Gauge.Patch | number a number is taken as the value
+---@param patch RecLib.Lib.Gauge.Patch | number a number is taken as the value
 ---@return boolean
 function lib.updateGauge(id, patch)
 
@@ -225,7 +225,7 @@ function lib.updateGauge(id, patch)
     local previous = gauge.entry
     local max = toMax(patch.max, gauge.max)
 
-    ---@type REC_Library.Lib.Gauge.Entry
+    ---@type RecLib.Lib.Gauge.Entry
     local entry = {
         id            = id,
         percent       = patch.value ~= nil and toPercent(patch.value, max) or previous.percent,
@@ -310,9 +310,9 @@ nui:onReady(function ()
     end
 end)
 
-RegisterNetEvent("REC_Library:showGauge", lib.showGauge)
-RegisterNetEvent("REC_Library:updateGauge", lib.updateGauge)
-RegisterNetEvent("REC_Library:hideGauge", lib.hideGauge)
+RegisterNetEvent("rec_lib:showGauge", lib.showGauge)
+RegisterNetEvent("rec_lib:updateGauge", lib.updateGauge)
+RegisterNetEvent("rec_lib:hideGauge", lib.hideGauge)
 
 exports("showGauge", lib.showGauge)
 exports("updateGauge", lib.updateGauge)

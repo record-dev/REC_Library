@@ -4,10 +4,10 @@
 ---     Blocks until the player answers, "confirm" or "cancel".
 ---]]
 
----@type REC_Library.Client.UI.Nui
-local nui = require "@REC_Library.client.ui.cl_nui"
+---@type RecLib.Client.UI.Nui
+local nui = require "@rec_lib.client.ui.cl_nui"
 
----@class REC_Library.Lib.Alert.Data
+---@class RecLib.Lib.Alert.Data
 ---@field header string
 ---@field content string
 ---@field centered? boolean
@@ -31,7 +31,7 @@ local function resolve(result)
     p:resolve(result)
 end
 
----@param data REC_Library.Lib.Alert.Data
+---@param data RecLib.Lib.Alert.Data
 ---@return "confirm" | "cancel"
 function lib.alertDialog(data)
 

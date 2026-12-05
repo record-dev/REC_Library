@@ -1,9 +1,9 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@class REC_Library.Client.Class.Camera.CameraManager
----@field info REC_Library.Client.Class.Camera.CameraManagerConfigBuilder
+---@class RecLib.Client.Class.Camera.CameraManager
+---@field info RecLib.Client.Class.Camera.CameraManagerConfigBuilder
 local CameraManager = {}
 CameraManager.__index = CameraManager
 
@@ -247,7 +247,7 @@ function CameraManager:getCurrentCameraIndex()
 end
 
 ---@param cameraIndex integer
----@return REC_Library.Client.Class.Camera.CameraManagerConfig.Camera|nil
+---@return RecLib.Client.Class.Camera.CameraManagerConfig.Camera|nil
 function CameraManager:getCameraByIndex(cameraIndex)
     local info = self.info
 
@@ -268,7 +268,7 @@ function CameraManager:getCameraByIndex(cameraIndex)
 end
 
 ---Get current camera object
----@return REC_Library.Client.Class.Camera.CameraManagerConfig.Camera|nil
+---@return RecLib.Client.Class.Camera.CameraManagerConfig.Camera|nil
 function CameraManager:getCurrentCamera()
     local info = self.info
 

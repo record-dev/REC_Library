@@ -1,19 +1,19 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
 ---[[
 --- Responsible only for client-side Entity unregistration
 ---]]
 
 
----@class REC_Library.Client.Class.Manager.EntityManager
----@field info REC_Library.Client.Class.Manager.EntityManagerConfigBuilder
+---@class RecLib.Client.Class.Manager.EntityManager
+---@field info RecLib.Client.Class.Manager.EntityManagerConfigBuilder
 local EntityManager = {}
 EntityManager.__index = EntityManager
 
 ---instantiation
----@param config REC_Library.Client.Class.Manager.EntityManagerConfigBuilder
+---@param config RecLib.Client.Class.Manager.EntityManagerConfigBuilder
 ---@return self
 function EntityManager:new(config)
     local instance = setmetatable({}, self)
@@ -23,7 +23,7 @@ end
 
 ---Registration
 ---@param uid string Unique distinguished name
----@param entityInstance REC_Library.Client.Class.Object.Object|REC_Library.Client.Class.Ped.Ped|REC_Library.Client.Class.Vehicle.Vehicle
+---@param entityInstance RecLib.Client.Class.Object.Object|RecLib.Client.Class.Ped.Ped|RecLib.Client.Class.Vehicle.Vehicle
 ---@param zoneName? string
 ---@return boolean
 function EntityManager:register(uid, entityInstance, zoneName)
@@ -141,7 +141,7 @@ end
 
 ---Get EntityData based on unique key
 ---@param uid string Unique distinguished name
----@return REC_Library.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId|nil
+---@return RecLib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId|nil
 function EntityManager:getEntityByUniqueId(uid)
     local info = self.info
     local entityData = info.entitiesByUniqueId[uid]
@@ -155,7 +155,7 @@ function EntityManager:getEntityByUniqueId(uid)
 end
 
 ---Return all registered information
----@return table<string, REC_Library.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>|nil
+---@return table<string, RecLib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>|nil
 function EntityManager:getEntities()
     local info = self.info
 
@@ -170,7 +170,7 @@ end
 
 ---In the zone based on the unique key
 ---@param zoneName string Unique distinguished name
----@return table<string, REC_Library.Client.Class.Object.Object|REC_Library.Client.Class.Ped.Ped|REC_Library.Client.Class.Vehicle.Vehicle>|nil
+---@return table<string, RecLib.Client.Class.Object.Object|RecLib.Client.Class.Ped.Ped|RecLib.Client.Class.Vehicle.Vehicle>|nil
 function EntityManager:getEntitiesByZoneName(zoneName)
     local info = self.info
 
@@ -180,7 +180,7 @@ function EntityManager:getEntitiesByZoneName(zoneName)
         return nil
     end
 
-    ---@type table<string, REC_Library.Client.Class.Object.Object|REC_Library.Client.Class.Ped.Ped|REC_Library.Client.Class.Vehicle.Vehicle>
+    ---@type table<string, RecLib.Client.Class.Object.Object|RecLib.Client.Class.Ped.Ped|RecLib.Client.Class.Vehicle.Vehicle>
     local entitiesInZone = {}
     for uid, _ in pairs(info.entitiesByZone[zoneName]) do
 

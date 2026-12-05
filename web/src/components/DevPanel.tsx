@@ -94,7 +94,7 @@ const SAMPLES: { label: string; run: () => void }[] = [
       send('subtitle', {
         id: 'sample-subtitle',
         text: '時間切れになる前に~y~指定の場所~s~へ向かえ。',
-        name: 'REC_Library',
+        name: 'rec_lib',
         color: '#fbbf24',
         duration: 5000,
       }),
@@ -152,6 +152,7 @@ const SAMPLES: { label: string; run: () => void }[] = [
   { label: 'locale ja', run: () => send('setLocale', { CONFIRM: '決定', CANCEL: 'キャンセル', SUBMIT: '送信' }) },
   { label: 'theme rec', run: () => send('setTheme', { name: 'rec' }) },
   { label: 'theme ox', run: () => send('setTheme', { name: 'ox', options: { primaryColor: 'blue', primaryShade: 8 } }) },
+  { label: 'theme farm', run: () => send('setTheme', { name: 'farm' }) },
   { label: 'theme ox teal', run: () => send('setTheme', { name: 'ox', options: { primaryColor: 'teal', primaryShade: 6 } }) },
 ]
 

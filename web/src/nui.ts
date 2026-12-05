@@ -9,7 +9,7 @@ declare global {
 export const inFiveM = typeof window.GetParentResourceName === 'function'
 
 function resourceName(): string {
-  return window.GetParentResourceName !== undefined ? window.GetParentResourceName() : 'REC_Library'
+  return window.GetParentResourceName !== undefined ? window.GetParentResourceName() : 'rec_lib'
 }
 
 /** POST to RegisterNUICallback(action). Outside FiveM the call is only logged. */
@@ -31,10 +31,11 @@ export async function fetchNui<T = unknown>(action: string, data?: unknown): Pro
 interface NuiMessage<T> {
   action: string
   data: T
+  seq?: number
 }
 
 /** subscribe to SendNUIMessage({ action, data }) */
-export function useNuiEvent<T>(action: string, handler: (data: T) => void) {
+export function useNuiEvent<T>(action: string, handler: (data: T, seq?: number) => void) {
   const handlerRef = useRef(handler)
   handlerRef.current = handler
 
@@ -42,7 +43,7 @@ export function useNuiEvent<T>(action: string, handler: (data: T) => void) {
     const listener = (event: MessageEvent<NuiMessage<T>>) => {
       if (event.data === null || typeof event.data !== 'object') return
       if (event.data.action !== action) return
-      handlerRef.current(event.data.data)
+      handlerRef.current(event.data.data, event.data.seq)
     }
 
     window.addEventListener('message', listener)

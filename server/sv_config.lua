@@ -1,5 +1,5 @@
 ---[[
----     REC_Library server config
+---     rec_lib server config
 ---     The shared defaults every REC_* resource starts from. A resource overrides
 ---     what it needs in its own config/sv_config.lua, everything it leaves out comes
 ---     from here, so one edit in this file moves every panel at once.
@@ -8,7 +8,7 @@
 ---     be read there, and the staff list must not be.
 ---]]
 
----@class REC_Library.Server.Config
+---@class RecLib.Server.Config
 local config = {}
 
 ---@type boolean
@@ -16,7 +16,7 @@ config.debugMode = true
 
 ---[[
 ---     Convar prefix every REC_* resource falls back to
----     A resource named convar wins over this one, so REC_Economy:adminToken beats
+---     A resource named convar wins over this one, so rec_economy:adminToken beats
 ---     REC:adminToken. Changing this renames every convar the server already sets.
 ---]]
 ---@type string
@@ -38,7 +38,7 @@ config.webDefaults = {
     ---     them gets the union. There is no deny form: to take something away, stop
     ---     granting it.
     ---]]
-    ---@type REC_Library.Server.Class.Web.WebConfig.Grant[]
+    ---@type RecLib.Server.Class.Web.WebConfig.Grant[]
     grants = {
         { ace = "admin", scopes = { "*", }, },
     },
@@ -71,7 +71,7 @@ config.webDefaults = {
     ---         { convar = "moderatorToken", label = "moderator", scopes = { "read", }, },
     ---     A resource still narrows its own with http.customTokens.
     ---]]
-    ---@type REC_Library.Server.Config.WebDefaults.Token[]
+    ---@type RecLib.Server.Config.WebDefaults.Token[]
     tokens = {
         { convar = "adminToken",   label = "admin",   scopes = { "*", }, },
         { convar = "supportToken", label = "support", scopes = { "read", }, },
@@ -126,7 +126,7 @@ config.staffDefaults = {
 
 return config
 
----@class REC_Library.Server.Config.WebDefaults.Token
+---@class RecLib.Server.Config.WebDefaults.Token
 ---@field convar string convar suffix the token value is read from
 ---@field label string shown in the panel and the change log
 ---@field scopes string[] "economy:read", a bare area, "read"/"write", or "*"

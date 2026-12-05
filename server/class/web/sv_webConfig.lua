@@ -3,15 +3,15 @@
 ---     Shared defaults for the REC_* admin panel browser route
 ---     https://docs.re-cord.dev/en/resources/rec_library/web-config
 ---]]
----@class REC_Library.Server.Class.Web.WebConfig
+---@class RecLib.Server.Class.Web.WebConfig
 local webConfig = {}
 
 ---[[
 ---     Every default below lives in server/sv_config.lua, so one edit there moves
 ---     every REC_* panel at once
 ---]]
----@type REC_Library.Server.Config
-local svCfg = require "@REC_Library.server.sv_config"
+---@type RecLib.Server.Config
+local svCfg = require "@rec_lib.server.sv_config"
 local defaults = svCfg.webDefaults
 
 ---[[
@@ -35,7 +35,7 @@ end
 
 ---[[
 ---     Read a convar, preferring the one named after this resource
----     set REC:adminToken "..." for every panel, REC_Economy:adminToken "..." for one
+---     set REC:adminToken "..." for every panel, rec_economy:adminToken "..." for one
 ---]]
 ---@param name string
 ---@return string
@@ -117,12 +117,12 @@ end
 
 ---[[
 ---     Tokens read from convars, so they never live in a file that ships with the resource
----     set REC:supportToken for every panel, REC_ItemManager:supportToken for one
+---     set REC:supportToken for every panel, rec_itemmanager:supportToken for one
 ---]]
----@return table<string, REC_Library.Server.Class.Web.WebAuth.ConfigToken>
+---@return table<string, RecLib.Server.Class.Web.WebAuth.ConfigToken>
 local function buildTokens()
 
-    ---@type table<string, REC_Library.Server.Class.Web.WebAuth.ConfigToken>
+    ---@type table<string, RecLib.Server.Class.Web.WebAuth.ConfigToken>
     local tokens = {}
 
     for _, entry in ipairs(defaults.tokens) do
@@ -148,17 +148,17 @@ end
 ---
 ---     A resource declares the name and the scopes in Lua (overrides.http.customTokens),
 ---     the operator only ever sets one convar to give it a value:
----         set REC_Economy:token:financeAudit "xxxxx"
+---         set rec_economy:token:financeAudit "xxxxx"
 ---         set REC:token:auditorPool "yyyyy"   # falls back like every other token
 ---
 ---     Nothing to type wrong here: no scope syntax lives in a .cfg file, an unset
 ---     convar just means that named token does not exist yet.
 ---]]
----@param customTokens? REC_Library.Server.Class.Web.WebConfig.CustomToken[]
----@return table<string, REC_Library.Server.Class.Web.WebAuth.ConfigToken>
+---@param customTokens? RecLib.Server.Class.Web.WebConfig.CustomToken[]
+---@return table<string, RecLib.Server.Class.Web.WebAuth.ConfigToken>
 local function buildCustomTokens(customTokens)
 
-    ---@type table<string, REC_Library.Server.Class.Web.WebAuth.ConfigToken>
+    ---@type table<string, RecLib.Server.Class.Web.WebAuth.ConfigToken>
     local extra = {}
 
     for _, entry in ipairs(customTokens or {}) do
@@ -206,10 +206,10 @@ end
 ---]]
 ---@param grants any this resource's own entries
 ---@param useSharedGrants any false leaves the shared list out
----@return REC_Library.Server.Class.Web.WebConfig.Grant[]
+---@return RecLib.Server.Class.Web.WebConfig.Grant[]
 local function buildGrants(grants, useSharedGrants)
 
-    ---@type REC_Library.Server.Class.Web.WebConfig.Grant[]
+    ---@type RecLib.Server.Class.Web.WebConfig.Grant[]
     local result = {}
 
     ---@param entries any
@@ -267,14 +267,14 @@ end
 ---     Build config.web from the shared defaults, overrides.http merged key by key
 ---]]
 ---@param debugMode boolean
----@param overrides REC_Library.Server.Class.Web.WebConfig.Overrides
----@return REC_Library.Server.Class.Web.WebConfig.Result
+---@param overrides RecLib.Server.Class.Web.WebConfig.Overrides
+---@return RecLib.Server.Class.Web.WebConfig.Result
 function webConfig:build(debugMode, overrides)
 
     assert(type(overrides) == "table", "overrides must be a table")
     assert(type(overrides.areas) == "table", "overrides.areas must be a string[]")
 
-    ---@type REC_Library.Server.Class.Web.WebConfig.Result
+    ---@type RecLib.Server.Class.Web.WebConfig.Result
     local web = {}
 
     for key, value in pairs(overrides) do
@@ -309,32 +309,32 @@ end
 
 return webConfig
 
----@class REC_Library.Server.Class.Web.WebConfig.Http
+---@class RecLib.Server.Class.Web.WebConfig.Http
 ---@field enabled boolean
----@field tokens table<string, REC_Library.Server.Class.Web.WebAuth.ConfigToken>
+---@field tokens table<string, RecLib.Server.Class.Web.WebAuth.ConfigToken>
 ---@field distDir string
 ---@field allowedAddresses string[]
 ---@field trustedProxies string[]
 
----@class REC_Library.Server.Class.Web.WebConfig.Overrides
+---@class RecLib.Server.Class.Web.WebConfig.Overrides
 ---@field areas string[] permission areas this resource understands
----@field grants? REC_Library.Server.Class.Web.WebConfig.Grant[] added on top of the shared list rather than replacing it
+---@field grants? RecLib.Server.Class.Web.WebConfig.Grant[] added on top of the shared list rather than replacing it
 ---@field useSharedGrants? boolean false leaves the shared list out, only grants above counts then
----@field http? REC_Library.Server.Class.Web.WebConfig.Http.Overrides merged over the defaults key by key
+---@field http? RecLib.Server.Class.Web.WebConfig.Http.Overrides merged over the defaults key by key
 ---@field [string] any anything else is copied onto config.web as is
 
 ---[[
 ---     Every http default a resource may replace, what is left out keeps the shared default
 ---]]
----@class REC_Library.Server.Class.Web.WebConfig.Http.Overrides
+---@class RecLib.Server.Class.Web.WebConfig.Http.Overrides
 ---@field enabled? boolean false keeps the browser route off, which is the shipped default
----@field tokens? table<string, REC_Library.Server.Class.Web.WebAuth.ConfigToken> replaces the convar pair entirely
----@field customTokens? REC_Library.Server.Class.Web.WebConfig.CustomToken[] named tokens on top of admin/support, each reads its value from its own convar
+---@field tokens? table<string, RecLib.Server.Class.Web.WebAuth.ConfigToken> replaces the convar pair entirely
+---@field customTokens? RecLib.Server.Class.Web.WebConfig.CustomToken[] named tokens on top of admin/support, each reads its value from its own convar
 ---@field distDir? string where the built panel lives, relative to the resource
 ---@field allowedAddresses? string[] IPv4 CIDR or a literal address, anything else gets 404
 ---@field trustedProxies? string[] addresses allowed to front the route, they must enforce their own access control
 
----@class REC_Library.Server.Class.Web.WebConfig.CustomToken
+---@class RecLib.Server.Class.Web.WebConfig.CustomToken
 ---@field name string convar suffix (token:<name>), also the token's label unless label is set
 ---@field scopes string[] "economy:read", a bare area, "read"/"write", or "*"
 ---@field label? string shown in the panel and the change log instead of name
@@ -346,7 +346,7 @@ return webConfig
 ---     their scopes, which is why there is no deny form: to take something away,
 ---     stop granting it.
 ---]]
----@class REC_Library.Server.Class.Web.WebConfig.Grant
+---@class RecLib.Server.Class.Web.WebConfig.Grant
 ---@field ace? string ACE permission the player has to hold
 ---@field job? string framework job the player has to have
 ---@field ranks? table<integer, true> job grades that count, keyed by level. nil means any grade, and an empty table means none
@@ -354,7 +354,7 @@ return webConfig
 ---@field scopes string[] "economy:read", a bare area, "read"/"write", or "*"
 ---@field label? string recorded in the audit trail instead of the ace or job name
 
----@class REC_Library.Server.Class.Web.WebConfig.Result
+---@class RecLib.Server.Class.Web.WebConfig.Result
 ---@field areas string[]
----@field grants REC_Library.Server.Class.Web.WebConfig.Grant[]
----@field http REC_Library.Server.Class.Web.WebConfig.Http
+---@field grants RecLib.Server.Class.Web.WebConfig.Grant[]
+---@field http RecLib.Server.Class.Web.WebConfig.Http

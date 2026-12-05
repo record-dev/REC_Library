@@ -5,7 +5,7 @@
 ---     old builds still apply.
 ---]]
 
----@class REC_Library.Lib.VehicleProperties
+---@class RecLib.Lib.VehicleProperties
 ---@field model integer
 ---@field plate string
 ---@field plateIndex integer
@@ -106,7 +106,7 @@ local function getTyreSmokeColour(vehicle)
 end
 
 ---@param vehicle integer
----@return REC_Library.Lib.VehicleProperties|nil
+---@return RecLib.Lib.VehicleProperties|nil
 function lib.getVehicleProperties(vehicle)
 
     if DoesEntityExist(vehicle) == false then
@@ -256,7 +256,7 @@ function lib.getVehicleProperties(vehicle)
 end
 
 ---@param vehicle integer
----@param props REC_Library.Lib.VehicleProperties
+---@param props RecLib.Lib.VehicleProperties
 ---@param fixVehicle? boolean
 ---@return boolean
 function lib.setVehicleProperties(vehicle, props, fixVehicle)

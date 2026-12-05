@@ -1,14 +1,14 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@class REC_Library.Client.Class.Manager.ZoneManager
----@field info REC_Library.Client.Class.Manager.ZoneManagerConfigBuilder
+---@class RecLib.Client.Class.Manager.ZoneManager
+---@field info RecLib.Client.Class.Manager.ZoneManagerConfigBuilder
 local ZoneManager = {}
 ZoneManager.__index = ZoneManager
 
 ---instantiation
----@param config REC_Library.Client.Class.Manager.ZoneManagerConfigBuilder
+---@param config RecLib.Client.Class.Manager.ZoneManagerConfigBuilder
 ---@return self
 function ZoneManager:new(config)
     local instance = setmetatable({}, self)
@@ -17,7 +17,7 @@ function ZoneManager:new(config)
 end
 
 ---Zone registration
----@param zoneInstance REC_Library.Client.Class.Zone.Zone Zone identification name
+---@param zoneInstance RecLib.Client.Class.Zone.Zone Zone identification name
 ---@return boolean
 function ZoneManager:register(zoneInstance)
     local info = self.info
@@ -70,7 +70,7 @@ function ZoneManager:doesZoneExist(zoneName)
 end
 
 ---Get all zones
----@return table<string, REC_Library.Client.Class.Zone.Zone>|
+---@return table<string, RecLib.Client.Class.Zone.Zone>|
 function ZoneManager:getZones()
     local info = self.info
 
@@ -85,7 +85,7 @@ end
 
 ---Learn zone information
 ---@param zoneName string Zone identification name
----@return REC_Library.Client.Class.Zone.Zone|nil
+---@return RecLib.Client.Class.Zone.Zone|nil
 function ZoneManager:getZoneByName(zoneName)
     local info = self.info
 

@@ -1,6 +1,6 @@
 
----@class REC_Library.Client.Class.Manager.EntityManagerConfigBuilder
----@field entitiesByUniqueId table<string, REC_Library.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>
+---@class RecLib.Client.Class.Manager.EntityManagerConfigBuilder
+---@field entitiesByUniqueId table<string, RecLib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>
 ---@field entitiesByZone table<string, table<string, string>>
 local EntityManagerConfigBuilder = {}
 EntityManagerConfigBuilder.__index = EntityManagerConfigBuilder
@@ -23,8 +23,8 @@ function EntityManagerConfigBuilder:build()
     return finalOptions
 end
 
----@class REC_Library.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId
----@field entityInstance REC_Library.Client.Class.Object.Object|REC_Library.Client.Class.Ped.Ped|REC_Library.Client.Class.Vehicle.Vehicle Entity instance
+---@class RecLib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId
+---@field entityInstance RecLib.Client.Class.Object.Object|RecLib.Client.Class.Ped.Ped|RecLib.Client.Class.Vehicle.Vehicle Entity instance
 ---@field zoneName? string
 
 return EntityManagerConfigBuilder

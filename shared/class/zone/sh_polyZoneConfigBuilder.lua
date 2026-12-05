@@ -1,12 +1,12 @@
 
----@class REC_Library.Shared.Class.Zone.PolyZoneConfigBuilder
+---@class RecLib.Shared.Class.Zone.PolyZoneConfigBuilder
 ---@field points vector3[]
 ---@field thickness? number
 ---@field onEnter? fun(...)
 ---@field onExit? fun(...)
 ---@field inside? fun(...)
 ---@field debug? boolean
----@field debugColour REC_Library.Shared.RGBA
+---@field debugColour RecLib.Shared.RGBA
 local PolyZoneConfigBuilder = {}
 PolyZoneConfigBuilder.__index = PolyZoneConfigBuilder
 
@@ -33,7 +33,7 @@ function PolyZoneConfigBuilder:setTickness(thickness)
     self.thickness = thickness return self
 end
 
----@param onEnter fun(self: REC_Library.Shared.Zone.Self)|nil
+---@param onEnter fun(self: RecLib.Shared.Zone.Self)|nil
 ---@return self chain method
 function PolyZoneConfigBuilder:setOnEnter(onEnter)
     if onEnter == nil then return self end
@@ -41,7 +41,7 @@ function PolyZoneConfigBuilder:setOnEnter(onEnter)
     self.onEnter = onEnter return self
 end
 
----@param onExit fun(self: REC_Library.Shared.Zone.Self)|nil
+---@param onExit fun(self: RecLib.Shared.Zone.Self)|nil
 ---@return self chain method
 function PolyZoneConfigBuilder:setOnExit(onExit)
     if onExit == nil then return self end
@@ -49,7 +49,7 @@ function PolyZoneConfigBuilder:setOnExit(onExit)
     self.onExit = onExit return self
 end
 
----@param onInside fun(self: REC_Library.Shared.Zone.Self)|nil
+---@param onInside fun(self: RecLib.Shared.Zone.Self)|nil
 ---@return self chain method
 function PolyZoneConfigBuilder:setOnInside(onInside)
     if onInside == nil then return self end
@@ -66,7 +66,7 @@ function PolyZoneConfigBuilder:setDebug(debug)
 end
 
 ---Set Zone color when debug == true (RGBA)
----@param debugColour REC_Library.Shared.RGBA|nil
+---@param debugColour RecLib.Shared.RGBA|nil
 ---@return self chain method
 function PolyZoneConfigBuilder:setDebugColour(debugColour)
     if debugColour == nil then return self end

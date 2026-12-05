@@ -1,5 +1,5 @@
 
----@class REC_Library.Client.Class.UI.ScaleformConfigBuilder
+---@class RecLib.Client.Class.UI.ScaleformConfigBuilder
 local ScaleformConfigBuilder = {}
 ScaleformConfigBuilder.__index = ScaleformConfigBuilder
 

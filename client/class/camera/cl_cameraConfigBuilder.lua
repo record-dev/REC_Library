@@ -1,5 +1,5 @@
 
----@class REC_Library.Client.Class.Camera.CameraConfig
+---@class RecLib.Client.Class.Camera.CameraConfig
 ---@field handle? integer
 ---@field name string
 ---@field position vector3
@@ -7,7 +7,7 @@
 ---@field fov number
 ---@field isActive boolean
 
----@class REC_Library.Client.Class.Camera.CameraConfigBuilder: REC_Library.Client.Class.Camera.CameraConfig
+---@class RecLib.Client.Class.Camera.CameraConfigBuilder: RecLib.Client.Class.Camera.CameraConfig
 local CameraConfigBuilder = {}
 CameraConfigBuilder.__index = CameraConfigBuilder
 

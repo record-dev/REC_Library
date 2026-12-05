@@ -1,8 +1,8 @@
 
----@type REC_Library.Server.Config
-local svCfg = require "@REC_Library.server.sv_config"
+---@type RecLib.Server.Config
+local svCfg = require "@rec_lib.server.sv_config"
 
----@class REC_Library.Server.Utils
+---@class RecLib.Server.Utils
 local utils = {}
 
 ---@param ... any

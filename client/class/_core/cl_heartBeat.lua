@@ -1,15 +1,15 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
 
----@class REC_Library.Client.Class._Core.Heartbeat
----@field info REC_Library.Client.Class._Core.HeartbeatConfigBuilder
+---@class RecLib.Client.Class._Core.Heartbeat
+---@field info RecLib.Client.Class._Core.HeartbeatConfigBuilder
 local Heartbeat = {}
 Heartbeat.__index = Heartbeat
 
 ---instantiation
----@param config REC_Library.Client.Class._Core.HeartbeatConfigBuilder
+---@param config RecLib.Client.Class._Core.HeartbeatConfigBuilder
 ---@return self
 function Heartbeat:new(config)
     local instance = setmetatable({}, self)

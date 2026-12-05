@@ -1,12 +1,12 @@
 
----@class REC_Library.Client.Class.Marker.MarkerConfigBuilder
+---@class RecLib.Client.Class.Marker.MarkerConfigBuilder
 ---@field marker number Marker ID
 ---@field coords vector3 coordinates
----@field dir REC_Library.Shared.3DCoords direction
----@field rotation REC_Library.Shared.3DCoords rotation
----@field scale REC_Library.Shared.3DCoords scale
+---@field dir RecLib.Shared.3DCoords direction
+---@field rotation RecLib.Shared.3DCoords rotation
+---@field scale RecLib.Shared.3DCoords scale
 ---@field height? number height
----@field rgba REC_Library.Shared.RGBA RGBA color
+---@field rgba RecLib.Shared.RGBA RGBA color
 ---@field bobUpAndDown boolean Shake up and down
 ---@field faceCamera boolean Camera tracking
 ---@field rotationOrder number 2 is standard
@@ -51,7 +51,7 @@ function MarkerConfigBuilder:setCoords(coords)
 end
 
 ---Set direction.
----@param dir REC_Library.Shared.3DCoords|nil
+---@param dir RecLib.Shared.3DCoords|nil
 ---@return self chain method
 function MarkerConfigBuilder:setDir(dir)
     if dir == nil then return self end
@@ -60,7 +60,7 @@ function MarkerConfigBuilder:setDir(dir)
 end
 
 ---Set the rotation angle.
----@param rotation REC_Library.Shared.3DCoords|nil
+---@param rotation RecLib.Shared.3DCoords|nil
 ---@return self chain method
 function MarkerConfigBuilder:setRotation(rotation)
     if rotation == nil then return self end
@@ -69,7 +69,7 @@ function MarkerConfigBuilder:setRotation(rotation)
 end
 
 ---Set the overall scale.
----@param scale REC_Library.Shared.3DCoords|nil
+---@param scale RecLib.Shared.3DCoords|nil
 ---@return self chain method
 function MarkerConfigBuilder:setScale(scale)
     if scale == nil then return self end
@@ -86,7 +86,7 @@ end
 -- end
 
 ---Set color and transparency.
----@param rgba REC_Library.Shared.RGBA|nil
+---@param rgba RecLib.Shared.RGBA|nil
 ---@return self chain method
 function MarkerConfigBuilder:setRgba(rgba)
     if rgba == nil then return self end

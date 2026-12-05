@@ -10,7 +10,7 @@
 ---]]
 
 
----@class REC_Library.Shared.Config.Detected
+---@class RecLib.Shared.Config.Detected
 ---@field value any adopted value, "custom" when nothing was found
 ---@field resource string|nil name of the resource that matched, nil when nothing was found
 
@@ -18,22 +18,22 @@
 ---      This function is used to determine the configuration value based on the state of various resources.
 ---]]
 ---@param resourceChecks { resource: string, value: any, installed?: boolean }[] installed = true also takes a resource that is present but not started yet
----@return REC_Library.Shared.Config.Detected
+---@return RecLib.Shared.Config.Detected
 local function detectConfigValue(resourceChecks)
     for _, check in ipairs(resourceChecks) do
         local status, result = pcall(GetResourceState, check.resource)
         if status and (result == 'started' or (check.installed == true and result ~= 'missing' and result ~= 'unknown')) then
             return { value = check.value, resource = check.resource, }
         elseif not status then
-            print(('^6[REC_Library] Error calling GetResourceState for resource "%s": %s^0'):format(check.resource, tostring(result)))
+            print(('^6[rec_lib] Error calling GetResourceState for resource "%s": %s^0'):format(check.resource, tostring(result)))
         end
     end
     return { value = "custom", resource = nil, }
 end
 
----@alias REC_Library.Shared.Config.MenuSound "open" | "navigate" | "change" | "select" | "back" | "close"
+---@alias RecLib.Shared.Config.MenuSound "open" | "navigate" | "change" | "select" | "back" | "close"
 
----@class REC_Library.Shared.Config
+---@class RecLib.Shared.Config
 local config = {}
 
 ---@type boolean
@@ -43,26 +43,28 @@ config.debugMode = true
 ---     language settings.
 ---     'en' or 'ja' or 'custom'
 ---]]
----@type REC_Library.Shared.Enums.Languages 
+---@type RecLib.Shared.Enums.Languages 
 config.language = "ja"
 
 ---[[
 ---     NUI theme.
----     "rec" is the RE:CORD look, "ox" reproduces the classic ox_lib look
+---     "rec" is the RE:CORD look, "ox" reproduces the classic ox_lib look, "farm" is the ranch look
+---     Resources can switch it at runtime with lib.setTheme, this value is the fallback
 ---]]
----@type REC_Library.Shared.Enums.Theme
+---@type RecLib.Shared.Enums.Theme
 config.theme = "rec"
 
 ---[[
 ---     Per theme options. "ox" reads the same convars ox_lib did, so a server.cfg
 ---     that already sets ox:primaryColor keeps its colour
 ---]]
----@type REC_Library.Shared.Config.ThemeOptions
+---@type RecLib.Shared.Config.ThemeOptions
 config.themeOptions = {
     ox = {
         primaryColor = GetConvar("ox:primaryColor", "blue"),
         primaryShade = GetConvarInt("ox:primaryShade", 8),
     },
+    farm = {},
 }
 
 ---[[
@@ -78,7 +80,7 @@ config.ui = {
         ---[[
         ---     Default position (each help text can override it with data.position)
         ---]]
-        ---@type REC_Library.Shared.Enums.HelpTextPosition
+        ---@type RecLib.Shared.Enums.HelpTextPosition
         position = "top-left",
         offset = {
             ---@type string
@@ -209,7 +211,7 @@ config.ui = {
         ---[[
         ---     Default position (each gauge can override it with data.position), gauges at the same position stack
         ---]]
-        ---@type REC_Library.Shared.Enums.HelpTextPosition
+        ---@type RecLib.Shared.Enums.HelpTextPosition
         position = "bottom-center",
         offset = {
             ---@type string
@@ -250,7 +252,7 @@ config.ui = {
 
         ---[[
         ---     Distance from the screen edge (CSS units)
-        ---     y applies to the top-* positions and keeps the banner below the REC_Notify stack
+        ---     y applies to the top-* positions and keeps the banner below the rec_notify stack
         ---]]
         offset = {
             ---@type string
@@ -276,7 +278,7 @@ config.ui = {
         ---[[
         ---     Frontend sound for each menu action, false for silence
         ---]]
-        ---@type table<REC_Library.Shared.Config.MenuSound, { name: string, set: string }|false>
+        ---@type table<RecLib.Shared.Config.MenuSound, { name: string, set: string }|false>
         sounds = {
             open     = { name = "SELECT", set = "HUD_FRONTEND_DEFAULT_SOUNDSET", },
             navigate = { name = "NAV_UP_DOWN", set = "HUD_FREEMODE_SOUNDSET", },
@@ -297,15 +299,15 @@ local detectChecks = {
         { resource = "qbx_core", value = "qbx" },
         { resource = "es_extended", value = "esx" },
         { resource = "qb-core", value = "qb" },
-        -- last on purpose: REC_Core stays dormant next to another core, so that core wins
-        { resource = "REC_Core", value = "rec" },
+        -- last on purpose: rec_core stays dormant next to another core, so that core wins
+        { resource = "rec_core", value = "rec" },
     },
     inventory = {
         { resource = "ox_inventory", value = "ox" },
         { resource = "qb-inventory", value = "qb" },
     },
     bank = {
-        { resource = "REC_Bank", value = "rec" },
+        { resource = "rec_bank", value = "rec" },
         { resource = "okokBanking", value = "okok" },
         { resource = "tgg-banking", value = "tgg" },
         { resource = "Renewed-Banking", value = "renewed" },
@@ -313,7 +315,7 @@ local detectChecks = {
         { resource = "esx_society", value = "esx" },
     },
     medical = {
-        { resource = "REC_Medical", value = "rec" },
+        { resource = "rec_medical", value = "rec" },
         { resource = "qb-ambulancejob", value = "qb" },
         { resource = "qbx_medical", value = "qbx" },
         { resource = "wasabi_ambulance_v2", value = "wsb_v2" },
@@ -340,27 +342,27 @@ local detectChecks = {
         { resource = "wasabi_carlock", value = "wsb" },
     },
     dispatch = {
-        { resource = "REC_Dispatch", value = "rec", installed = true }, -- the adapter checks the state on every call
+        { resource = "rec_dispatch", value = "rec", installed = true }, -- the adapter checks the state on every call
         { resource = "lb-tablet", value = "lb-tablet" },
         { resource = "ps-dispatch", value = "ps-dispatch" },
     },
     notify = {
-        { resource = "REC_Notify", value = "rec" },
+        { resource = "rec_notify", value = "rec" },
         { resource = "okokNotify", value = "okok" },
         { resource = "ox_lib", value = "ox" },
     },
     clothing = {
-        { resource = "REC_Clothing", value = "rec", installed = true }, -- first, REC_Clothing wins when both are installed
+        { resource = "rec_clothing", value = "rec", installed = true }, -- first, rec_clothing wins when both are installed
         { resource = "illenium-appearance", value = "illenium" },
         { resource = "rcore_clothing", value = "rcore" },
     },
     garage = {
-        { resource = "REC_Garage", value = "rec" },
+        { resource = "rec_garage", value = "rec" },
         { resource = "qbx_garages", value = "qbx" },
         { resource = "qb-garages", value = "qb" },
     },
     nametag = {
-        { resource = "REC_NameTag", value = "rec" },
+        { resource = "rec_nametag", value = "rec" },
     },
 }
 
@@ -390,7 +392,7 @@ config.detectCategories = categories
 ---      Detect every category again and return the result per category
 ---      The values on config are fixed when this file is loaded, call this later to see resources that started after that
 ---]]
----@return table<string, REC_Library.Shared.Config.Detected>
+---@return table<string, RecLib.Shared.Config.Detected>
 function config.detect()
     local result = {}
     for _, category in ipairs(categories) do
@@ -399,43 +401,43 @@ function config.detect()
     return result
 end
 
----@type REC_Library.Shared.Enums.Framework
+---@type RecLib.Shared.Enums.Framework
 config.framework = detectConfigValue(detectChecks.framework).value
 
----@type REC_Library.Shared.Enums.Inventory
+---@type RecLib.Shared.Enums.Inventory
 config.inventory = detectConfigValue(detectChecks.inventory).value
 
----@type REC_Library.Shared.Enums.Bank
+---@type RecLib.Shared.Enums.Bank
 config.bank = detectConfigValue(detectChecks.bank).value
 
----@type REC_Library.Shared.Enums.Medicals
+---@type RecLib.Shared.Enums.Medicals
 config.medical = detectConfigValue(detectChecks.medical).value
 
----@type REC_Library.Shared.Enums.Target
+---@type RecLib.Shared.Enums.Target
 config.target = detectConfigValue(detectChecks.target).value
 
----@type REC_Library.Shared.Enums.Doors
+---@type RecLib.Shared.Enums.Doors
 config.door = detectConfigValue(detectChecks.door).value
 
----@type REC_Library.Shared.Enums.Vehiclefuel
+---@type RecLib.Shared.Enums.Vehiclefuel
 config.vehiclefuel = detectConfigValue(detectChecks.vehiclefuel).value
 
----@type REC_Library.Shared.Enums.Vehiclekeys
+---@type RecLib.Shared.Enums.Vehiclekeys
 config.vehiclekeys = detectConfigValue(detectChecks.vehiclekeys).value
 
----@type REC_Library.Shared.Enums.Dispatch
+---@type RecLib.Shared.Enums.Dispatch
 config.dispatch = detectConfigValue(detectChecks.dispatch).value
 
----@type REC_Library.Shared.Enums.Notify
+---@type RecLib.Shared.Enums.Notify
 config.notify = detectConfigValue(detectChecks.notify).value
 
----@type REC_Library.Shared.Enums.Clothing
+---@type RecLib.Shared.Enums.Clothing
 config.clothing = detectConfigValue(detectChecks.clothing).value
 
----@type REC_Library.Shared.Enums.Garage
+---@type RecLib.Shared.Enums.Garage
 config.garage = detectConfigValue(detectChecks.garage).value
 
----@type REC_Library.Shared.Enums.NameTag
+---@type RecLib.Shared.Enums.NameTag
 config.nametag = detectConfigValue(detectChecks.nametag).value
 
 
@@ -458,13 +460,13 @@ config.events = {
         qbx    = "QBCore:Client:OnPlayerLoaded",
         esx     = "esx:playerLoaded",
         qb      = "QBCore:Client:OnPlayerLoaded",
-        rec     = "REC_Core:client:onPlayerLoaded",
+        rec     = "rec_core:client:onPlayerLoaded",
     },
     onPlayerLogOuted = {
         qbx    = "qbx_core:client:playerLoggedOut",
         esx     = "esx:playerLogout",
         qb      = "QBCore:Client:OnPlayerUnload",
-        rec     = "REC_Core:client:onPlayerUnloaded",
+        rec     = "rec_core:client:onPlayerUnloaded",
     },
     onResourceStart = "onResourceStart",
     onResourceStop  = "onResourceStop"
@@ -473,5 +475,6 @@ config.events = {
 
 return config
 
----@class REC_Library.Shared.Config.ThemeOptions
+---@class RecLib.Shared.Config.ThemeOptions
 ---@field ox { primaryColor: string, primaryShade: integer }
+---@field farm? table

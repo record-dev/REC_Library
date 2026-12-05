@@ -1,6 +1,6 @@
 
----@class REC_Library.Client.Class.Ped.Manager.PedManagerConfigBuilder
----@field peds table<number, REC_Library.Client.Class.Ped.Ped>
+---@class RecLib.Client.Class.Ped.Manager.PedManagerConfigBuilder
+---@field peds table<number, RecLib.Client.Class.Ped.Ped>
 local PedManagerConfigBuilder = {}
 PedManagerConfigBuilder.__index = PedManagerConfigBuilder
 

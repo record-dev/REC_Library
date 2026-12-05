@@ -9,32 +9,32 @@
 ---     with a bounding radius before running the real containment test.
 ---]]
 
----@class REC_Library.Lib.Zone.Options
+---@class RecLib.Lib.Zone.Options
 ---@field coords? vector3 sphere / box center
 ---@field radius? number sphere
 ---@field size? vector3 box, full width / length / height
 ---@field rotation? number | vector3 box, heading in degrees or a full rotation
 ---@field points? vector3[] poly
 ---@field thickness? number poly, height around the points
----@field onEnter? fun(self: REC_Library.Lib.Zone)
----@field onExit? fun(self: REC_Library.Lib.Zone)
----@field inside? fun(self: REC_Library.Lib.Zone)
+---@field onEnter? fun(self: RecLib.Lib.Zone)
+---@field onExit? fun(self: RecLib.Lib.Zone)
+---@field inside? fun(self: RecLib.Lib.Zone)
 ---@field debug? boolean
 ---@field debugColour? { r: integer, g: integer, b: integer, a?: integer }
 
----@class REC_Library.Lib.Zone: REC_Library.Lib.Zone.Options
+---@class RecLib.Lib.Zone: RecLib.Lib.Zone.Options
 ---@field id integer
 ---@field type "sphere" | "box" | "poly"
 ---@field bounds? number outer radius used to reject the zone before contains()
 ---@field insideZone boolean
----@field remove fun(self: REC_Library.Lib.Zone)
----@field contains fun(self: REC_Library.Lib.Zone, coords: vector3): boolean
----@field setDebug fun(self: REC_Library.Lib.Zone, toggle: boolean, colour?: { r: integer, g: integer, b: integer, a?: integer })
+---@field remove fun(self: RecLib.Lib.Zone)
+---@field contains fun(self: RecLib.Lib.Zone, coords: vector3): boolean
+---@field setDebug fun(self: RecLib.Lib.Zone, toggle: boolean, colour?: { r: integer, g: integer, b: integer, a?: integer })
 
----@class REC_Library.Lib.Zones
+---@class RecLib.Lib.Zones
 local zones = {}
 
----@type table<integer, REC_Library.Lib.Zone>
+---@type table<integer, RecLib.Lib.Zone>
 local registry = {}
 
 ---@type integer
@@ -142,14 +142,14 @@ end
 ---[[
 ---     Zone methods
 ---]]
----@param self REC_Library.Lib.Zone
+---@param self RecLib.Lib.Zone
 ---@param coords vector3
 ---@return boolean
 local function sphereContains(self, coords)
     return #(coords - self.coords) <= self.radius
 end
 
----@param self REC_Library.Lib.Zone
+---@param self RecLib.Lib.Zone
 ---@param coords vector3
 ---@return boolean
 local function boxContains(self, coords)
@@ -162,7 +162,7 @@ local function boxContains(self, coords)
         and math.abs(localCoords.z) <= half.z
 end
 
----@param self REC_Library.Lib.Zone
+---@param self RecLib.Lib.Zone
 ---@param coords vector3
 ---@return boolean
 local function polyContains(self, coords)
@@ -174,7 +174,7 @@ local function polyContains(self, coords)
     return pointInPolygon(self.points, coords.x, coords.y)
 end
 
----@param self REC_Library.Lib.Zone
+---@param self RecLib.Lib.Zone
 local function remove(self)
 
     registry[self.id] = nil
@@ -198,7 +198,7 @@ local function remove(self)
     end
 end
 
----@param self REC_Library.Lib.Zone
+---@param self RecLib.Lib.Zone
 ---@param toggle boolean
 ---@param colour? { r: integer, g: integer, b: integer, a?: integer }
 local function setDebug(self, toggle, colour)
@@ -224,7 +224,7 @@ end
 ---[[
 ---     Debug drawing
 ---]]
----@param self REC_Library.Lib.Zone
+---@param self RecLib.Lib.Zone
 local function drawSphere(self)
 
     local c = self.debugColour or defaultColour
@@ -259,7 +259,7 @@ local function drawFace(a, b, c, d, colour)
     DrawPoly(d.x, d.y, d.z, c.x, c.y, c.z, a.x, a.y, a.z, colour.r, colour.g, colour.b, alpha)
 end
 
----@param self REC_Library.Lib.Zone
+---@param self RecLib.Lib.Zone
 local function drawBox(self)
 
     local c = self.debugColour or defaultColour
@@ -285,7 +285,7 @@ local function drawBox(self)
     drawFace(corners[5], corners[6], corners[7], corners[8], c)
 end
 
----@param self REC_Library.Lib.Zone
+---@param self RecLib.Lib.Zone
 local function drawPoly(self)
 
     local c = self.debugColour or defaultColour
@@ -402,15 +402,15 @@ local function ensureCheck()
 end
 
 ---@param zoneType "sphere" | "box" | "poly"
----@param options REC_Library.Lib.Zone.Options
----@param contains fun(self: REC_Library.Lib.Zone, coords: vector3): boolean
----@param draw fun(self: REC_Library.Lib.Zone)
----@return REC_Library.Lib.Zone
+---@param options RecLib.Lib.Zone.Options
+---@param contains fun(self: RecLib.Lib.Zone, coords: vector3): boolean
+---@param draw fun(self: RecLib.Lib.Zone)
+---@return RecLib.Lib.Zone
 local function register(zoneType, options, contains, draw)
 
     nextId += 1
 
-    local zone = options --[[@as REC_Library.Lib.Zone]]
+    local zone = options --[[@as RecLib.Lib.Zone]]
     zone.id = nextId
     zone.type = zoneType
     zone.debug = zone.debug == true
@@ -438,8 +438,8 @@ end
 ---[[
 ---     Builders
 ---]]
----@param options REC_Library.Lib.Zone.Options
----@return REC_Library.Lib.Zone
+---@param options RecLib.Lib.Zone.Options
+---@return RecLib.Lib.Zone
 function zones.sphere(options)
 
     assert(type(options) == "table", "options must be a table")
@@ -453,8 +453,8 @@ function zones.sphere(options)
     return register("sphere", options, sphereContains, drawSphere)
 end
 
----@param options REC_Library.Lib.Zone.Options
----@return REC_Library.Lib.Zone
+---@param options RecLib.Lib.Zone.Options
+---@return RecLib.Lib.Zone
 function zones.box(options)
 
     assert(type(options) == "table", "options must be a table")
@@ -467,8 +467,8 @@ function zones.box(options)
     return register("box", options, boxContains, drawBox)
 end
 
----@param options REC_Library.Lib.Zone.Options
----@return REC_Library.Lib.Zone
+---@param options RecLib.Lib.Zone.Options
+---@return RecLib.Lib.Zone
 function zones.poly(options)
 
     assert(type(options) == "table", "options must be a table")
@@ -503,12 +503,12 @@ function zones.poly(options)
     return register("poly", options, polyContains, drawPoly)
 end
 
----@return table<integer, REC_Library.Lib.Zone>
+---@return table<integer, RecLib.Lib.Zone>
 function zones.getAllZones()
     return registry
 end
 
----@return table<integer, REC_Library.Lib.Zone>
+---@return table<integer, RecLib.Lib.Zone>
 function zones.getCurrentZones()
 
     local current = {}

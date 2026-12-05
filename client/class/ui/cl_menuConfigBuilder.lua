@@ -1,20 +1,20 @@
 
----@type REC_Library.Client.Class.UI.MenuItemConfigBuilder
-local MenuItemConfigBuilder = require "@REC_Library.client.class.ui.cl_menuItemConfigBuilder"
+---@type RecLib.Client.Class.UI.MenuItemConfigBuilder
+local MenuItemConfigBuilder = require "@rec_lib.client.class.ui.cl_menuItemConfigBuilder"
 
----@alias REC_Library.Lib.Menu.Position "top-left" | "top-center" | "top-right" | "left-center" | "center" | "right-center" | "bottom-left" | "bottom-center" | "bottom-right"
+---@alias RecLib.Lib.Menu.Position "top-left" | "top-center" | "top-right" | "left-center" | "center" | "right-center" | "bottom-left" | "bottom-center" | "bottom-right"
 
----@class REC_Library.Client.Class.UI.MenuConfigBuilder
+---@class RecLib.Client.Class.UI.MenuConfigBuilder
 ---@field id string
 ---@field title string
 ---@field subtitle? string
----@field position? REC_Library.Lib.Menu.Position
+---@field position? RecLib.Lib.Menu.Position
 ---@field color? string
 ---@field banner? string image URL
 ---@field visibleItems? integer
 ---@field width? integer
 ---@field canClose? boolean
----@field items REC_Library.Client.Class.UI.MenuItemConfigBuilder[]
+---@field items RecLib.Client.Class.UI.MenuItemConfigBuilder[]
 ---@field onOpen? fun()
 ---@field onClose? fun(reason: string)
 ---@field onBack? fun()
@@ -51,7 +51,7 @@ function MenuConfigBuilder:setSubtitle(value)
     return self
 end
 
----@param value? REC_Library.Lib.Menu.Position
+---@param value? RecLib.Lib.Menu.Position
 ---@return self
 function MenuConfigBuilder:setPosition(value)
     if value == nil then return self end
@@ -141,7 +141,7 @@ function MenuConfigBuilder:setOnSwitch(value)
     return self
 end
 
----@param item REC_Library.Client.Class.UI.MenuItemConfigBuilder
+---@param item RecLib.Client.Class.UI.MenuItemConfigBuilder
 ---@return self
 function MenuConfigBuilder:addItem(item)
     assert(type(item) == "table", "item must be a builder or table")
@@ -152,7 +152,7 @@ function MenuConfigBuilder:addItem(item)
     return self
 end
 
----@return REC_Library.Client.Class.UI.MenuConfigBuilder
+---@return RecLib.Client.Class.UI.MenuConfigBuilder
 function MenuConfigBuilder:build()
     local result = MenuConfigBuilder:new(self.id, self.title)
     result:setSubtitle(self.subtitle):setPosition(self.position):setColor(self.color):setBanner(self.banner)

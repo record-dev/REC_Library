@@ -1,16 +1,16 @@
 
----@class REC_Library.Server.Class.Manager.OwnershipManagerConfigBuilder
+---@class RecLib.Server.Class.Manager.OwnershipManagerConfigBuilder
 ---@field resourceName string
 ---@field waitTime number
 ---@field threadId? number thread ID
 ---@field playerToNetIds table<number, number[]> Array for linking owner and net ID
----@field netIdsData table<number, REC_Library.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities> Array for linking net IDs to owners
----@field onRegister? fun(self: REC_Library.Server.Class.Manager.OwnershipManager, netId: number)
----@field onUnregister? fun(self: REC_Library.Server.Class.Manager.OwnershipManager, netId: number)
----@field onStart? fun(self: REC_Library.Server.Class.Manager.OwnershipManager, ...)
----@field onStop? fun(self: REC_Library.Server.Class.Manager.OwnershipManager, ...)
----@field onCheckOwnership? fun(self: REC_Library.Server.Class.Manager.OwnershipManager, handle: number, netId: number, oldOwner: number, newOwner: number)
----@field onUpdateOwnership? fun(self: REC_Library.Server.Class.Manager.OwnershipManager, handle: number, netId: number, oldOwner: number, newOwner: number, reason?: string)
+---@field netIdsData table<number, RecLib.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities> Array for linking net IDs to owners
+---@field onRegister? fun(self: RecLib.Server.Class.Manager.OwnershipManager, netId: number)
+---@field onUnregister? fun(self: RecLib.Server.Class.Manager.OwnershipManager, netId: number)
+---@field onStart? fun(self: RecLib.Server.Class.Manager.OwnershipManager, ...)
+---@field onStop? fun(self: RecLib.Server.Class.Manager.OwnershipManager, ...)
+---@field onCheckOwnership? fun(self: RecLib.Server.Class.Manager.OwnershipManager, handle: number, netId: number, oldOwner: number, newOwner: number)
+---@field onUpdateOwnership? fun(self: RecLib.Server.Class.Manager.OwnershipManager, handle: number, netId: number, oldOwner: number, newOwner: number, reason?: string)
 ---@field hasRunningMonitor boolean
 local OwnershipManagerConfigBuilder = {}
 OwnershipManagerConfigBuilder.__index = OwnershipManagerConfigBuilder
@@ -37,7 +37,7 @@ function OwnershipManagerConfigBuilder:setWaitTime(waitTime)
 end
 
 ---Callback when registering
----@param onRegister fun(self: REC_Library.Server.Class.Manager.OwnershipManager, netId: number)|nil
+---@param onRegister fun(self: RecLib.Server.Class.Manager.OwnershipManager, netId: number)|nil
 ---@return self callback
 function OwnershipManagerConfigBuilder:setOnRegister(onRegister)
     if onRegister == nil then return self end
@@ -47,7 +47,7 @@ function OwnershipManagerConfigBuilder:setOnRegister(onRegister)
 end
 
 ---Callback when unregistering
----@param onUnregister fun(self: REC_Library.Server.Class.Manager.OwnershipManager, netId: number)|nil
+---@param onUnregister fun(self: RecLib.Server.Class.Manager.OwnershipManager, netId: number)|nil
 ---@return self callback
 function OwnershipManagerConfigBuilder:setOnUnregister(onUnregister)
     if onUnregister == nil then return self end
@@ -57,7 +57,7 @@ function OwnershipManagerConfigBuilder:setOnUnregister(onUnregister)
 end
 
 ---Callback at start
----@param onStart fun(self: REC_Library.Server.Class.Manager.OwnershipManager, ...)|nil
+---@param onStart fun(self: RecLib.Server.Class.Manager.OwnershipManager, ...)|nil
 ---@return self callback
 function OwnershipManagerConfigBuilder:setOnStart(onStart)
     if onStart == nil then return self end
@@ -67,7 +67,7 @@ function OwnershipManagerConfigBuilder:setOnStart(onStart)
 end
 
 ---Callback on exit
----@param onStop fun(self: REC_Library.Server.Class.Manager.OwnershipManager, ...)|nil
+---@param onStop fun(self: RecLib.Server.Class.Manager.OwnershipManager, ...)|nil
 ---@return self callback
 function OwnershipManagerConfigBuilder:setOnStop(onStop)
     if onStop == nil then return self end
@@ -77,7 +77,7 @@ function OwnershipManagerConfigBuilder:setOnStop(onStop)
 end
 
 ---Callback during ownership confirmation
----@param onCheckOwnership fun(self: REC_Library.Server.Class.Manager.OwnershipManager, handle: number, netId: number, oldOwner: number, newOwner: number)|nil
+---@param onCheckOwnership fun(self: RecLib.Server.Class.Manager.OwnershipManager, handle: number, netId: number, oldOwner: number, newOwner: number)|nil
 ---@return self callback
 function OwnershipManagerConfigBuilder:setOnCheckOwnership(onCheckOwnership)
     if onCheckOwnership == nil then return self end
@@ -87,7 +87,7 @@ function OwnershipManagerConfigBuilder:setOnCheckOwnership(onCheckOwnership)
 end
 
 ---Callback when updating ownership
----@param onUpdateOwnership fun(self: REC_Library.Server.Class.Manager.OwnershipManager, handle: number, netId: number, oldOwner: number, newOwner: number, reason?: string)|nil
+---@param onUpdateOwnership fun(self: RecLib.Server.Class.Manager.OwnershipManager, handle: number, netId: number, oldOwner: number, newOwner: number, reason?: string)|nil
 ---@return self callback
 function OwnershipManagerConfigBuilder:setOnUpdateOwnership(onUpdateOwnership)
     if onUpdateOwnership == nil then return self end
@@ -106,17 +106,17 @@ function OwnershipManagerConfigBuilder:build()
     return finalOptions
 end
 
----@class REC_Library.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities
+---@class RecLib.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities
 ---@field handle number Entity handle
 ---@field owner number ID of the player who has ownership
----@field callbacks REC_Library.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities.Callbacks
+---@field callbacks RecLib.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities.Callbacks
 ---@field isChecking boolean Flag whether checking is in progress
 ---@field isUnregisting boolean Is it being canceled?
 
----@class REC_Library.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities.Callbacks
----@field [string] fun(self: REC_Library.Server.Class.Manager.OwnershipManager, handle: number, netId: number, oldOwner: number, newOwner: number)
----@field onUnregister? fun(self: REC_Library.Server.Class.Manager.OwnershipManager, newOwner: number)
----@field onCheckOwnership? fun(self: REC_Library.Server.Class.Manager.OwnershipManager, handle: number, netId: number, oldOwner: number, newOwner: number)
----@field onUpdateOwnership? fun(self: REC_Library.Server.Class.Manager.OwnershipManager, handle: number, netId: number, oldOwner: number, newOwner: number)
+---@class RecLib.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities.Callbacks
+---@field [string] fun(self: RecLib.Server.Class.Manager.OwnershipManager, handle: number, netId: number, oldOwner: number, newOwner: number)
+---@field onUnregister? fun(self: RecLib.Server.Class.Manager.OwnershipManager, newOwner: number)
+---@field onCheckOwnership? fun(self: RecLib.Server.Class.Manager.OwnershipManager, handle: number, netId: number, oldOwner: number, newOwner: number)
+---@field onUpdateOwnership? fun(self: RecLib.Server.Class.Manager.OwnershipManager, handle: number, netId: number, oldOwner: number, newOwner: number)
 
 return OwnershipManagerConfigBuilder

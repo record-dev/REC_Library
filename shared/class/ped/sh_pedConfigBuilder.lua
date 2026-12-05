@@ -1,5 +1,5 @@
 
----@class REC_Library.Shared.Class.Ped.PedConfig
+---@class RecLib.Shared.Class.Ped.PedConfig
 ---@field uid? string
 ---@field handle integer
 ---@field netId integer
@@ -14,14 +14,14 @@
 ---@field weapon? string
 ---@field weaponHash? number
 ---@field weaponAmmo? number
----@field weaponComponents? REC_Library.Shared.Class.Ped.PedConfigBuilder.Weapon.Components[]
+---@field weaponComponents? RecLib.Shared.Class.Ped.PedConfigBuilder.Weapon.Components[]
 ---@field defaultRelationshipGroup? number
 ---@field relationshipGroup? number
 ---@field interiorId integer
 ---@field roomHashKey integer
----@field proofs? REC_Library.Shared.Class.Entity.EntityProofsConfigBuilder
----@field components? REC_Library.Shared.Class.Ped.PedComponentsConfigBuilder
----@field targetOptions? REC_Library.Client.Class.Target.OX.OXTargetConfigBuilder|REC_Library.Client.Class.Target.QB.QBTargetConfigBuilder|nil
+---@field proofs? RecLib.Shared.Class.Entity.EntityProofsConfigBuilder
+---@field components? RecLib.Shared.Class.Ped.PedComponentsConfigBuilder
+---@field targetOptions? RecLib.Client.Class.Target.OX.OXTargetConfigBuilder|RecLib.Client.Class.Target.QB.QBTargetConfigBuilder|nil
 ---@field spawnedCoords vector3
 ---@field spawnedHeading number
 ---@field spawnTimeout integer
@@ -34,7 +34,7 @@
 ---@field isInvincible boolean
 ---@field isResolving boolean
 
----@class REC_Library.Shared.Class.Ped.PedConfigBuilder: REC_Library.Shared.Class.Ped.PedConfig
+---@class RecLib.Shared.Class.Ped.PedConfigBuilder: RecLib.Shared.Class.Ped.PedConfig
 local PedConfigBuilder = {}
 PedConfigBuilder.__index = PedConfigBuilder
 
@@ -107,7 +107,7 @@ end
 
 ---@param weaponModel string|nil weapon model
 ---@param weaponAmmo? number Number of weapon ammo
----@param weaponComponents? REC_Library.Shared.Class.Ped.PedConfigBuilder.Weapon.Components[] Weapon parts
+---@param weaponComponents? RecLib.Shared.Class.Ped.PedConfigBuilder.Weapon.Components[] Weapon parts
 ---@return self PedConfigBuilder chain method
 function PedConfigBuilder:setWeapon(weaponModel, weaponAmmo, weaponComponents)
     if weaponModel == nil then return self end
@@ -159,7 +159,7 @@ function PedConfigBuilder:setRoomKey(roomKey)
 end
 
 ---Resistance settings
----@param proofs REC_Library.Shared.Class.Entity.EntityProofsConfigBuilder|nil
+---@param proofs RecLib.Shared.Class.Entity.EntityProofsConfigBuilder|nil
 ---@return self PedConfigBuilder chain method
 function PedConfigBuilder:setProofs(proofs)
     if proofs == nil then return self end
@@ -247,6 +247,6 @@ end
 
 return PedConfigBuilder
 
----@class REC_Library.Shared.Class.Ped.PedConfigBuilder.Weapon.Components
+---@class RecLib.Shared.Class.Ped.PedConfigBuilder.Weapon.Components
 ---@field model string
 ---@field modelHash integer

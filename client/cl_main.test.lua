@@ -1,9 +1,9 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@type REC_Library.Client.API, REC_Library.Shared.API
-local clApi, shApi = require "@REC_Library.client.cl_api", require "@REC_Library.shared.sh_api"
+---@type RecLib.Client.API, RecLib.Shared.API
+local clApi, shApi = require "@rec_lib.client.cl_api", require "@rec_lib.shared.sh_api"
 local animations = shApi.Animations
 
 RegisterCommand("rl-logout", function()
@@ -194,7 +194,7 @@ end, false)
 RegisterCommand("rl-subtitle", function (_, args)
     lib.showSubtitle({
         text     = "Get to the ~y~marked location~s~ before the timer runs out.",
-        name     = "REC_Library",
+        name     = "rec_lib",
         duration = tonumber(args[1]),
     })
 end, false)
@@ -237,7 +237,7 @@ lib.addCommand("rl-input", {
         }
     end)()
 
-    local values = lib.inputDialog("REC_Library input", rows, { allowCancel = true, })
+    local values = lib.inputDialog("rec_lib input", rows, { allowCancel = true, })
     if values == nil then
         utils:debugPrint("^3input dialog is cancelled...^0")
         return
@@ -264,11 +264,11 @@ end)
 ---]]
 ---@param duration? number
 ---@param position? string
----@return REC_Library.Lib.Progress.Data
+---@return RecLib.Lib.Progress.Data
 local function buildProgressData(duration, position)
     return {
         duration    = duration or 5000,
-        label       = "REC_Library progress",
+        label       = "rec_lib progress",
         position    = position == "middle" and "middle" or "bottom",
         canCancel   = true,
         useWhileDead = false,
@@ -425,7 +425,7 @@ end)
 ---[[
 ---     Menu builder sample
 ---]]
----@type REC_Library.Client.Class.UI.Menu|nil, REC_Library.Client.Class.UI.Menu|nil
+---@type RecLib.Client.Class.UI.Menu|nil, RecLib.Client.Class.UI.Menu|nil
 local sampleMenu, sampleDetailsMenu = nil, nil
 
 ---@return table<string, string>
@@ -445,7 +445,7 @@ local function createMenuSample()
     local strings = menuSampleStrings()
 
     ---@param id string
-    ---@param value? REC_Library.Lib.Menu.Value
+    ---@param value? RecLib.Lib.Menu.Value
     local function report(id, value)
         local displayValue = tostring(value)
         if type(value) == "boolean" then
@@ -539,4 +539,27 @@ lib.addCommand("rl-menuclose", {
     if id == "rl-menu-sample" or id == "rl-menu-sample-details" then
         lib.hideMenu()
     end
+end)
+
+
+lib.addCommand("rectheme", {
+    help = "Switch the NUI theme at runtime, reset drops this resource's override (debug)",
+    params = {
+        { name = "name", help = "rec / ox / farm / reset (empty prints the current theme)", optional = true, },
+    },
+}, function (_, args)
+
+    local name = args.name
+    if name == nil then
+        local theme = lib.getTheme()
+        utils:debugPrint(("^5theme: %s (owner: %s)^0"):format(theme.name, tostring(theme.owner)))
+        return
+    end
+
+    if name == "reset" then
+        utils:debugPrint(("^5theme reset: %s^0"):format(tostring(lib.resetTheme())))
+        return
+    end
+
+    utils:debugPrint(("^5theme set %s: %s^0"):format(name, tostring(lib.setTheme(name))))
 end)

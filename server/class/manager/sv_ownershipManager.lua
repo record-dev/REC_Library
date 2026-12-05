@@ -1,18 +1,18 @@
 
----@type REC_Library.Server.Utils
-local utils = require "@REC_Library.server.sv_utils"
+---@type RecLib.Server.Utils
+local utils = require "@rec_lib.server.sv_utils"
 
 ---[[
 --- Class responsible for figuring out who has ownership
 ---]]
 
----@class REC_Library.Server.Class.Manager.OwnershipManager
----@field info REC_Library.Server.Class.Manager.OwnershipManagerConfigBuilder
+---@class RecLib.Server.Class.Manager.OwnershipManager
+---@field info RecLib.Server.Class.Manager.OwnershipManagerConfigBuilder
 local OwnershipManager = {}
 OwnershipManager.__index = OwnershipManager
 
 ---instantiation
----@param config REC_Library.Server.Class.Manager.OwnershipManagerConfigBuilder
+---@param config RecLib.Server.Class.Manager.OwnershipManagerConfigBuilder
 ---@return self
 function OwnershipManager:new(config)
     local instance = setmetatable({}, self)
@@ -22,7 +22,7 @@ end
 
 ---Register as a monitoring target
 ---@param netId number NetId to register
----@param callbacks? REC_Library.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities.Callbacks Callback registration
+---@param callbacks? RecLib.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities.Callbacks Callback registration
 ---@return boolean success or not
 function OwnershipManager:register(netId, callbacks)
     local info = self.info
@@ -432,7 +432,7 @@ end
 
 ---Get management information from NetId
 ---@param netId integer
----@return REC_Library.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities|nil
+---@return RecLib.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities|nil
 function OwnershipManager:getDataByNetId(netId)
     local info = self.info
     local data = info.netIdsData[netId]

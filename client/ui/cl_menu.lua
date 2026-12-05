@@ -1,34 +1,34 @@
 
----@type REC_Library.Client.UI.Nui
-local nui = require "@REC_Library.client.ui.cl_nui"
+---@type RecLib.Client.UI.Nui
+local nui = require "@rec_lib.client.ui.cl_nui"
 
----@type REC_Library.Client.Class.UI.MenuConfigBuilder
-local MenuConfigBuilder = require "@REC_Library.client.class.ui.cl_menuConfigBuilder"
+---@type RecLib.Client.Class.UI.MenuConfigBuilder
+local MenuConfigBuilder = require "@rec_lib.client.class.ui.cl_menuConfigBuilder"
 
----@type REC_Library.Client.Class.UI.MenuItemConfigBuilder
-local MenuItemConfigBuilder = require "@REC_Library.client.class.ui.cl_menuItemConfigBuilder"
+---@type RecLib.Client.Class.UI.MenuItemConfigBuilder
+local MenuItemConfigBuilder = require "@rec_lib.client.class.ui.cl_menuItemConfigBuilder"
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@type REC_Library.Shared.Config
-local shCfg = require "@REC_Library.shared.sh_config"
+---@type RecLib.Shared.Config
+local shCfg = require "@rec_lib.shared.sh_config"
 
----@class REC_Library.Client.UI.Menu.Entry
----@field config REC_Library.Client.Class.UI.MenuConfigBuilder
+---@class RecLib.Client.UI.Menu.Entry
+---@field config RecLib.Client.Class.UI.MenuConfigBuilder
 ---@field selected? string
 
----@type table<string, table<string, REC_Library.Client.UI.Menu.Entry>>
+---@type table<string, table<string, RecLib.Client.UI.Menu.Entry>>
 local menus = {}
 
----@type { owner: string, entry: REC_Library.Client.UI.Menu.Entry, token: integer }|nil
+---@type { owner: string, entry: RecLib.Client.UI.Menu.Entry, token: integer }|nil
 local active = nil
----@type REC_Library.Client.UI.Menu.Entry[]
+---@type RecLib.Client.UI.Menu.Entry[]
 local history = {}
 local sequence = 0
 local controlsRunning = false
 
----@param key REC_Library.Shared.Config.MenuSound
+---@param key RecLib.Shared.Config.MenuSound
 local function playSound(key)
     local sound = shCfg.ui.menu.sounds[key]
     if sound == false or sound == nil then return end
@@ -79,13 +79,13 @@ local function invoke(callback, ...)
     end
 end
 
----@param item REC_Library.Client.Class.UI.MenuItemConfigBuilder
+---@param item RecLib.Client.Class.UI.MenuItemConfigBuilder
 ---@return boolean
 local function selectable(item)
     return item.disabled ~= true and item.type ~= "label"
 end
 
----@param entry REC_Library.Client.UI.Menu.Entry
+---@param entry RecLib.Client.UI.Menu.Entry
 local function ensureSelection(entry)
     for _, item in ipairs(entry.config.items) do
         if item.id == entry.selected and selectable(item) == true then return end
@@ -131,7 +131,7 @@ local function close(reason, notify)
 end
 
 ---@param resource string
----@param entry REC_Library.Client.UI.Menu.Entry
+---@param entry RecLib.Client.UI.Menu.Entry
 local function show(resource, entry)
     sequence = sequence + 1
     active = { owner = resource, entry = entry, token = sequence, }
@@ -141,7 +141,7 @@ local function show(resource, entry)
     invoke(entry.config.onOpen)
 end
 
----@param config REC_Library.Client.Class.UI.MenuConfigBuilder
+---@param config RecLib.Client.Class.UI.MenuConfigBuilder
 ---@return boolean
 function lib.registerMenu(config)
     local resource = owner()
@@ -204,7 +204,7 @@ end
 
 ---@param id string
 ---@param itemId string
----@return REC_Library.Lib.Menu.Value|nil
+---@return RecLib.Lib.Menu.Value|nil
 function lib.getMenuValue(id, itemId)
     local resource = owner()
     local entry = menus[resource] ~= nil and menus[resource][id] or nil
@@ -241,9 +241,9 @@ function lib.updateMenuItem(id, itemId, patch)
     return false
 end
 
----@param item REC_Library.Client.Class.UI.MenuItemConfigBuilder
+---@param item RecLib.Client.Class.UI.MenuItemConfigBuilder
 ---@param direction integer
----@return REC_Library.Lib.Menu.Value|nil
+---@return RecLib.Lib.Menu.Value|nil
 local function nextValue(item, direction)
     if item.type == "checkbox" or item.type == "confirm" then
         return item.value == false

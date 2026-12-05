@@ -1,14 +1,14 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@class REC_Library.Client.Class.Manager.BlipManager
----@field info REC_Library.Client.Class.Manager.BlipManagerConfigBuilder
+---@class RecLib.Client.Class.Manager.BlipManager
+---@field info RecLib.Client.Class.Manager.BlipManagerConfigBuilder
 local BlipManager = {}
 BlipManager.__index = BlipManager
 
 ---instantiation
----@param config REC_Library.Client.Class.Manager.BlipManagerConfigBuilder
+---@param config RecLib.Client.Class.Manager.BlipManagerConfigBuilder
 ---@return self
 function BlipManager:new(config)
     local instance = setmetatable({}, self)
@@ -18,7 +18,7 @@ end
 
 ---Registration
 ---@param uid string
----@param blip REC_Library.Client.Class.Blip.Blip
+---@param blip RecLib.Client.Class.Blip.Blip
 ---@param group? string
 ---@return boolean
 function BlipManager:register(uid, blip, group)
@@ -115,7 +115,7 @@ function BlipManager:doesExist(uid)
 end
 
 ---Get all Blips
----@return table<string, REC_Library.Client.Class.Blip.Blip>|nil
+---@return table<string, RecLib.Client.Class.Blip.Blip>|nil
 function BlipManager:getBlips()
     local info = self.info
     return next(info.blips) ~= nil and info.blips or nil

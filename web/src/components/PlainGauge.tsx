@@ -3,7 +3,7 @@ import { RING_LENGTH, RING_RADIUS } from '../features/useGauge'
 import { t } from '../i18n'
 import type { GaugeConfig } from '../types'
 
-// The native meter REC_HeistManager used to draw, in CSS: DrawRect 0.1 x 0.012 of the screen
+// The native meter rec_heistmanager used to draw, in CSS: DrawRect 0.1 x 0.012 of the screen
 // with a black 160/255 back and a 230/255 fill, the caption 0.035 above in font 4 at scale 0.34.
 
 /** the same in every skin, so a plain gauge looks identical whatever theme is on */

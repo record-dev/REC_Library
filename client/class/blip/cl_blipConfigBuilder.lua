@@ -1,4 +1,4 @@
----@class REC_Library.Client.Class.Blip.BlipConfigBuilder
+---@class RecLib.Client.Class.Blip.BlipConfigBuilder
 ---@field id number
 ---@field name string
 ---@field sprite number

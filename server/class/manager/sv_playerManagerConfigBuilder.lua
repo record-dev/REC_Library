@@ -1,22 +1,22 @@
 
----@class REC_Library.Server.Class.Manager.PlayerManagerConfig
+---@class RecLib.Server.Class.Manager.PlayerManagerConfig
 ---@field threadId? integer
 ---@field sendMessageEvent? string
 ---@field wazitTime integer
----@field players table<string, REC_Library.Server.Class.Player.Player>
----@field onStart? fun(self: REC_Library.Server.Class.Manager.PlayerManager)
----@field onStop? fun(self: REC_Library.Server.Class.Manager.PlayerManager)
----@field onRegistered? fun(self: REC_Library.Server.Class.Manager.PlayerManager, player: REC_Library.Server.Class.Player.Player)
----@field onUnregistered? fun(self: REC_Library.Server.Class.Manager.PlayerManager, player: REC_Library.Server.Class.Player.Player)
----@field onUpdated? fun(self: REC_Library.Server.Class.Manager.PlayerManager, player: REC_Library.Server.Class.Player.Player)
----@field onRoutingBucketChanged? fun(self: REC_Library.Server.Class.Manager.PlayerManager, player: REC_Library.Server.Class.Player.Player, oldBucket: integer, newBucket: integer)
----@field onPlayerConnecting? fun(self: REC_Library.Server.Class.Manager.PlayerManager, playerSrc: integer, playerName: string, setKickReason: fun(reason: string), deferrals: { defer: any, done: any, handover: any, presentCard: any, update: any })
----@field onPlayerJoined? fun(self: REC_Library.Server.Class.Manager.PlayerManager, playerSrc: string, ...)
----@field onPlayerDropped? fun(self: REC_Library.Server.Class.Manager.PlayerManager, playerSrc: string, ...)
+---@field players table<string, RecLib.Server.Class.Player.Player>
+---@field onStart? fun(self: RecLib.Server.Class.Manager.PlayerManager)
+---@field onStop? fun(self: RecLib.Server.Class.Manager.PlayerManager)
+---@field onRegistered? fun(self: RecLib.Server.Class.Manager.PlayerManager, player: RecLib.Server.Class.Player.Player)
+---@field onUnregistered? fun(self: RecLib.Server.Class.Manager.PlayerManager, player: RecLib.Server.Class.Player.Player)
+---@field onUpdated? fun(self: RecLib.Server.Class.Manager.PlayerManager, player: RecLib.Server.Class.Player.Player)
+---@field onRoutingBucketChanged? fun(self: RecLib.Server.Class.Manager.PlayerManager, player: RecLib.Server.Class.Player.Player, oldBucket: integer, newBucket: integer)
+---@field onPlayerConnecting? fun(self: RecLib.Server.Class.Manager.PlayerManager, playerSrc: integer, playerName: string, setKickReason: fun(reason: string), deferrals: { defer: any, done: any, handover: any, presentCard: any, update: any })
+---@field onPlayerJoined? fun(self: RecLib.Server.Class.Manager.PlayerManager, playerSrc: string, ...)
+---@field onPlayerDropped? fun(self: RecLib.Server.Class.Manager.PlayerManager, playerSrc: string, ...)
 ---@field hasInitialized boolean
 ---@field isMonitorActive boolean
 
----@class REC_Library.Server.Class.Manager.PlayerManagerConfigBuilder: REC_Library.Server.Class.Manager.PlayerManagerConfig
+---@class RecLib.Server.Class.Manager.PlayerManagerConfigBuilder: RecLib.Server.Class.Manager.PlayerManagerConfig
 local PlayerManagerConfigBuilder = {}
 PlayerManagerConfigBuilder.__index = PlayerManagerConfigBuilder
 
@@ -51,7 +51,7 @@ function PlayerManagerConfigBuilder:setSendMessageEvent(sendMessageEvent)
 end
 
 ---Callback when monitoring starts
----@param onStart fun(self: REC_Library.Server.Class.Manager.PlayerManager)|nil
+---@param onStart fun(self: RecLib.Server.Class.Manager.PlayerManager)|nil
 ---@return self
 function PlayerManagerConfigBuilder:setOnStart(onStart)
     if onStart == nil then return self end
@@ -61,7 +61,7 @@ function PlayerManagerConfigBuilder:setOnStart(onStart)
 end
 
 ---Callback when monitoring stops
----@param onStop fun(self: REC_Library.Server.Class.Manager.PlayerManager)|nil
+---@param onStop fun(self: RecLib.Server.Class.Manager.PlayerManager)|nil
 ---@return self
 function PlayerManagerConfigBuilder:setOnStop(onStop)
     if onStop == nil then return self end
@@ -71,7 +71,7 @@ function PlayerManagerConfigBuilder:setOnStop(onStop)
 end
 
 ---Callback when registering a player
----@param onRegistered fun(self: REC_Library.Server.Class.Manager.PlayerManager, player: REC_Library.Server.Class.Player.Player)|nil
+---@param onRegistered fun(self: RecLib.Server.Class.Manager.PlayerManager, player: RecLib.Server.Class.Player.Player)|nil
 ---@return self
 function PlayerManagerConfigBuilder:setOnRegistered(onRegistered)
     if onRegistered == nil then return self end
@@ -81,7 +81,7 @@ function PlayerManagerConfigBuilder:setOnRegistered(onRegistered)
 end
 
 ---Callback when updating player
----@param onUpdated fun(self: REC_Library.Server.Class.Manager.PlayerManager, player: REC_Library.Server.Class.Player.Player)|nil
+---@param onUpdated fun(self: RecLib.Server.Class.Manager.PlayerManager, player: RecLib.Server.Class.Player.Player)|nil
 ---@return self
 function PlayerManagerConfigBuilder:setOnUpdate(onUpdated)
     if onUpdated == nil then return self end
@@ -91,7 +91,7 @@ function PlayerManagerConfigBuilder:setOnUpdate(onUpdated)
 end
 
 ---Callback when routing bucket changes
----@param onRoutingBucketChanged fun(self: REC_Library.Server.Class.Manager.PlayerManager, player: REC_Library.Server.Class.Player.Player, oldBucket: integer, newBucket: integer)|nil
+---@param onRoutingBucketChanged fun(self: RecLib.Server.Class.Manager.PlayerManager, player: RecLib.Server.Class.Player.Player, oldBucket: integer, newBucket: integer)|nil
 ---@return self
 function PlayerManagerConfigBuilder:setOnRoutingBucketChanged(onRoutingBucketChanged)
     if onRoutingBucketChanged == nil then return self end
@@ -101,7 +101,7 @@ function PlayerManagerConfigBuilder:setOnRoutingBucketChanged(onRoutingBucketCha
 end
 
 ---Callback when canceling player registration
----@param onUnregistered fun(self: REC_Library.Server.Class.Manager.PlayerManager, player: REC_Library.Server.Class.Player.Player)|nil
+---@param onUnregistered fun(self: RecLib.Server.Class.Manager.PlayerManager, player: RecLib.Server.Class.Player.Player)|nil
 ---@return self
 function PlayerManagerConfigBuilder:setOnUnregistered(onUnregistered)
     if onUnregistered == nil then return self end
@@ -111,7 +111,7 @@ function PlayerManagerConfigBuilder:setOnUnregistered(onUnregistered)
 end
 
 ---Corback when connecting player
----@param onPlayerConnecting fun(self: REC_Library.Server.Class.Manager.PlayerManager, playerSrc: integer, playerName: string, setKickReason: fun(reason: string), deferrals: { defer: any, done: any, handover: any, presentCard: any, update: any })|nil
+---@param onPlayerConnecting fun(self: RecLib.Server.Class.Manager.PlayerManager, playerSrc: integer, playerName: string, setKickReason: fun(reason: string), deferrals: { defer: any, done: any, handover: any, presentCard: any, update: any })|nil
 ---@return self
 function PlayerManagerConfigBuilder:setOnPlayerConnecting(onPlayerConnecting)
     if onPlayerConnecting == nil then return self end
@@ -121,7 +121,7 @@ function PlayerManagerConfigBuilder:setOnPlayerConnecting(onPlayerConnecting)
 end
 
 ---Corback when player joins
----@param onPlayerJoined fun(self: REC_Library.Server.Class.Manager.PlayerManager, playerSrc: string, ...)|nil
+---@param onPlayerJoined fun(self: RecLib.Server.Class.Manager.PlayerManager, playerSrc: string, ...)|nil
 ---@return self
 function PlayerManagerConfigBuilder:setOnPlayerJoined(onPlayerJoined)
     if onPlayerJoined == nil then return self end
@@ -132,7 +132,7 @@ end
 
 
 ---Corback when player disconnects
----@param onPlayerDropped fun(self: REC_Library.Server.Class.Manager.PlayerManager, playerSrc: string, ...)|nil
+---@param onPlayerDropped fun(self: RecLib.Server.Class.Manager.PlayerManager, playerSrc: string, ...)|nil
 ---@return self
 function PlayerManagerConfigBuilder:setOnPlayerDropped(onPlayerDropped)
     if onPlayerDropped == nil then return self end

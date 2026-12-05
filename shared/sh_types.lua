@@ -1,7 +1,7 @@
 
----@class REC_Library.Shared.Types
+---@class RecLib.Shared.Types
 
----@class REC_Library.Shared.Types.WorldCoords
+---@class RecLib.Shared.Types.WorldCoords
 ---@field x number
 ---@field y number
 ---@field z number

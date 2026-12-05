@@ -1,13 +1,13 @@
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@class REC_Library.Client.Class.Manager.SessionManager
----@field info REC_Library.Client.Class.Manager.SessionManagerConfigBuilder
+---@class RecLib.Client.Class.Manager.SessionManager
+---@field info RecLib.Client.Class.Manager.SessionManagerConfigBuilder
 local SessionManager = {}
 SessionManager.__index = SessionManager
 
 ---instantiation
----@param config REC_Library.Client.Class.Manager.SessionManagerConfigBuilder
+---@param config RecLib.Client.Class.Manager.SessionManagerConfigBuilder
 ---@return self Session
 function SessionManager:new(config)
     local instance = setmetatable({}, self)
@@ -36,7 +36,7 @@ end
 
 ---Client entity registration
 ---@param uid string Unique distinguished name
----@param entityInstance REC_Library.Client.Class.Object.Object|REC_Library.Client.Class.Ped.Ped|REC_Library.Client.Class.Vehicle.Vehicle Entity instance
+---@param entityInstance RecLib.Client.Class.Object.Object|RecLib.Client.Class.Ped.Ped|RecLib.Client.Class.Vehicle.Vehicle Entity instance
 ---@param zoneName? string Register name of zone to which it belongs
 ---@return boolean
 function SessionManager:registerEntity(uid, entityInstance, zoneName)
@@ -157,7 +157,7 @@ function SessionManager:unregisterEntitiesByZoneName(zoneName, needDestroy)
 end
 
 ---Return all registered information
----@return table<string, REC_Library.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>|nil
+---@return table<string, RecLib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId>|nil
 function SessionManager:getEntities()
     local info = self.info
 
@@ -172,7 +172,7 @@ end
 
 ---Check if it exists based on the specified UID
 ---@param uId string
----@return REC_Library.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId|nil
+---@return RecLib.Client.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId|nil
 function SessionManager:getEntityByUniqueId(uId)
     local info = self.info
 
@@ -187,7 +187,7 @@ end
 
 ---Get all Entities by zone
 ---@param zoneName string Zone identification name
----@return table<string, REC_Library.Client.Class.Object.Object|REC_Library.Client.Class.Ped.Ped|REC_Library.Client.Class.Vehicle.Vehicle>|nil
+---@return table<string, RecLib.Client.Class.Object.Object|RecLib.Client.Class.Ped.Ped|RecLib.Client.Class.Vehicle.Vehicle>|nil
 function SessionManager:getEntitiesByZone(zoneName)
     local info = self.info
 
@@ -207,7 +207,7 @@ function SessionManager:getEntitiesByZone(zoneName)
 end
 
 ---Zone registration
----@param zoneInstance REC_Library.Client.Class.Zone.Zone Zone instance
+---@param zoneInstance RecLib.Client.Class.Zone.Zone Zone instance
 ---@return boolean
 function SessionManager:registerZone(zoneInstance)
     local info = self.info
@@ -331,7 +331,7 @@ function SessionManager:unregisterZones()
 end
 
 ---Get all zones
----@return table<string, REC_Library.Client.Class.Zone.Zone>
+---@return table<string, RecLib.Client.Class.Zone.Zone>
 function SessionManager:getZones()
     local info = self.info
 
@@ -346,7 +346,7 @@ end
 
 ---Blip registration
 ---@param uid string distinguished name
----@param blip REC_Library.Client.Class.Blip.Blip
+---@param blip RecLib.Client.Class.Blip.Blip
 ---@param group? string
 ---@return boolean
 function SessionManager:registerBlip(uid, blip, group)
@@ -419,7 +419,7 @@ function SessionManager:unregisterBlipsByGroup(group)
 end
 
 ---Get all Blips
----@return table<string, REC_Library.Client.Class.Blip.Blip>
+---@return table<string, RecLib.Client.Class.Blip.Blip>
 function SessionManager:getBlips()
     local info = self.info
 

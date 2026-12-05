@@ -1,7 +1,7 @@
 
-local VehicleConfigBuilder = require "@REC_Library.shared.class.vehicle.sh_vehicleConfigBuilder"
+local VehicleConfigBuilder = require "@rec_lib.shared.class.vehicle.sh_vehicleConfigBuilder"
 
----@class REC_Library.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder: REC_Library.Shared.Class.Vehicle.VehicleConfigBuilder
+---@class RecLib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder: RecLib.Shared.Class.Vehicle.VehicleConfigBuilder
 ---@field magnetOffset vector3
 ---@field moveDuration integer
 ---@field hasAttached boolean
@@ -16,7 +16,7 @@ function SkyliftConfigBuilder:new(model, coords, heading)
     assert(coords and type(coords) == "vector3")
     assert(heading and type(heading) == "number")
     local instance = VehicleConfigBuilder:new(model, coords, heading)
-    ---@cast instance REC_Library.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
+    ---@cast instance RecLib.Shared.Class.Vehicle.Skylift.SkyliftConfigBuilder
 
     instance.model = model
     instance.modelHash = joaat(model)

@@ -1,14 +1,14 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@class REC_Library.Client.Class.Camera.Camera
----@field info REC_Library.Client.Class.Camera.CameraConfigBuilder
+---@class RecLib.Client.Class.Camera.Camera
+---@field info RecLib.Client.Class.Camera.CameraConfigBuilder
 local Camera = {}
 Camera.__index = Camera
 
 ---instantiation
----@param config REC_Library.Client.Class.Camera.CameraConfigBuilder
+---@param config RecLib.Client.Class.Camera.CameraConfigBuilder
 ---@return self
 function Camera:new(config)
     local instance = setmetatable({}, self)

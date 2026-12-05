@@ -1,11 +1,11 @@
 
 ---[[
 ---     notify (server)
----     The toast lives in REC_Notify, lib.notify keeps the ox_lib shape so callers do not change.
+---     The toast lives in rec_notify, lib.notify keeps the ox_lib shape so callers do not change.
 ---]]
 
 ---@type string
-local notifyResource = "REC_Notify"
+local notifyResource = "rec_notify"
 
 ---@return boolean
 local function hasNotify()
@@ -20,7 +20,7 @@ local function hasNotify()
 end
 
 ---@param playerId integer|integer[] -1 for everyone
----@param data REC_Library.Lib.Notify.Data
+---@param data RecLib.Lib.Notify.Data
 ---@return boolean
 function lib.notify(playerId, data)
 

@@ -1,20 +1,20 @@
 
-local validator = require "@REC_Library.shared.sh_validator"
+local validator = require "@rec_lib.shared.sh_validator"
 
----@class REC_Library.Server.Class.Simulator.TrackSimulatorConfig
+---@class RecLib.Server.Class.Simulator.TrackSimulatorConfig
 ---@field trackNodes table<integer, vector3>
 ---@field currentNodeIndex integer
 ---@field timeAtNode number
 ---@field trainHandle? integer
 ---@field carriagesHandles? table<integer, integer>
----@field onStartMonitor? fun(self: REC_Library.Server.Class.Simulator.TrackSimulator)
----@field onStopMonitor? fun(self: REC_Library.Server.Class.Simulator.TrackSimulator)
----@field onCurrentTrackNodeIndexChanged? fun(self: REC_Library.Server.Class.Simulator.TrackSimulator)
+---@field onStartMonitor? fun(self: RecLib.Server.Class.Simulator.TrackSimulator)
+---@field onStopMonitor? fun(self: RecLib.Server.Class.Simulator.TrackSimulator)
+---@field onCurrentTrackNodeIndexChanged? fun(self: RecLib.Server.Class.Simulator.TrackSimulator)
 ---@field waitTime number
 ---@field threadId? integer
 ---@field hasRunningMonitor boolean
 
----@class REC_Library.Server.Class.Simulator.TrackSimulatorConfigBuilder: REC_Library.Server.Class.Simulator.TrackSimulatorConfig
+---@class RecLib.Server.Class.Simulator.TrackSimulatorConfigBuilder: RecLib.Server.Class.Simulator.TrackSimulatorConfig
 local TrainManagerConfigBuilder = {}
 TrainManagerConfigBuilder.__index = TrainManagerConfigBuilder
 
@@ -40,7 +40,7 @@ function TrainManagerConfigBuilder:setWaitTime(waitTime)
     return self
 end
 
----@param onStartMonitor fun(self: REC_Library.Server.Class.Simulator.TrackSimulator)|nil
+---@param onStartMonitor fun(self: RecLib.Server.Class.Simulator.TrackSimulator)|nil
 ---@return self
 function TrainManagerConfigBuilder:setOnStartMonitor(onStartMonitor)
     if onStartMonitor == nil then return self end
@@ -48,7 +48,7 @@ function TrainManagerConfigBuilder:setOnStartMonitor(onStartMonitor)
     return self
 end
 
----@param onStopMonitor fun(self: REC_Library.Server.Class.Simulator.TrackSimulator)|nil
+---@param onStopMonitor fun(self: RecLib.Server.Class.Simulator.TrackSimulator)|nil
 ---@return self
 function TrainManagerConfigBuilder:setOnStopMonitor(onStopMonitor)
     if onStopMonitor == nil then return self end
@@ -56,7 +56,7 @@ function TrainManagerConfigBuilder:setOnStopMonitor(onStopMonitor)
     return self
 end
 
----@param onCurrentTrackNodeIndexChanged fun(self: REC_Library.Server.Class.Simulator.TrackSimulator)|nil
+---@param onCurrentTrackNodeIndexChanged fun(self: RecLib.Server.Class.Simulator.TrackSimulator)|nil
 ---@return self
 function TrainManagerConfigBuilder:setOnCurrentTrackNodeIndexChanged(onCurrentTrackNodeIndexChanged)
     if onCurrentTrackNodeIndexChanged == nil then return self end
@@ -65,7 +65,7 @@ function TrainManagerConfigBuilder:setOnCurrentTrackNodeIndexChanged(onCurrentTr
     return self
 end
 
----@return REC_Library.Server.Class.Simulator.TrackSimulatorConfig
+---@return RecLib.Server.Class.Simulator.TrackSimulatorConfig
 function TrainManagerConfigBuilder:build()
     local finalOptions = {}
     for k, v in pairs(self) do

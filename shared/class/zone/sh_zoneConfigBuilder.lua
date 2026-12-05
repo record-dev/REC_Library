@@ -1,25 +1,25 @@
 
----@type REC_Library.Shared.Enums
-local sh_enum = require "@REC_Library.shared.sh_enums"
+---@type RecLib.Shared.Enums
+local sh_enum = require "@rec_lib.shared.sh_enums"
 
----@class REC_Library.Shared.Class.Zone.ZoneConfig
+---@class RecLib.Shared.Class.Zone.ZoneConfig
 ---@field name string
 ---@field roomKey string
 ---@field roomHashKey integer
----@field zone REC_Library.Shared.Zone.Self
----@field zoneType REC_Library.Shared.Enums.ZoneType
----@field options REC_Library.Shared.Class.Zone.PolyZoneConfigBuilder|REC_Library.Shared.Class.Zone.BoxZoneConfigBuilder|REC_Library.Shared.Class.Zone.SphereZoneConfigBuilder
+---@field zone RecLib.Shared.Zone.Self
+---@field zoneType RecLib.Shared.Enums.ZoneType
+---@field options RecLib.Shared.Class.Zone.PolyZoneConfigBuilder|RecLib.Shared.Class.Zone.BoxZoneConfigBuilder|RecLib.Shared.Class.Zone.SphereZoneConfigBuilder
 ---@field isCreated boolean
 ---@field isResolving boolean
 
----@class REC_Library.Shared.Class.Zone.ZoneConfigBuilder: REC_Library.Shared.Class.Zone.ZoneConfig
+---@class RecLib.Shared.Class.Zone.ZoneConfigBuilder: RecLib.Shared.Class.Zone.ZoneConfig
 local ZoneConfigBuilder = {}
 ZoneConfigBuilder.__index = ZoneConfigBuilder
 
 ---instantiation
 ---@param zoneName string Distinguished name of the zone
----@param zoneType REC_Library.Shared.Enums.ZoneType Type of generated zone
----@param options REC_Library.Shared.Class.Zone.PolyZoneConfigBuilder|REC_Library.Shared.Class.Zone.BoxZoneConfigBuilder|REC_Library.Shared.Class.Zone.SphereZoneConfigBuilder Zone ConfigBuilder built into a table
+---@param zoneType RecLib.Shared.Enums.ZoneType Type of generated zone
+---@param options RecLib.Shared.Class.Zone.PolyZoneConfigBuilder|RecLib.Shared.Class.Zone.BoxZoneConfigBuilder|RecLib.Shared.Class.Zone.SphereZoneConfigBuilder Zone ConfigBuilder built into a table
 ---@return self
 function ZoneConfigBuilder:new(zoneName, zoneType, options)
     assert(type(zoneName) == "string", "zoneName must be a string")

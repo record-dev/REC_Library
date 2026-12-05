@@ -1,5 +1,5 @@
 
----@class REC_Library.Shared.Class.Vehicle.VehicleConfig
+---@class RecLib.Shared.Class.Vehicle.VehicleConfig
 ---@field uid? string
 ---@field handle integer
 ---@field netId integer
@@ -11,10 +11,10 @@
 ---@field bodyHealth? number
 ---@field engineHealth? number
 ---@field roomHashKey integer
----@field proofs? REC_Library.Shared.Class.Entity.EntityProofsConfigBuilder
+---@field proofs? RecLib.Shared.Class.Entity.EntityProofsConfigBuilder
 ---@field plate? string
 ---@field fuel? number
----@field mods? REC_Library.Client.Class.Vehicle.VehicleModsConfigBuilder
+---@field mods? RecLib.Client.Class.Vehicle.VehicleModsConfigBuilder
 ---@field spawnedCoords? vector3
 ---@field spawnedHeading? number
 ---@field spawnTimeout integer
@@ -25,7 +25,7 @@
 ---@field isFreezeEntity boolean
 ---@field isResolving boolean
 
----@class REC_Library.Shared.Class.Vehicle.VehicleConfigBuilder: REC_Library.Shared.Class.Vehicle.VehicleConfig
+---@class RecLib.Shared.Class.Vehicle.VehicleConfigBuilder: RecLib.Shared.Class.Vehicle.VehicleConfig
 local VehicleConfigBuilder = {}
 VehicleConfigBuilder.__index = VehicleConfigBuilder
 
@@ -101,7 +101,7 @@ function VehicleConfigBuilder:setRoomKey(roomKey)
     return self
 end
 
----@param proofs REC_Library.Shared.Class.Entity.EntityProofsConfigBuilder|nil
+---@param proofs RecLib.Shared.Class.Entity.EntityProofsConfigBuilder|nil
 ---@return self
 function VehicleConfigBuilder:setProofs(proofs)
     if proofs == nil then return self end

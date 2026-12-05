@@ -5,13 +5,13 @@
 ---     callbacks here, the NUI only gets what it draws and answers with an index.
 ---]]
 
----@type REC_Library.Client.UI.Nui
-local nui = require "@REC_Library.client.ui.cl_nui"
+---@type RecLib.Client.UI.Nui
+local nui = require "@rec_lib.client.ui.cl_nui"
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@class REC_Library.Lib.Context.Option
+---@class RecLib.Lib.Context.Option
 ---@field title? string
 ---@field description? string
 ---@field icon? string font awesome class, "fa-solid fa-gear" or just "gear"
@@ -30,16 +30,16 @@ local utils = require "@REC_Library.client.cl_utils"
 ---@field serverEvent? string
 ---@field args? any
 
----@class REC_Library.Lib.Context.Menu
+---@class RecLib.Lib.Context.Menu
 ---@field id string
 ---@field title string
 ---@field menu? string the menu the back button opens
 ---@field canClose? boolean default true
 ---@field onBack? fun()
 ---@field onExit? fun()
----@field options REC_Library.Lib.Context.Option[] | table<string, REC_Library.Lib.Context.Option>
+---@field options RecLib.Lib.Context.Option[] | table<string, RecLib.Lib.Context.Option>
 
----@type table<string, REC_Library.Lib.Context.Menu>
+---@type table<string, RecLib.Lib.Context.Menu>
 local menus = {}
 
 ---@type string|nil
@@ -48,12 +48,12 @@ local openMenu = nil
 ---[[
 ---     A menu can list options as an array or keyed by title
 ---]]
----@param options REC_Library.Lib.Context.Option[] | table<string, REC_Library.Lib.Context.Option>
----@return REC_Library.Lib.Context.Option[]
+---@param options RecLib.Lib.Context.Option[] | table<string, RecLib.Lib.Context.Option>
+---@return RecLib.Lib.Context.Option[]
 local function normalizeOptions(options)
 
     if options[1] ~= nil or next(options) == nil then
-        return options --[[@as REC_Library.Lib.Context.Option[] ]]
+        return options --[[@as RecLib.Lib.Context.Option[] ]]
     end
 
     local list = {}
@@ -96,7 +96,7 @@ local function normalizeMetadata(metadata)
     return list
 end
 
----@param menu REC_Library.Lib.Context.Menu
+---@param menu RecLib.Lib.Context.Menu
 ---@return table
 local function toNuiMenu(menu)
 
@@ -129,7 +129,7 @@ local function toNuiMenu(menu)
     }
 end
 
----@param context REC_Library.Lib.Context.Menu | REC_Library.Lib.Context.Menu[]
+---@param context RecLib.Lib.Context.Menu | RecLib.Lib.Context.Menu[]
 function lib.registerContext(context)
 
     assert(type(context) == "table", "context must be a table")

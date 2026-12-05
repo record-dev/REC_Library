@@ -5,34 +5,34 @@
 ---     The NUI owns the timer, Lua only remembers what is up so isSubtitleOpen and a NUI reboot work.
 ---]]
 
----@type REC_Library.Shared.Config
-local shCfg = require "@REC_Library.shared.sh_config"
+---@type RecLib.Shared.Config
+local shCfg = require "@rec_lib.shared.sh_config"
 local subtitleCfg = shCfg.ui.subtitle
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@type REC_Library.Client.UI.Nui
-local nui = require "@REC_Library.client.ui.cl_nui"
+---@type RecLib.Client.UI.Nui
+local nui = require "@rec_lib.client.ui.cl_nui"
 
----@type REC_Library.Client.UI.Text
-local text = require "@REC_Library.client.ui.cl_text"
+---@type RecLib.Client.UI.Text
+local text = require "@rec_lib.client.ui.cl_text"
 
----@class REC_Library.Lib.Subtitle.Data
+---@class RecLib.Lib.Subtitle.Data
 ---@field text string|string[] one string per line, ~y~ ~s~ ~n~ colour codes and "[E]" keycaps are drawn
 ---@field name? string speaker name drawn above the text
 ---@field color? string name colour (defaults to config.ui.subtitle.color)
 ---@field duration? integer ms, nil falls back to config.ui.subtitle.defaultDuration, 0 keeps it until lib.hideSubtitle
 ---@field id? string same id updates the subtitle in place
 
----@class REC_Library.Lib.Subtitle.Entry
+---@class RecLib.Lib.Subtitle.Entry
 ---@field id string
 ---@field text string
 ---@field name string|nil
 ---@field color string
 ---@field duration integer 0 stays until hidden
 
----@type { entry: REC_Library.Lib.Subtitle.Entry, expiresAt: integer|nil }|nil
+---@type { entry: RecLib.Lib.Subtitle.Entry, expiresAt: integer|nil }|nil
 local current = nil
 
 ---[[
@@ -52,8 +52,8 @@ end
 ---[[
 ---     shape the data into what the NUI expects
 ---]]
----@param data REC_Library.Lib.Subtitle.Data
----@return REC_Library.Lib.Subtitle.Entry|nil
+---@param data RecLib.Lib.Subtitle.Data
+---@return RecLib.Lib.Subtitle.Entry|nil
 local function build(data)
 
     assert(type(data) == "table", "data must be a table")
@@ -78,7 +78,7 @@ end
 ---[[
 ---     show a subtitle (replaces the one on screen)
 ---]]
----@param data REC_Library.Lib.Subtitle.Data
+---@param data RecLib.Lib.Subtitle.Data
 ---@return string|nil id
 function lib.showSubtitle(data)
 
@@ -150,8 +150,8 @@ nui:onReady(function ()
     nui:send("subtitle", text:remaining(current.entry, current.expiresAt))
 end)
 
-RegisterNetEvent("REC_Library:showSubtitle", lib.showSubtitle)
-RegisterNetEvent("REC_Library:hideSubtitle", lib.hideSubtitle)
+RegisterNetEvent("rec_lib:showSubtitle", lib.showSubtitle)
+RegisterNetEvent("rec_lib:hideSubtitle", lib.hideSubtitle)
 
 exports("showSubtitle", lib.showSubtitle)
 exports("hideSubtitle", lib.hideSubtitle)

@@ -1,16 +1,16 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@type REC_Library.Client.Functions
-local clientFunctions = require "@REC_Library.client.cl_functions"
+---@type RecLib.Client.Functions
+local clientFunctions = require "@rec_lib.client.cl_functions"
 
----@class REC_Library.Client.Class.Vehicle.Vehicle
----@field info REC_Library.Shared.Class.Vehicle.VehicleConfigBuilder
+---@class RecLib.Client.Class.Vehicle.Vehicle
+---@field info RecLib.Shared.Class.Vehicle.VehicleConfigBuilder
 local Vehicle = {}
 Vehicle.__index = Vehicle
 
----@param config REC_Library.Shared.Class.Vehicle.VehicleConfigBuilder
+---@param config RecLib.Shared.Class.Vehicle.VehicleConfigBuilder
 ---@return self
 function Vehicle:new(config)
     local instance = setmetatable({}, self)
@@ -45,7 +45,7 @@ function Vehicle:newFromNetId(entityNetId)
         return nil
     end
 
-    ---@type REC_Library.Shared.Class.Vehicle.VehicleConfigBuilder
+    ---@type RecLib.Shared.Class.Vehicle.VehicleConfigBuilder
     local config = {
         model = "",
         netId = entityNetId,

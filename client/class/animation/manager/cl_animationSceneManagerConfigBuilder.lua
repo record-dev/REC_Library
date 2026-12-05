@@ -1,19 +1,19 @@
 
----@class REC_Library.Client.Class.Animation.Manager.AnimationSceneManagerConfig
+---@class RecLib.Client.Class.Animation.Manager.AnimationSceneManagerConfig
 ---@field pedActor integer
 ---@field objActor integer
----@field propActors table<string, REC_Library.Client.Class.Animation.Manager.AnimationSceneManagerConfig.PropActor>
+---@field propActors table<string, RecLib.Client.Class.Animation.Manager.AnimationSceneManagerConfig.PropActor>
 ---@field animDict string
 ---@field coords vector3
 ---@field rotation vector3
----@field animScenes table<string|REC_Library.Shared.Enums.AnimationSceneTypes, REC_Library.Client.Class.Animation.AnimationScene>
----@field currentAnimKey? string|REC_Library.Shared.Enums.AnimationSceneTypes
----@field camera? REC_Library.Client.Class.Camera.Camera
+---@field animScenes table<string|RecLib.Shared.Enums.AnimationSceneTypes, RecLib.Client.Class.Animation.AnimationScene>
+---@field currentAnimKey? string|RecLib.Shared.Enums.AnimationSceneTypes
+---@field camera? RecLib.Client.Class.Camera.Camera
 ---@field isSetuped boolean
 ---@field isNetworked boolean
 
----@class REC_Library.Client.Class.Animation.Manager.AnimationSceneManagerConfigBuilder: REC_Library.Client.Class.Animation.Manager.AnimationSceneManagerConfig
----@field info REC_Library.Client.Class.Animation.AnimationSceneConfig
+---@class RecLib.Client.Class.Animation.Manager.AnimationSceneManagerConfigBuilder: RecLib.Client.Class.Animation.Manager.AnimationSceneManagerConfig
+---@field info RecLib.Client.Class.Animation.AnimationSceneConfig
 local AnimationSceneManagerConfigBuilder = {}
 AnimationSceneManagerConfigBuilder.__index = AnimationSceneManagerConfigBuilder
 
@@ -38,8 +38,8 @@ function AnimationSceneManagerConfigBuilder:new(pedActor, objActor, animDict, co
     return instance
 end
 
----@param animKey string|REC_Library.Shared.Enums.AnimationSceneTypes
----@param animScene REC_Library.Client.Class.Animation.AnimationScene
+---@param animKey string|RecLib.Shared.Enums.AnimationSceneTypes
+---@param animScene RecLib.Client.Class.Animation.AnimationScene
 ---@return self
 function AnimationSceneManagerConfigBuilder:setAnimScene(animKey, animScene)
     if animKey == nil or animScene == nil then return self end
@@ -47,7 +47,7 @@ function AnimationSceneManagerConfigBuilder:setAnimScene(animKey, animScene)
     return self
 end
 
----@param cam REC_Library.Client.Class.Camera.Camera|nil
+---@param cam RecLib.Client.Class.Camera.Camera|nil
 ---@return self
 function AnimationSceneManagerConfigBuilder:setCamera(cam)
     if cam == nil then return self end
@@ -65,11 +65,11 @@ end
 
 return AnimationSceneManagerConfigBuilder
 
----@class REC_Library.Client.Class.Animation.Manager.AnimationSceneManagerConfig.PedActor
+---@class RecLib.Client.Class.Animation.Manager.AnimationSceneManagerConfig.PedActor
 ---@field handle integer
 
----@class REC_Library.Client.Class.Animation.Manager.AnimationSceneManagerConfig.ObjActor
+---@class RecLib.Client.Class.Animation.Manager.AnimationSceneManagerConfig.ObjActor
 ---@field handle integer
 
----@class REC_Library.Client.Class.Animation.Manager.AnimationSceneManagerConfig.PropActor
+---@class RecLib.Client.Class.Animation.Manager.AnimationSceneManagerConfig.PropActor
 ---@field handle integer

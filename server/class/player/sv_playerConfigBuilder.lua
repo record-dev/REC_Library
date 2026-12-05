@@ -1,16 +1,16 @@
 
----@class REC_Library.Server.Class.Player.PlayerConfig
+---@class RecLib.Server.Class.Player.PlayerConfig
 ---@field src string
 ---@field handle integer
 ---@field routingBucket integer
 ---@field currentCoords vector3
 ---@field lastCoords vector3
 ---@field joinedAt? number
----@field identifiers REC_Library.Server.Class.Player.PlayerConfig.Identifiers
+---@field identifiers RecLib.Server.Class.Player.PlayerConfig.Identifiers
 ---@field hasInitialized boolean
 ---@field isResolving boolean
 
----@class REC_Library.Server.Class.Player.PlayerConfigBuilder: REC_Library.Server.Class.Player.PlayerConfig
+---@class RecLib.Server.Class.Player.PlayerConfigBuilder: RecLib.Server.Class.Player.PlayerConfig
 local PlayerConfigBuilder = {}
 PlayerConfigBuilder.__index = PlayerConfigBuilder
 
@@ -33,7 +33,7 @@ function PlayerConfigBuilder:new(src)
     return instance
 end
 
----@class REC_Library.Server.Class.Player.PlayerConfig.Identifiers
+---@class RecLib.Server.Class.Player.PlayerConfig.Identifiers
 ---@field ip? string
 ---@field fivem? integer
 ---@field license? integer

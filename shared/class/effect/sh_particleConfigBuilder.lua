@@ -1,11 +1,11 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@type REC_Library.Shared.Validator
-local validator = require "@REC_Library.shared.sh_validator"
+---@type RecLib.Shared.Validator
+local validator = require "@rec_lib.shared.sh_validator"
 
----@class REC_Library.Shared.Class.Effect.ParticleConfig
+---@class RecLib.Shared.Class.Effect.ParticleConfig
 ---@field uid string
 ---@field handle integer
 ---@field entity? number
@@ -15,13 +15,13 @@ local validator = require "@REC_Library.shared.sh_validator"
 ---@field scale number
 ---@field rotation vector3
 ---@field customOffset vector3
----@field colour REC_Library.Shared.RGBA
+---@field colour RecLib.Shared.RGBA
 ---@field isLooped boolean
 ---@field isNetworked boolean
 ---@field isDrawing boolean
 ---@field isResolving boolean
 
----@class REC_Library.Shared.Class.Effect.ParticleConfigBuilder: REC_Library.Shared.Class.Effect.ParticleConfig
+---@class RecLib.Shared.Class.Effect.ParticleConfigBuilder: RecLib.Shared.Class.Effect.ParticleConfig
 local ParticleConfigBuilder = {}
 ParticleConfigBuilder.__index = ParticleConfigBuilder
 
@@ -75,7 +75,7 @@ function ParticleConfigBuilder:setRotation(rotation)
 end
 
 ---Color settings RGBA
----@param colour REC_Library.Shared.RGBA rgba
+---@param colour RecLib.Shared.RGBA rgba
 ---@return self
 function ParticleConfigBuilder:setColour(colour)
     if colour == nil then return self end
@@ -121,7 +121,7 @@ function ParticleConfigBuilder:setIsNetworked(isNetworked)
 end
 
 ---Build and return with table without table method
----@return REC_Library.Shared.Class.Effect.ParticleConfig
+---@return RecLib.Shared.Class.Effect.ParticleConfig
 function ParticleConfigBuilder:build()
     local finalOptions = {}
     for k, v in pairs(self) do

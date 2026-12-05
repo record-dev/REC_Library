@@ -4,10 +4,10 @@
 ---     A small hint box that stays on screen until hidden.
 ---]]
 
----@type REC_Library.Client.UI.Nui
-local nui = require "@REC_Library.client.ui.cl_nui"
+---@type RecLib.Client.UI.Nui
+local nui = require "@rec_lib.client.ui.cl_nui"
 
----@class REC_Library.Lib.TextUI.Options
+---@class RecLib.Lib.TextUI.Options
 ---@field position? "right-center" | "left-center" | "top-center" | "bottom-center"
 ---@field icon? string
 ---@field iconColor? string
@@ -21,21 +21,12 @@ local isOpen = false
 ---@type string|nil
 local currentText = nil
 
+---@type RecLib.Lib.TextUI.Options
+local currentOptions = {}
+
 ---@param text string
----@param options? REC_Library.Lib.TextUI.Options
-function lib.showTextUI(text, options)
-
-    assert(type(text) == "string", "text must be a string")
-
-    if isOpen == true and currentText == text then
-        return
-    end
-
-    isOpen = true
-    currentText = text
-
-    options = options or {}
-
+---@param options RecLib.Lib.TextUI.Options
+local function sendTextUI(text, options)
     nui:send("textUI", {
         text = text,
         position = options.position,
@@ -47,6 +38,23 @@ function lib.showTextUI(text, options)
     })
 end
 
+---@param text string
+---@param options? RecLib.Lib.TextUI.Options
+function lib.showTextUI(text, options)
+
+    assert(type(text) == "string", "text must be a string")
+
+    if isOpen == true and currentText == text then
+        return
+    end
+
+    isOpen = true
+    currentText = text
+    currentOptions = options or {}
+
+    sendTextUI(text, currentOptions)
+end
+
 function lib.hideTextUI()
 
     if isOpen == false then
@@ -55,6 +63,7 @@ function lib.hideTextUI()
 
     isOpen = false
     currentText = nil
+    currentOptions = {}
 
     nui:send("hideTextUI")
 end
@@ -64,6 +73,13 @@ end
 function lib.isTextUIOpen()
     return isOpen, currentText
 end
+
+-- send the box again after the page remounted
+nui:onReady(function ()
+    if isOpen == true and currentText ~= nil then
+        sendTextUI(currentText, currentOptions)
+    end
+end)
 
 exports("showTextUI", lib.showTextUI)
 exports("hideTextUI", lib.hideTextUI)

@@ -1,18 +1,18 @@
 
 ---[[
 ---     notify (client)
----     The toast lives in REC_Notify, lib.notify keeps the ox_lib shape so callers do not change.
----     Without REC_Notify the message goes to the game's own feed instead of vanishing.
+---     The toast lives in rec_notify, lib.notify keeps the ox_lib shape so callers do not change.
+---     Without rec_notify the message goes to the game's own feed instead of vanishing.
 ---]]
 
 ---@type string
-local notifyResource = "REC_Notify"
+local notifyResource = "rec_notify"
 
----@class REC_Library.Lib.Notify.Data
+---@class RecLib.Lib.Notify.Data
 ---@field id? string same id replaces the notification that is still on screen
 ---@field title? string
 ---@field description? string
----@field duration? integer ms, default config.ui.defaultDuration of REC_Notify
+---@field duration? integer ms, default config.ui.defaultDuration of rec_notify
 ---@field showDuration? boolean remaining time bar
 ---@field position? "top" | "top-right" | "top-left" | "bottom" | "bottom-right" | "bottom-left" | "center-right" | "center-left"
 ---@field type? "inform" | "info" | "success" | "warning" | "error" | "neutral"
@@ -20,7 +20,7 @@ local notifyResource = "REC_Notify"
 ---@field iconColor? string
 ---@field color? string same as iconColor
 ---@field playSound? boolean
----@field sound? string | { bank?: string, set: string, name: string } audio file of REC_Notify, or a GTA sound played instead of the type sound
+---@field sound? string | { bank?: string, set: string, name: string } audio file of rec_notify, or a GTA sound played instead of the type sound
 
 ---@return boolean
 local function hasNotify()
@@ -48,7 +48,7 @@ function lib.defaultNotify(data)
     return true
 end
 
----@param data REC_Library.Lib.Notify.Data
+---@param data RecLib.Lib.Notify.Data
 ---@return string|nil id
 function lib.notify(data)
 

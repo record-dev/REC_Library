@@ -1,18 +1,18 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
 
----@type REC_Library.Client.Class.Camera.Camera, REC_Library.Client.Class.Camera.CameraConfigBuilder
-local Camera, CameraConfigBuilder = require "@REC_Library.client.class.camera.cl_camera", require "@REC_Library.client.class.camera.cl_cameraConfigBuilder"
+---@type RecLib.Client.Class.Camera.Camera, RecLib.Client.Class.Camera.CameraConfigBuilder
+local Camera, CameraConfigBuilder = require "@rec_lib.client.class.camera.cl_camera", require "@rec_lib.client.class.camera.cl_cameraConfigBuilder"
 
----@class REC_Library.Client.Class.Animation.AnimationScene
----@field info REC_Library.Client.Class.Animation.AnimationSceneConfig
+---@class RecLib.Client.Class.Animation.AnimationScene
+---@field info RecLib.Client.Class.Animation.AnimationSceneConfig
 local AnimationScene = {}
 AnimationScene.__index = AnimationScene
 
 ---instantiation
----@param config REC_Library.Client.Class.Animation.AnimationSceneConfigBuilder
+---@param config RecLib.Client.Class.Animation.AnimationSceneConfigBuilder
 ---@return self
 function AnimationScene:new(config)
     local instance = setmetatable({}, self)
@@ -51,7 +51,7 @@ end
 ---@param objActor integer
 ---@param propActors table<string, { handle: integer, animName: string, dict?: string, }>
 ---@param goToObjActor boolean
----@param camera? REC_Library.Client.Class.Camera.Camera
+---@param camera? RecLib.Client.Class.Camera.Camera
 ---@param startPhase? number
 ---@return boolean
 function AnimationScene:play(pedActor, objActor, propActors, goToObjActor, camera, startPhase)

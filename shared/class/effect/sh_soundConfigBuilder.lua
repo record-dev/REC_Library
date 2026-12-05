@@ -1,5 +1,5 @@
 
----@class REC_Library.Shared.Class.Effect.SoundConfig
+---@class RecLib.Shared.Class.Effect.SoundConfig
 ---@field soundType "coord" | "entity" | "frontend"
 ---@field soundId integer
 ---@field name string
@@ -9,7 +9,7 @@
 ---@field entity? integer
 ---@field isNetworked boolean
 
----@class REC_Library.Shared.Class.Effect.SoundConfigBuilder: REC_Library.Shared.Class.Effect.SoundConfig
+---@class RecLib.Shared.Class.Effect.SoundConfigBuilder: RecLib.Shared.Class.Effect.SoundConfig
 local SoundConfigBuilder = {}
 SoundConfigBuilder.__index = SoundConfigBuilder
 
@@ -45,7 +45,7 @@ function SoundConfigBuilder:setIsNetworked(isNetworked)
 end
 
 ---Build and return with table without table method
----@return REC_Library.Shared.Class.Effect.ParticleConfig
+---@return RecLib.Shared.Class.Effect.ParticleConfig
 function SoundConfigBuilder:build()
     local finalOptions = {}
     for k, v in pairs(self) do
