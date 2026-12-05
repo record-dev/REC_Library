@@ -1,14 +1,14 @@
 
----@type REC_Library.Server.Utils
-local utils = require "@REC_Library.server.sv_utils"
+---@type RecLib.Server.Utils
+local utils = require "@rec_lib.server.sv_utils"
 
----@class REC_Library.Server.Class.Manager.HeartbeatManager
----@field info REC_Library.Server.Class.Manager.HeartbeatManagerConfigBuilder
+---@class RecLib.Server.Class.Manager.HeartbeatManager
+---@field info RecLib.Server.Class.Manager.HeartbeatManagerConfigBuilder
 local HeartbeatManager = {}
 HeartbeatManager.__index = HeartbeatManager
 
 ---instantiation
----@param config REC_Library.Server.Class.Manager.HeartbeatManagerConfigBuilder
+---@param config RecLib.Server.Class.Manager.HeartbeatManagerConfigBuilder
 ---@return self
 function HeartbeatManager:new(config)
     local instance = setmetatable({}, self)
@@ -79,7 +79,7 @@ end
 
 ---Check existence
 ---@param src integer player ID
----@param onPlayerMissingBeat? fun(self: REC_Library.Server.Class.Manager.HeartbeatManager, playerSrc: integer, beat: integer) Optional processing when determining timeout
+---@param onPlayerMissingBeat? fun(self: RecLib.Server.Class.Manager.HeartbeatManager, playerSrc: integer, beat: integer) Optional processing when determining timeout
 ---@return boolean
 function HeartbeatManager:register(src, onPlayerMissingBeat)
     local info = self.info

@@ -3,10 +3,10 @@
 ---     Text helpers shared by the help text and the subtitle
 ---]]
 
----@type REC_Library.Shared.Config
-local shCfg = require "@REC_Library.shared.sh_config"
+---@type RecLib.Shared.Config
+local shCfg = require "@rec_lib.shared.sh_config"
 
----@class REC_Library.Client.UI.Text
+---@class RecLib.Client.UI.Text
 local text = {}
 
 ---@type integer

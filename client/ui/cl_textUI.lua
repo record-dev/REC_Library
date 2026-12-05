@@ -4,10 +4,10 @@
 ---     A small hint box that stays on screen until hidden.
 ---]]
 
----@type REC_Library.Client.UI.Nui
-local nui = require "@REC_Library.client.ui.cl_nui"
+---@type RecLib.Client.UI.Nui
+local nui = require "@rec_lib.client.ui.cl_nui"
 
----@class REC_Library.Lib.TextUI.Options
+---@class RecLib.Lib.TextUI.Options
 ---@field position? "right-center" | "left-center" | "top-center" | "bottom-center"
 ---@field icon? string
 ---@field iconColor? string
@@ -21,11 +21,11 @@ local isOpen = false
 ---@type string|nil
 local currentText = nil
 
----@type REC_Library.Lib.TextUI.Options
+---@type RecLib.Lib.TextUI.Options
 local currentOptions = {}
 
 ---@param text string
----@param options REC_Library.Lib.TextUI.Options
+---@param options RecLib.Lib.TextUI.Options
 local function sendTextUI(text, options)
     nui:send("textUI", {
         text = text,
@@ -39,7 +39,7 @@ local function sendTextUI(text, options)
 end
 
 ---@param text string
----@param options? REC_Library.Lib.TextUI.Options
+---@param options? RecLib.Lib.TextUI.Options
 function lib.showTextUI(text, options)
 
     assert(type(text) == "string", "text must be a string")

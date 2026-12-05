@@ -1,5 +1,5 @@
 
----@class REC_Library.Client.Class.Ped.PedGroupController
+---@class RecLib.Client.Class.Ped.PedGroupController
 local PedGroupController = {}
 PedGroupController.__index = PedGroupController
 

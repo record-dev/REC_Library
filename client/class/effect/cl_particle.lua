@@ -1,12 +1,12 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
 ---@type
-local clientFunctions = require "@REC_Library.client.cl_functions"
+local clientFunctions = require "@rec_lib.client.cl_functions"
 
----@class REC_Library.Client.Class.Effect.Particle
----@field info REC_Library.Shared.Class.Effect.ParticleConfigBuilder
+---@class RecLib.Client.Class.Effect.Particle
+---@field info RecLib.Shared.Class.Effect.ParticleConfigBuilder
 ---@field holdsAsset boolean
 local Particle = {}
 Particle.__index = Particle
@@ -16,7 +16,7 @@ Particle.__index = Particle
 local assetRefs = {}
 
 ---instantiation
----@param config REC_Library.Shared.Class.Effect.ParticleConfigBuilder
+---@param config RecLib.Shared.Class.Effect.ParticleConfigBuilder
 ---@return self
 function Particle:new(config)
     local instance = setmetatable({}, self)

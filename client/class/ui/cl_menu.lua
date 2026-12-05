@@ -1,15 +1,15 @@
 
----@type REC_Library.Client.Class.UI.MenuConfigBuilder
-local MenuConfigBuilder = require "@REC_Library.client.class.ui.cl_menuConfigBuilder"
+---@type RecLib.Client.Class.UI.MenuConfigBuilder
+local MenuConfigBuilder = require "@rec_lib.client.class.ui.cl_menuConfigBuilder"
 
----@class REC_Library.Client.Class.UI.Menu
----@field info REC_Library.Client.Class.UI.MenuConfigBuilder
+---@class RecLib.Client.Class.UI.Menu
+---@field info RecLib.Client.Class.UI.MenuConfigBuilder
 ---@field registered boolean
----@field keybind? REC_Library.Lib.Keybind
+---@field keybind? RecLib.Lib.Keybind
 local Menu = {}
 Menu.__index = Menu
 
----@param config REC_Library.Client.Class.UI.MenuConfigBuilder
+---@param config RecLib.Client.Class.UI.MenuConfigBuilder
 ---@return self
 function Menu:new(config)
     MenuConfigBuilder.build(config)
@@ -42,7 +42,7 @@ function Menu:isOpen()
 end
 
 ---@param itemId string
----@return REC_Library.Lib.Menu.Value|nil
+---@return RecLib.Lib.Menu.Value|nil
 function Menu:getValue(itemId)
     return lib.getMenuValue(self.info.id, itemId)
 end
@@ -55,7 +55,7 @@ function Menu:updateItem(itemId, patch)
 end
 
 ---@param itemId string
----@param value REC_Library.Lib.Menu.Value
+---@param value RecLib.Lib.Menu.Value
 ---@return boolean
 function Menu:setValue(itemId, value)
     return self:updateItem(itemId, { value = value, })

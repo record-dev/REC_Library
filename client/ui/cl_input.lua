@@ -4,10 +4,10 @@
 ---     Blocks until the player submits (a list of values in row order) or cancels (nil).
 ---]]
 
----@type REC_Library.Client.UI.Nui
-local nui = require "@REC_Library.client.ui.cl_nui"
+---@type RecLib.Client.UI.Nui
+local nui = require "@rec_lib.client.ui.cl_nui"
 
----@class REC_Library.Lib.Input.Row
+---@class RecLib.Lib.Input.Row
 ---@field type "input" | "number" | "checkbox" | "select" | "multi-select" | "slider" | "color" | "date" | "time" | "textarea"
 ---@field label string
 ---@field description? string
@@ -27,7 +27,7 @@ local nui = require "@REC_Library.client.ui.cl_nui"
 ---@field format? string date, "DD/MM/YYYY" for example
 ---@field returnString? boolean date, the formatted string instead of the epoch
 
----@class REC_Library.Lib.Input.Options
+---@class RecLib.Lib.Input.Options
 ---@field allowCancel? boolean default true
 
 ---@type promise|nil
@@ -46,8 +46,8 @@ local function resolve(values)
     p:resolve(values)
 end
 
----@param rows (string | REC_Library.Lib.Input.Row)[]
----@return REC_Library.Lib.Input.Row[]
+---@param rows (string | RecLib.Lib.Input.Row)[]
+---@return RecLib.Lib.Input.Row[]
 local function normalizeRows(rows)
 
     local normalized = {}
@@ -64,8 +64,8 @@ local function normalizeRows(rows)
 end
 
 ---@param heading string
----@param rows (string | REC_Library.Lib.Input.Row)[]
----@param options? REC_Library.Lib.Input.Options
+---@param rows (string | RecLib.Lib.Input.Row)[]
+---@param options? RecLib.Lib.Input.Options
 ---@return any[]|nil
 function lib.inputDialog(heading, rows, options)
 

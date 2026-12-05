@@ -1,14 +1,14 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@class REC_Library.Client.Class.UI.Subtitle
----@field info REC_Library.Client.Class.UI.SubtitleConfigBuilder
+---@class RecLib.Client.Class.UI.Subtitle
+---@field info RecLib.Client.Class.UI.SubtitleConfigBuilder
 local Subtitle = {}
 Subtitle.__index = Subtitle
 
 ---instantiation
----@param config REC_Library.Client.Class.UI.SubtitleConfigBuilder
+---@param config RecLib.Client.Class.UI.SubtitleConfigBuilder
 ---@return self
 function Subtitle:new(config)
     local instance = setmetatable({}, self)

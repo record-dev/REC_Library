@@ -1,5 +1,5 @@
----@type REC_Library.Server.Utils
-local utils = require "@REC_Library.server.sv_utils"
+---@type RecLib.Server.Utils
+local utils = require "@rec_lib.server.sv_utils"
 
 ---[[
 ---     Shared browser-route auth for the REC_* admin panels
@@ -159,7 +159,7 @@ local function splitScope(scope)
     return area, action
 end
 
----@class REC_Library.Server.Class.Web.WebAuth.Token
+---@class RecLib.Server.Class.Web.WebAuth.Token
 ---@field token string
 ---@field label string
 ---@field scopes string[] as written in the config
@@ -167,14 +167,14 @@ end
 ---@field enabled boolean
 ---@field expiresAt integer|nil unix time, nil never expires
 
----@class REC_Library.Server.Class.Web.WebAuth.Config
+---@class RecLib.Server.Class.Web.WebAuth.Config
 ---@field resourceName string
----@field tokens table<string, REC_Library.Server.Class.Web.WebAuth.ConfigToken>|nil
+---@field tokens table<string, RecLib.Server.Class.Web.WebAuth.ConfigToken>|nil
 ---@field allowedAddresses string[]|nil
 ---@field trustedProxies string[]|nil
 ---@field debug boolean|nil
 
----@class REC_Library.Server.Class.Web.WebAuth.ConfigToken
+---@class RecLib.Server.Class.Web.WebAuth.ConfigToken
 ---@field label? string
 ---@field scopes? string[]
 ---@field enabled? boolean
@@ -183,9 +183,9 @@ end
 ---[[
 ---     Browser-route auth for one resource
 ---]]
----@class REC_Library.Server.Class.Web.WebAuth
+---@class RecLib.Server.Class.Web.WebAuth
 ---@field resourceName string
----@field tokens table<string, REC_Library.Server.Class.Web.WebAuth.Token>
+---@field tokens table<string, RecLib.Server.Class.Web.WebAuth.Token>
 ---@field allowedAddresses string[]
 ---@field trustedProxies string[]
 ---@field debug boolean
@@ -193,8 +193,8 @@ local WebAuth = {}
 WebAuth.__index = WebAuth
 
 ---instantiation
----@param config REC_Library.Server.Class.Web.WebAuth.Config
----@return REC_Library.Server.Class.Web.WebAuth
+---@param config RecLib.Server.Class.Web.WebAuth.Config
+---@return RecLib.Server.Class.Web.WebAuth
 function WebAuth:new(config)
     local instance = setmetatable({}, self)
 
@@ -212,7 +212,7 @@ end
 ---[[
 ---     Replace the token table, dropping entries with an unusable token
 ---]]
----@param tokens table<string, REC_Library.Server.Class.Web.WebAuth.ConfigToken>|nil
+---@param tokens table<string, RecLib.Server.Class.Web.WebAuth.ConfigToken>|nil
 ---@return integer count of usable tokens
 function WebAuth:setTokens(tokens)
 
@@ -274,7 +274,7 @@ function WebAuth:hasTokens()
     return false
 end
 
----@param tokenInfo REC_Library.Server.Class.Web.WebAuth.Token
+---@param tokenInfo RecLib.Server.Class.Web.WebAuth.Token
 ---@return boolean
 function WebAuth:isUsable(tokenInfo)
 
@@ -346,7 +346,7 @@ end
 ---     Resolve a request to the token that signed it
 ---]]
 ---@param headers table<string, string>|nil
----@return REC_Library.Server.Class.Web.WebAuth.Token|nil
+---@return RecLib.Server.Class.Web.WebAuth.Token|nil
 function WebAuth:resolve(headers)
 
     local token = self:readBearer(headers)
@@ -383,7 +383,7 @@ end
 ---     Whether a token may perform "<area>:<action>", "*" as either half is a wildcard
 ---     A granted area also covers every area nested under it (see areaCovers)
 ---]]
----@param tokenInfo REC_Library.Server.Class.Web.WebAuth.Token|nil
+---@param tokenInfo RecLib.Server.Class.Web.WebAuth.Token|nil
 ---@param required string
 ---@return boolean
 function WebAuth:hasScope(tokenInfo, required)
@@ -423,7 +423,7 @@ end
 ---]]
 ---@param label string
 ---@param scopes string[]|nil nil means full access
----@return REC_Library.Server.Class.Web.WebAuth.Token
+---@return RecLib.Server.Class.Web.WebAuth.Token
 function WebAuth:localToken(label, scopes)
 
     ---@type string[]
@@ -435,7 +435,7 @@ function WebAuth:localToken(label, scopes)
         end
     end
 
-    ---@type REC_Library.Server.Class.Web.WebAuth.Token
+    ---@type RecLib.Server.Class.Web.WebAuth.Token
     return {
         token = "",
         label = label,
@@ -456,7 +456,7 @@ local MAX_LABEL_LENGTH = 64
 ---     Does this player satisfy every condition the grant names
 ---]]
 ---@param src integer
----@param grant REC_Library.Server.Class.Web.WebConfig.Grant
+---@param grant RecLib.Server.Class.Web.WebConfig.Grant
 ---@param hasJob? fun(src: integer, job: string, ranks?: table<integer, true>, onDutyOnly?: boolean): boolean
 ---@return boolean
 local function grantMatches(src, grant, hasJob)
@@ -467,7 +467,7 @@ local function grantMatches(src, grant, hasJob)
 
     if type(grant.job) == "string" then
 
-        -- the framework adapter lives in REC_Utils, which this library does not depend
+        -- the framework adapter lives in rec_utils, which this library does not depend
         -- on, so the caller passes the check in. Without one a job grant cannot match
         if hasJob == nil then
             return false
@@ -488,9 +488,9 @@ end
 ---     allowed in": the entry check and the scope list come from one declaration.
 ---]]
 ---@param src integer
----@param grants REC_Library.Server.Class.Web.WebConfig.Grant[]|nil
+---@param grants RecLib.Server.Class.Web.WebConfig.Grant[]|nil
 ---@param hasJob? fun(src: integer, job: string, ranks?: table<integer, true>, onDutyOnly?: boolean): boolean
----@return REC_Library.Server.Class.Web.WebAuth.Token|nil
+---@return RecLib.Server.Class.Web.WebAuth.Token|nil
 function WebAuth:resolveInGame(src, grants, hasJob)
 
     if type(grants) ~= "table" then
@@ -538,7 +538,7 @@ end
 ---     job only grant is not represented here: that matches what the command could
 ---     check anyway, and the panel's own gate still answers for those players.
 ---]]
----@param grants REC_Library.Server.Class.Web.WebConfig.Grant[]|nil
+---@param grants RecLib.Server.Class.Web.WebConfig.Grant[]|nil
 ---@param requiredScope? string only the grants that hand this out, nil means all of them
 ---@return string[]
 function WebAuth:aceGroups(grants, requiredScope)
@@ -571,8 +571,8 @@ end
 ---[[
 ---     The same token with every write dropped
 ---]]
----@param tokenInfo REC_Library.Server.Class.Web.WebAuth.Token
----@return REC_Library.Server.Class.Web.WebAuth.Token
+---@param tokenInfo RecLib.Server.Class.Web.WebAuth.Token
+---@return RecLib.Server.Class.Web.WebAuth.Token
 function WebAuth:readOnly(tokenInfo)
 
     ---@type string[]
@@ -585,7 +585,7 @@ function WebAuth:readOnly(tokenInfo)
         end
     end
 
-    ---@type REC_Library.Server.Class.Web.WebAuth.Token
+    ---@type RecLib.Server.Class.Web.WebAuth.Token
     return {
         token = tokenInfo.token,
         label = tokenInfo.label,
@@ -599,9 +599,9 @@ end
 ---[[
 ---     The scopes as the UI needs them: what the caller may actually do
 ---]]
----@param tokenInfo REC_Library.Server.Class.Web.WebAuth.Token|nil
+---@param tokenInfo RecLib.Server.Class.Web.WebAuth.Token|nil
 ---@param areas string[]
----@return REC_Library.Server.Class.Web.WebAuth.Session
+---@return RecLib.Server.Class.Web.WebAuth.Session
 function WebAuth:toSession(tokenInfo, areas)
 
     ---@type table<string, boolean>
@@ -612,7 +612,7 @@ function WebAuth:toSession(tokenInfo, areas)
         permissions[area .. ":write"] = self:hasScope(tokenInfo, area .. ":write")
     end
 
-    ---@type REC_Library.Server.Class.Web.WebAuth.Session
+    ---@type RecLib.Server.Class.Web.WebAuth.Session
     return {
         label = tokenInfo ~= nil and tokenInfo.label or "anonymous",
         scopes = tokenInfo ~= nil and tokenInfo.normalizedScopes or {},
@@ -677,7 +677,7 @@ function WebAuth:debugPrint(...)
     end
 end
 
----@class REC_Library.Server.Class.Web.WebAuth.Session
+---@class RecLib.Server.Class.Web.WebAuth.Session
 ---@field label string
 ---@field scopes string[]
 ---@field permissions table<string, boolean> "<area>:<action>" -> allowed

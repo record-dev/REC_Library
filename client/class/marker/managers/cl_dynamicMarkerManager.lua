@@ -1,8 +1,8 @@
 
----@type REC_Library.Client.Class._Core.TickManager
-local TickManager = require "@REC_Library.client.class._core.cl_tickManager"
+---@type RecLib.Client.Class._Core.TickManager
+local TickManager = require "@rec_lib.client.class._core.cl_tickManager"
 
----@class REC_Library.Client.Class.Marker.Managers.DynamicMarkerManager
+---@class RecLib.Client.Class.Marker.Managers.DynamicMarkerManager
 local DynamicMarkerManager = {}
 DynamicMarkerManager.name = "DynamicMarkerManager"
 DynamicMarkerManager.boundItemsByResource = {}

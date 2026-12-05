@@ -5,7 +5,7 @@
 ---     100ms. lib.onCache(key, fn) is called with (newValue, oldValue) on each change.
 ---]]
 
----@class REC_Library.Lib.Cache
+---@class RecLib.Lib.Cache
 ---@field resource string
 ---@field game string
 ---@field playerId integer

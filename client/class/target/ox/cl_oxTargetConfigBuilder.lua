@@ -1,5 +1,5 @@
 
----@class REC_Library.Client.Class.Target.OX.OXTargetConfigBuilder
+---@class RecLib.Client.Class.Target.OX.OXTargetConfigBuilder
 ---@field label string
 ---@field icon string
 ---@field iconColor? string

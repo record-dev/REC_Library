@@ -1,9 +1,9 @@
 
----@class REC_Library.Client.Class.Manager.SessionManagerConfigBuilder
----@field onInit? fun(self: REC_Library.Client.Class.Manager.SessionManager): boolean
----@field entityManager? REC_Library.Client.Class.Manager.EntityManager
----@field zoneManager? REC_Library.Client.Class.Manager.ZoneManager
----@field blipManager? REC_Library.Client.Class.Manager.BlipManager
+---@class RecLib.Client.Class.Manager.SessionManagerConfigBuilder
+---@field onInit? fun(self: RecLib.Client.Class.Manager.SessionManager): boolean
+---@field entityManager? RecLib.Client.Class.Manager.EntityManager
+---@field zoneManager? RecLib.Client.Class.Manager.ZoneManager
+---@field blipManager? RecLib.Client.Class.Manager.BlipManager
 ---@field isBusy boolean
 local SessionConfigBuilder = {}
 SessionConfigBuilder.__index = SessionConfigBuilder
@@ -17,7 +17,7 @@ function SessionConfigBuilder:new()
 end
 
 ---Setter chain method
----@param onInit fun(self: REC_Library.Client.Class.Manager.SessionManager): boolean callback function
+---@param onInit fun(self: RecLib.Client.Class.Manager.SessionManager): boolean callback function
 ---@return self chain method
 function SessionConfigBuilder:setOnInit(onInit)
     if onInit == nil then return self end
@@ -27,7 +27,7 @@ function SessionConfigBuilder:setOnInit(onInit)
 end
 
 ---EntityManager instance
----@param entityManager REC_Library.Client.Class.Manager.EntityManager
+---@param entityManager RecLib.Client.Class.Manager.EntityManager
 ---@return self
 function SessionConfigBuilder:setEntityManager(entityManager)
     if entityManager == nil then return self end
@@ -36,7 +36,7 @@ function SessionConfigBuilder:setEntityManager(entityManager)
 end
 
 ---ZoneManager instance
----@param zoneManager REC_Library.Client.Class.Manager.ZoneManager
+---@param zoneManager RecLib.Client.Class.Manager.ZoneManager
 function SessionConfigBuilder:setZoneManager(zoneManager)
     if zoneManager == nil then return self end
     self.zoneManager = zoneManager
@@ -44,7 +44,7 @@ function SessionConfigBuilder:setZoneManager(zoneManager)
 end
 
 ---Instance of BlipManager
----@param blipManager REC_Library.Client.Class.Manager.BlipManager
+---@param blipManager RecLib.Client.Class.Manager.BlipManager
 function SessionConfigBuilder:setBlipManager(blipManager)
     if blipManager == nil then return self end
     self.blipManager = blipManager

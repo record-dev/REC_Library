@@ -5,18 +5,18 @@
 ---     converting and validating each one the way properties.params describes.
 ---]]
 
----@class REC_Library.Lib.Command.Param
+---@class RecLib.Lib.Command.Param
 ---@field name string
 ---@field help? string
 ---@field type? "number" | "playerId" | "string" | "longString"
 ---@field optional? boolean
 
----@class REC_Library.Lib.Command.Properties
+---@class RecLib.Lib.Command.Properties
 ---@field help? string
----@field params? REC_Library.Lib.Command.Param[]
+---@field params? RecLib.Lib.Command.Param[]
 ---@field restricted? boolean | string | string[]
 
----@class REC_Library.Lib.Command
+---@class RecLib.Lib.Command
 local command = {}
 
 ---@param source integer
@@ -40,7 +40,7 @@ end
 ---@param source integer
 ---@param args string[]
 ---@param raw string
----@param params? REC_Library.Lib.Command.Param[]
+---@param params? RecLib.Lib.Command.Param[]
 ---@return table<string | integer, any>|nil
 function command.parseArguments(source, args, raw, params)
 
@@ -94,7 +94,7 @@ function command.parseArguments(source, args, raw, params)
 end
 
 ---@param commandName string
----@param properties? REC_Library.Lib.Command.Properties
+---@param properties? RecLib.Lib.Command.Properties
 ---@return { name: string, help: string, params?: { name: string, help: string }[] }
 function command.suggestion(commandName, properties)
 

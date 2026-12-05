@@ -3,11 +3,11 @@
 ---     One config value a panel is allowed to change at runtime
 ---     The declaration is also the UI schema the panel renders its settings page from
 ---]]
----@class REC_Library.Server.Class.Web.WebSettingConfigBuilder
+---@class RecLib.Server.Class.Web.WebSettingConfigBuilder
 ---@field path string dot separated path into the resource config ("alerts.anomaly.sigma")
 ---@field default any the shipped value, this file is where it lives (config/sv_config.lua no longer carries it)
 ---@field descriptionKey string locale key for the one line explanation the panel renders
----@field valueType REC_Library.Server.Class.Web.WebSettingConfigBuilder.ValueType
+---@field valueType RecLib.Server.Class.Web.WebSettingConfigBuilder.ValueType
 ---@field area string permission area, the write needs "<area>:write"
 ---@field labelKey string locale key the panel renders, "" falls back to the path
 ---@field min? number
@@ -20,7 +20,7 @@
 local WebSettingConfigBuilder = {}
 WebSettingConfigBuilder.__index = WebSettingConfigBuilder
 
----@enum REC_Library.Server.Class.Web.WebSettingConfigBuilder.ValueType
+---@enum RecLib.Server.Class.Web.WebSettingConfigBuilder.ValueType
 WebSettingConfigBuilder.valueTypes = {
     boolean = "boolean",
     integer = "integer",
@@ -49,7 +49,7 @@ function WebSettingConfigBuilder:new(path)
     return instance
 end
 
----@param valueType REC_Library.Server.Class.Web.WebSettingConfigBuilder.ValueType|nil
+---@param valueType RecLib.Server.Class.Web.WebSettingConfigBuilder.ValueType|nil
 ---@return self chain method
 function WebSettingConfigBuilder:setType(valueType)
     if valueType == nil then return self end
@@ -164,10 +164,10 @@ function WebSettingConfigBuilder:setGroup(group)
 end
 
 ---Build and return with table without table method
----@return REC_Library.Server.Class.Web.Setting
+---@return RecLib.Server.Class.Web.Setting
 function WebSettingConfigBuilder:build()
 
-    ---@type REC_Library.Server.Class.Web.Setting
+    ---@type RecLib.Server.Class.Web.Setting
     local finalOptions = {}
 
     for k, v in pairs(self) do
@@ -179,11 +179,11 @@ end
 
 return WebSettingConfigBuilder
 
----@class REC_Library.Server.Class.Web.Setting
+---@class RecLib.Server.Class.Web.Setting
 ---@field path string
 ---@field default any
 ---@field descriptionKey string
----@field valueType REC_Library.Server.Class.Web.WebSettingConfigBuilder.ValueType
+---@field valueType RecLib.Server.Class.Web.WebSettingConfigBuilder.ValueType
 ---@field area string
 ---@field labelKey string
 ---@field min? number

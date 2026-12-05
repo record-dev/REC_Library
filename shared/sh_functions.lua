@@ -1,5 +1,5 @@
 
----@class REC_Library.Shared.Functions
+---@class RecLib.Shared.Functions
 local functions = {}
 
 ---Output a random spawn point on the flame from the specified coordinates

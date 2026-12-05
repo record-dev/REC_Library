@@ -1,13 +1,13 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
 
----@type REC_Library.Shared.Config
-local sh_config = require "@REC_Library.shared.sh_config"
+---@type RecLib.Shared.Config
+local sh_config = require "@rec_lib.shared.sh_config"
 
----@class REC_Library.Client.Class.Handler.HandlerBuilder
----@field session REC_Library.Client.Class.Manager.SessionManager
+---@class RecLib.Client.Class.Handler.HandlerBuilder
+---@field session RecLib.Client.Class.Manager.SessionManager
 local HandlerBuilder = {}
 HandlerBuilder.__index = HandlerBuilder
 
@@ -32,7 +32,7 @@ function HandlerBuilder:setOnPlayerLoaded(onPlayerLoaded)
         end)
     else
         -- Error output when the framework is not supported or the event name is undefined
-        utils:debugPrint(('[REC_Library] Error: Framework "%s" is not supported for the "playerLoaded" event.'):format(sh_config.framework))
+        utils:debugPrint(('[rec_lib] Error: Framework "%s" is not supported for the "playerLoaded" event.'):format(sh_config.framework))
     end
 
     return self
@@ -52,7 +52,7 @@ function HandlerBuilder:setOnPlayerLoggedOut(onPlayerLogOuted)
         end)
     else
         -- Error output when the framework is not supported or the event name is undefined
-        utils:debugPrint(('[REC_Library] Error: Framework "%s" is not supported for the "playerlogouted" event.'):format(sh_config.framework))
+        utils:debugPrint(('[rec_lib] Error: Framework "%s" is not supported for the "playerlogouted" event.'):format(sh_config.framework))
     end
 
     return self
@@ -71,7 +71,7 @@ function HandlerBuilder:setOnResourceStart(onResourceStart)
             onResourceStart(...)
         end)
     else
-        utils:debugPrint("[REC_Library] Error: The 'onResourceStart' event is not defined or the handler is not a function.")
+        utils:debugPrint("[rec_lib] Error: The 'onResourceStart' event is not defined or the handler is not a function.")
     end
 
     return self
@@ -90,7 +90,7 @@ function HandlerBuilder:setOnResourceStop(onResourceStop)
             onResourceStop(...)
         end)
     else
-        utils:debugPrint("[REC_Library] Error: The 'onResourceStop' event is not defined or the handler is not a function.")
+        utils:debugPrint("[rec_lib] Error: The 'onResourceStop' event is not defined or the handler is not a function.")
     end
 
     return self

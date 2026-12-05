@@ -21,7 +21,7 @@ local pending = {}
 ---@type table<string, boolean>
 local listening = {}
 
----@class REC_Library.Lib.Callback
+---@class RecLib.Lib.Callback
 ---@overload fun(name: string, target: integer | number | false, cb: fun(...: any), ...: any)
 local callback = setmetatable({}, {
     __call = function (self, name, target, cb, ...)

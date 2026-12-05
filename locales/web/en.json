@@ -28,7 +28,7 @@
     "MENU_KEY_DOWN": "↓",
     "MENU_KEY_CONFIRM": "Enter",
     "MENU_KEY_BACK": "Esc",
-    "MENU_SAMPLE_TITLE": "REC_Library menu sample",
+    "MENU_SAMPLE_TITLE": "rec_lib menu sample",
     "MENU_SAMPLE_HINT": "Arrows: navigate / change · Enter: select",
     "MENU_SAMPLE_DETAILS": "Submenu",
     "MENU_SAMPLE_BACK_HINT": "Esc: return to the parent menu",

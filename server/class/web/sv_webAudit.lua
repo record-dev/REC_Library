@@ -7,12 +7,12 @@
 ---     Reads are never recorded. A panel polls them, so they would bury the writes
 ---     without saying anything a write does not already say.
 ---]]
----@class REC_Library.Server.Class.Web.WebAudit
+---@class RecLib.Server.Class.Web.WebAudit
 ---@field resourceName string
 ---@field enabled boolean
 ---@field keepDays integer 0 keeps rows forever
 ---@field memorySize integer rows kept in memory for a panel that has no DB
----@field rows REC_Library.Server.Class.Web.WebAudit.Row[] newest last
+---@field rows RecLib.Server.Class.Web.WebAudit.Row[] newest last
 ---@field dbReady boolean
 ---@field debug boolean
 local WebAudit = {}
@@ -46,8 +46,8 @@ local function clip(value, limit)
 end
 
 ---instantiation
----@param config REC_Library.Server.Class.Web.WebAudit.Config
----@return REC_Library.Server.Class.Web.WebAudit
+---@param config RecLib.Server.Class.Web.WebAudit.Config
+---@return RecLib.Server.Class.Web.WebAudit
 function WebAudit:new(config)
     assert(type(config) == "table", "config must be a table")
     assert(type(config.resourceName) == "string", "config.resourceName must be a string")
@@ -106,7 +106,7 @@ end
 ---     Never yields: the insert is fired and forgotten, so a gate cannot be slowed
 ---     down by the database.
 ---]]
----@param entry REC_Library.Server.Class.Web.WebAudit.Entry
+---@param entry RecLib.Server.Class.Web.WebAudit.Entry
 function WebAudit:record(entry)
 
     if self.enabled == false then
@@ -117,7 +117,7 @@ function WebAudit:record(entry)
         return
     end
 
-    ---@type REC_Library.Server.Class.Web.WebAudit.Row
+    ---@type RecLib.Server.Class.Web.WebAudit.Row
     local row = {
         resource = self.resourceName,
         action = clip(entry.action, LIMITS.action) or "unknown",
@@ -193,14 +193,14 @@ end
 ---     shows something rather than an error.
 ---]]
 ---@param limit? integer
----@return REC_Library.Server.Class.Web.WebAudit.Row[]
+---@return RecLib.Server.Class.Web.WebAudit.Row[]
 function WebAudit:list(limit)
 
     limit = math.min(math.max(tonumber(limit) or 100, 1), 1000)
 
     if self.dbReady == false then
 
-        ---@type REC_Library.Server.Class.Web.WebAudit.Row[]
+        ---@type RecLib.Server.Class.Web.WebAudit.Row[]
         local result = {}
         for index = #self.rows, math.max(1, #self.rows - limit + 1), -1 do
             result[#result+1] = self.rows[index]
@@ -224,7 +224,7 @@ return WebAudit
 ---     Only the scope check knows enough to fill this in, which is why the gate is
 ---     where it is recorded
 ---]]
----@class REC_Library.Server.Class.Web.WebAudit.Entry
+---@class RecLib.Server.Class.Web.WebAudit.Entry
 ---@field action string what was asked for, an endpoint name or a method and path
 ---@field scope? string the scope the gate required
 ---@field actor? string token label, or "in-game:<grant>" for the NUI
@@ -232,11 +232,11 @@ return WebAudit
 ---@field allowed? boolean false records a refusal, which is the half worth keeping
 ---@field detail? string anything else worth reading back
 
----@class REC_Library.Server.Class.Web.WebAudit.Row: REC_Library.Server.Class.Web.WebAudit.Entry
+---@class RecLib.Server.Class.Web.WebAudit.Row: RecLib.Server.Class.Web.WebAudit.Entry
 ---@field resource string
 ---@field createdAt integer
 
----@class REC_Library.Server.Class.Web.WebAudit.Config
+---@class RecLib.Server.Class.Web.WebAudit.Config
 ---@field resourceName string
 ---@field enabled? boolean
 ---@field keepDays? integer

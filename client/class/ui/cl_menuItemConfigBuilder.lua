@@ -1,20 +1,20 @@
 
----@alias REC_Library.Lib.Menu.ItemType "button" | "checkbox" | "slider" | "range" | "confirm" | "submenu" | "label"
----@alias REC_Library.Lib.Menu.Value string | number | boolean
+---@alias RecLib.Lib.Menu.ItemType "button" | "checkbox" | "slider" | "range" | "confirm" | "submenu" | "label"
+---@alias RecLib.Lib.Menu.Value string | number | boolean
 
----@class REC_Library.Lib.Menu.Choice
+---@class RecLib.Lib.Menu.Choice
 ---@field label string
----@field value REC_Library.Lib.Menu.Value
+---@field value RecLib.Lib.Menu.Value
 ---@field description? string
 
----@class REC_Library.Client.Class.UI.MenuItemConfigBuilder
+---@class RecLib.Client.Class.UI.MenuItemConfigBuilder
 ---@field id string
 ---@field label string
----@field type REC_Library.Lib.Menu.ItemType
+---@field type RecLib.Lib.Menu.ItemType
 ---@field description? string
 ---@field icon? string
----@field value? REC_Library.Lib.Menu.Value
----@field values? REC_Library.Lib.Menu.Choice[]
+---@field value? RecLib.Lib.Menu.Value
+---@field values? RecLib.Lib.Menu.Choice[]
 ---@field min? number
 ---@field max? number
 ---@field step? number
@@ -22,14 +22,14 @@
 ---@field disabled? boolean
 ---@field closeOnSelect? boolean
 ---@field args? any
----@field onSelect? fun(value: REC_Library.Lib.Menu.Value|nil, args: any, id: string)
----@field onChange? fun(value: REC_Library.Lib.Menu.Value, oldValue: REC_Library.Lib.Menu.Value, args: any, id: string)
+---@field onSelect? fun(value: RecLib.Lib.Menu.Value|nil, args: any, id: string)
+---@field onChange? fun(value: RecLib.Lib.Menu.Value, oldValue: RecLib.Lib.Menu.Value, args: any, id: string)
 local MenuItemConfigBuilder = {}
 MenuItemConfigBuilder.__index = MenuItemConfigBuilder
 
 ---@param id string
 ---@param label string
----@param itemType? REC_Library.Lib.Menu.ItemType
+---@param itemType? RecLib.Lib.Menu.ItemType
 ---@return self
 function MenuItemConfigBuilder:new(id, label, itemType)
     assert(type(id) == "string" and id ~= "", "item.id must be a non-empty string")
@@ -40,7 +40,7 @@ function MenuItemConfigBuilder:new(id, label, itemType)
     return instance
 end
 
----@param value? REC_Library.Lib.Menu.ItemType
+---@param value? RecLib.Lib.Menu.ItemType
 ---@return self
 function MenuItemConfigBuilder:setType(value)
     if value == nil then return self end
@@ -76,7 +76,7 @@ function MenuItemConfigBuilder:setIcon(value)
     return self
 end
 
----@param value? REC_Library.Lib.Menu.Value
+---@param value? RecLib.Lib.Menu.Value
 ---@return self
 function MenuItemConfigBuilder:setValue(value)
     if value == nil then return self end
@@ -85,7 +85,7 @@ function MenuItemConfigBuilder:setValue(value)
     return self
 end
 
----@param value? REC_Library.Lib.Menu.Choice[]
+---@param value? RecLib.Lib.Menu.Choice[]
 ---@return self
 function MenuItemConfigBuilder:setValues(value)
     if value == nil then return self end
@@ -130,7 +130,7 @@ function MenuItemConfigBuilder:setArgs(value)
     return self
 end
 
----@param value? fun(value: REC_Library.Lib.Menu.Value|nil, args: any, id: string)
+---@param value? fun(value: RecLib.Lib.Menu.Value|nil, args: any, id: string)
 ---@return self
 function MenuItemConfigBuilder:setOnSelect(value)
     if value == nil then return self end
@@ -139,7 +139,7 @@ function MenuItemConfigBuilder:setOnSelect(value)
     return self
 end
 
----@param value? fun(value: REC_Library.Lib.Menu.Value, oldValue: REC_Library.Lib.Menu.Value, args: any, id: string)
+---@param value? fun(value: RecLib.Lib.Menu.Value, oldValue: RecLib.Lib.Menu.Value, args: any, id: string)
 ---@return self
 function MenuItemConfigBuilder:setOnChange(value)
     if value == nil then return self end
@@ -164,7 +164,7 @@ end
 ---[[
 ---     Validate and copy before crossing the resource boundary
 ---]]
----@return REC_Library.Client.Class.UI.MenuItemConfigBuilder
+---@return RecLib.Client.Class.UI.MenuItemConfigBuilder
 function MenuItemConfigBuilder:build()
     local result = MenuItemConfigBuilder:new(self.id, self.label, self.type)
     result:setDescription(self.description):setIcon(self.icon):setValue(self.value)

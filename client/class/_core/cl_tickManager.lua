@@ -1,14 +1,14 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@class REC_Library.Client.Class._Core.TickManager
----@field info REC_Library.Client.Class._Core.TickManagerConfigBuilder
+---@class RecLib.Client.Class._Core.TickManager
+---@field info RecLib.Client.Class._Core.TickManagerConfigBuilder
 local TickManager = {}
 TickManager.__index = TickManager
 
 ---instantiation
----@param config REC_Library.Client.Class._Core.TickManagerConfigBuilder ConfigBuilder
+---@param config RecLib.Client.Class._Core.TickManagerConfigBuilder ConfigBuilder
 ---@return self
 function TickManager:new(config)
     local instance = setmetatable({}, self)

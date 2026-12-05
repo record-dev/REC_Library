@@ -1,6 +1,6 @@
 
----@class REC_Library.Server.Class.Manager.HeartbeatManagerConfig
----@field playerStatus table<string, REC_Library.Server.Class.Manager.HeartbeatManagerConfigBuilder.PlayerStatus>
+---@class RecLib.Server.Class.Manager.HeartbeatManagerConfig
+---@field playerStatus table<string, RecLib.Server.Class.Manager.HeartbeatManagerConfigBuilder.PlayerStatus>
 ---@field registerEvent string
 ---@field startHeartBeatEvent string
 ---@field stopHeartBeatEvent string
@@ -9,15 +9,15 @@
 ---@field waitTime integer
 ---@field maxbeat integer
 ---@field thredId integer
----@field onPlayerJoined? fun(self: REC_Library.Server.Class.Manager.HeartbeatManager, playerSrc: integer, ...)
----@field onPlayerLeft? fun(self: REC_Library.Server.Class.Manager.HeartbeatManager, playerSrc: integer, ...)
----@field onHeartbeat? fun(self: REC_Library.Server.Class.Manager.HeartbeatManager, playerSrc: integer, oldBeat: integer, newBeat: integer)
----@field onMissingBeat? fun(self: REC_Library.Server.Class.Manager.HeartbeatManager, playerSrc: integer, beat: integer)
+---@field onPlayerJoined? fun(self: RecLib.Server.Class.Manager.HeartbeatManager, playerSrc: integer, ...)
+---@field onPlayerLeft? fun(self: RecLib.Server.Class.Manager.HeartbeatManager, playerSrc: integer, ...)
+---@field onHeartbeat? fun(self: RecLib.Server.Class.Manager.HeartbeatManager, playerSrc: integer, oldBeat: integer, newBeat: integer)
+---@field onMissingBeat? fun(self: RecLib.Server.Class.Manager.HeartbeatManager, playerSrc: integer, beat: integer)
 ---@field hasInitialized boolean
 ---@field hasRunningMonitor boolean
 ---@field isEnableDropWhenMissingBeat boolean
 
----@class REC_Library.Server.Class.Manager.HeartbeatManagerConfigBuilder: REC_Library.Server.Class.Manager.HeartbeatManagerConfig
+---@class RecLib.Server.Class.Manager.HeartbeatManagerConfigBuilder: RecLib.Server.Class.Manager.HeartbeatManagerConfig
 local HeartbeatManagerConfigBuilder = {}
 HeartbeatManagerConfigBuilder.__index = HeartbeatManagerConfigBuilder
 
@@ -47,7 +47,7 @@ end
 
 ---Event registration when a player joins the server
 ---@param playerJoinedEvent? string To override the joined event name on the server
----@param onPlayerJoined? fun(self: REC_Library.Server.Class.Manager.HeartbeatManager, playerSrc: integer, ...) Processing when a player joins
+---@param onPlayerJoined? fun(self: RecLib.Server.Class.Manager.HeartbeatManager, playerSrc: integer, ...) Processing when a player joins
 ---@return self
 function HeartbeatManagerConfigBuilder:setPlayerJoinedEvent(playerJoinedEvent, onPlayerJoined)
     if playerJoinedEvent ~= nil then
@@ -63,7 +63,7 @@ end
 
 ---Event registration when a player leaves the server
 ---@param playerLeftEvent? string To overwrite the event name left from the server
----@param onPlayerLeft? fun(self: REC_Library.Server.Class.Manager.HeartbeatManager, playerSrc: integer, ...) Processing when a player leaves
+---@param onPlayerLeft? fun(self: RecLib.Server.Class.Manager.HeartbeatManager, playerSrc: integer, ...) Processing when a player leaves
 ---@return self
 function HeartbeatManagerConfigBuilder:setPlayerLeftEvent(playerLeftEvent, onPlayerLeft)
     if playerLeftEvent ~= nil then
@@ -108,7 +108,7 @@ function HeartbeatManagerConfigBuilder:setEnableDropWhenMissingBeat(bool)
 end
 
 ---When someone's existence check event comes
----@param onHeartbeat fun(self: REC_Library.Server.Class.Manager.HeartbeatManager, playerSrc: integer, oldBeat: integer, newBeat: integer)
+---@param onHeartbeat fun(self: RecLib.Server.Class.Manager.HeartbeatManager, playerSrc: integer, oldBeat: integer, newBeat: integer)
 ---@return self
 function HeartbeatManagerConfigBuilder:setOnHeartbeat(onHeartbeat)
     if onHeartbeat == nil then return self end
@@ -118,7 +118,7 @@ function HeartbeatManagerConfigBuilder:setOnHeartbeat(onHeartbeat)
 end
 
 ---If someone's presence check stops
----@param onMissingBeat fun(self: REC_Library.Server.Class.Manager.HeartbeatManager, playerSrc: integer, beat: integer)|nil
+---@param onMissingBeat fun(self: RecLib.Server.Class.Manager.HeartbeatManager, playerSrc: integer, beat: integer)|nil
 ---@return self
 function HeartbeatManagerConfigBuilder:setOnMissingBeat(onMissingBeat)
     if onMissingBeat == nil then return self end
@@ -127,8 +127,8 @@ function HeartbeatManagerConfigBuilder:setOnMissingBeat(onMissingBeat)
     return self
 end
 
----@class REC_Library.Server.Class.Manager.HeartbeatManagerConfigBuilder.PlayerStatus
+---@class RecLib.Server.Class.Manager.HeartbeatManagerConfigBuilder.PlayerStatus
 ---@field missingBeat integer
----@field onPlayerMissingBeat? fun(self: REC_Library.Server.Class.Manager.HeartbeatManager, playerSrc: integer, beat: integer)
+---@field onPlayerMissingBeat? fun(self: RecLib.Server.Class.Manager.HeartbeatManager, playerSrc: integer, beat: integer)
 
 return HeartbeatManagerConfigBuilder

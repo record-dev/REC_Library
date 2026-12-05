@@ -1,16 +1,16 @@
 
----@type REC_Library.Server.Utils
-local utils = require "@REC_Library.server.sv_utils"
+---@type RecLib.Server.Utils
+local utils = require "@rec_lib.server.sv_utils"
 
-local validator = require "@REC_Library.shared.sh_validator"
+local validator = require "@rec_lib.shared.sh_validator"
 
----@class REC_Library.Server.Class.Simulator.TrackSimulator
----@field info REC_Library.Server.Class.Simulator.TrackSimulatorConfigBuilder
+---@class RecLib.Server.Class.Simulator.TrackSimulator
+---@field info RecLib.Server.Class.Simulator.TrackSimulatorConfigBuilder
 local TrackSimulator = {}
 TrackSimulator.__index = TrackSimulator
 
 ---instantiation
----@param config REC_Library.Server.Class.Simulator.TrackSimulatorConfigBuilder
+---@param config RecLib.Server.Class.Simulator.TrackSimulatorConfigBuilder
 ---@return self
 function TrackSimulator:new(config)
     local instance = setmetatable({}, self)

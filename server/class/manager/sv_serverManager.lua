@@ -1,18 +1,18 @@
 
----@type REC_Library.Server.Utils
-local utils = require "@REC_Library.server.sv_utils"
+---@type RecLib.Server.Utils
+local utils = require "@rec_lib.server.sv_utils"
 
 ---[[
 --- Class with server-side central management responsibilities
 ---]]
 
----@class REC_Library.Server.Class.Manager.ServerManager
----@field info REC_Library.Server.Class.Manager.ServerManagerConfigBuilder
+---@class RecLib.Server.Class.Manager.ServerManager
+---@field info RecLib.Server.Class.Manager.ServerManagerConfigBuilder
 local ServerManager = {}
 ServerManager.__index = ServerManager
 
 ---instantiation
----@param config REC_Library.Server.Class.Manager.ServerManagerConfigBuilder
+---@param config RecLib.Server.Class.Manager.ServerManagerConfigBuilder
 ---@return self
 function ServerManager:new(config)
     local instance = setmetatable({}, self)
@@ -122,7 +122,7 @@ end
 
 ---Get Player instance from player ID
 ---@param src string
----@return REC_Library.Server.Class.Player.Player|nil
+---@return RecLib.Server.Class.Player.Player|nil
 function ServerManager:getPlayerFromSrc(src)
     local info = self.info
 
@@ -154,7 +154,7 @@ end
 ---@param coords vector3
 ---@param radius number
 ---@param sort? boolean
----@return table<string, REC_Library.Server.Class.Manager.PlayerManager.getPlayersInRadius>|nil
+---@return table<string, RecLib.Server.Class.Manager.PlayerManager.getPlayersInRadius>|nil
 function ServerManager:getPlayersInRadius(coords, radius, sort)
     local info = self.info
     sort = sort or nil
@@ -211,7 +211,7 @@ function ServerManager:unregisterZone(zoneName)
 end
 
 ---Get all zones
----@return table<string, REC_Library.Server.Class.Manager.ZoneManagerConfig.Zones>|nil
+---@return table<string, RecLib.Server.Class.Manager.ZoneManagerConfig.Zones>|nil
 function ServerManager:getZones()
     local info = self.info
 
@@ -241,12 +241,12 @@ end
 
 ---Entity registration
 ---@param uid string Unique identifier
----@param syncType REC_Library.Shared.Enums.EntitySyncType Sync type
----@param entityInstance? REC_Library.Server.Class.Object.Object|REC_Library.Server.Class.Ped.Ped|REC_Library.Server.Class.Vehicle.Vehicle Entity instance
+---@param syncType RecLib.Shared.Enums.EntitySyncType Sync type
+---@param entityInstance? RecLib.Server.Class.Object.Object|RecLib.Server.Class.Ped.Ped|RecLib.Server.Class.Vehicle.Vehicle Entity instance
 ---@param netId? integer netId
 ---@param creatorId? integer creator(NetId)
 ---@param zoneName? string Specify the zone to which it belongs
----@param callbacks? REC_Library.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities.Callbacks Callback specification
+---@param callbacks? RecLib.Server.Class.Manager.OwnershipManagerConfigBuilder.Entities.Callbacks Callback specification
 ---@return boolean
 function ServerManager:registerEntity(uid, syncType, entityInstance, netId, creatorId, zoneName, callbacks)
     local info = self.info
@@ -429,7 +429,7 @@ end
 
 ---Get a list of entities registered in the zone
 ---@param zoneName string
----@return table<string, REC_Library.Server.Class.Manager.EntityManager.getEntitiesByZoneName.ResultEntities>|nil
+---@return table<string, RecLib.Server.Class.Manager.EntityManager.getEntitiesByZoneName.ResultEntities>|nil
 function ServerManager:getEntitiesByZone(zoneName)
     local info = self.info
 
@@ -446,7 +446,7 @@ end
 
 ---Get Entity
 ---@param uid string Unique distinguished name
----@return REC_Library.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId|nil
+---@return RecLib.Server.Class.Manager.EntityManagerConfigBuilder.EntitiesByUniqueId|nil
 function ServerManager:getEntityByUniqueId(uid)
     local info = self.info
 

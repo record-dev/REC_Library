@@ -1,14 +1,14 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@class REC_Library.Client.Class.UI.HelpText
----@field info REC_Library.Client.Class.UI.HelpTextConfigBuilder
+---@class RecLib.Client.Class.UI.HelpText
+---@field info RecLib.Client.Class.UI.HelpTextConfigBuilder
 local HelpText = {}
 HelpText.__index = HelpText
 
 ---instantiation
----@param config REC_Library.Client.Class.UI.HelpTextConfigBuilder
+---@param config RecLib.Client.Class.UI.HelpTextConfigBuilder
 ---@return self
 function HelpText:new(config)
     local instance = setmetatable({}, self)

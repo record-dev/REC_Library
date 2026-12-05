@@ -94,7 +94,7 @@ const SAMPLES: { label: string; run: () => void }[] = [
       send('subtitle', {
         id: 'sample-subtitle',
         text: '時間切れになる前に~y~指定の場所~s~へ向かえ。',
-        name: 'REC_Library',
+        name: 'rec_lib',
         color: '#fbbf24',
         duration: 5000,
       }),

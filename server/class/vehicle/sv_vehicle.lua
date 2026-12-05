@@ -1,17 +1,17 @@
 
----@type REC_Library.Server.Utils
-local utils = require "@REC_Library.server.sv_utils"
+---@type RecLib.Server.Utils
+local utils = require "@rec_lib.server.sv_utils"
 
----@type REC_Library.Shared.Config
-local sharedLibConfig = require "@REC_Library.shared.sh_config"
+---@type RecLib.Shared.Config
+local sharedLibConfig = require "@rec_lib.shared.sh_config"
 
----@class REC_Library.Server.Class.Vehicle.Vehicle
----@field info REC_Library.Shared.Class.Vehicle.VehicleConfigBuilder
+---@class RecLib.Server.Class.Vehicle.Vehicle
+---@field info RecLib.Shared.Class.Vehicle.VehicleConfigBuilder
 local Vehicle = {}
 Vehicle.__index = Vehicle
 
 ---instantiation
----@param config REC_Library.Shared.Class.Vehicle.VehicleConfigBuilder
+---@param config RecLib.Shared.Class.Vehicle.VehicleConfigBuilder
 ---@return self
 function Vehicle:new(config)
     local instance = setmetatable({}, self)
@@ -31,7 +31,7 @@ function Vehicle:newFromHandle(entityHandle)
     end
 
     --Settings table
-    ---@type REC_Library.Shared.Class.Vehicle.VehicleConfigBuilder
+    ---@type RecLib.Shared.Class.Vehicle.VehicleConfigBuilder
     local config = {
         handle = entityHandle,
         netId = NetworkGetNetworkIdFromEntity(entityHandle),

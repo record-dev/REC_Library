@@ -1,14 +1,14 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@class REC_Library.Client.Class.Blip.Blip
----@field info REC_Library.Client.Class.Blip.BlipConfigBuilder
+---@class RecLib.Client.Class.Blip.Blip
+---@field info RecLib.Client.Class.Blip.BlipConfigBuilder
 local Blip = {}
 Blip.__index = Blip
 
 ---instantiation
----@param config REC_Library.Client.Class.Blip.BlipConfigBuilder
+---@param config RecLib.Client.Class.Blip.BlipConfigBuilder
 ---@return self
 function Blip:new(config)
     local instance = setmetatable({}, self)

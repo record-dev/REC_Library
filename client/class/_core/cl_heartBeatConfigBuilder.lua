@@ -1,16 +1,16 @@
 
----@class REC_Library.Client.Class._Core.HeartbeatConfig
+---@class RecLib.Client.Class._Core.HeartbeatConfig
 ---@field triggerEvent string
 ---@field startEvent string
 ---@field stopEvent string
----@field onStart? fun(self: REC_Library.Client.Class._Core.Heartbeat)
----@field onStop? fun(self: REC_Library.Client.Class._Core.Heartbeat)
----@field onHeatbeat? fun(self: REC_Library.Client.Class._Core.Heartbeat)
+---@field onStart? fun(self: RecLib.Client.Class._Core.Heartbeat)
+---@field onStop? fun(self: RecLib.Client.Class._Core.Heartbeat)
+---@field onHeatbeat? fun(self: RecLib.Client.Class._Core.Heartbeat)
 ---@field threadId? integer
 ---@field waitTime integer
 ---@field isActive boolean
 
----@class REC_Library.Client.Class._Core.HeartbeatConfigBuilder: REC_Library.Client.Class._Core.HeartbeatConfig
+---@class RecLib.Client.Class._Core.HeartbeatConfigBuilder: RecLib.Client.Class._Core.HeartbeatConfig
 local HeartbeatConfigBuilder = {}
 HeartbeatConfigBuilder.__index = HeartbeatConfigBuilder
 
@@ -33,7 +33,7 @@ function HeartbeatConfigBuilder:new(triggerEvent, startEvent, stopEvent)
 end
 
 ---Callback when start command is issued
----@param onStart fun(self: REC_Library.Client.Class._Core.Heartbeat)|nil
+---@param onStart fun(self: RecLib.Client.Class._Core.Heartbeat)|nil
 ---@return self
 function HeartbeatConfigBuilder:setOnStart(onStart)
     if onStart == nil then return self end
@@ -43,7 +43,7 @@ function HeartbeatConfigBuilder:setOnStart(onStart)
 end
 
 ---Callback when a stop command is issued
----@param onStop fun(self: REC_Library.Client.Class._Core.Heartbeat)|nil
+---@param onStop fun(self: RecLib.Client.Class._Core.Heartbeat)|nil
 ---@return self
 function HeartbeatConfigBuilder:setOnStop(onStop)
     if onStop == nil then return self end
@@ -53,7 +53,7 @@ function HeartbeatConfigBuilder:setOnStop(onStop)
 end
 
 ---Callback on heartbeat
----@param onHeatbeat fun(self: REC_Library.Client.Class._Core.Heartbeat)|nil
+---@param onHeatbeat fun(self: RecLib.Client.Class._Core.Heartbeat)|nil
 ---@return self
 function HeartbeatConfigBuilder:setHeartBeat(onHeatbeat)
     if onHeatbeat == nil then return self end

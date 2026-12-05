@@ -1,16 +1,16 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@type REC_Library.Client.Class.Object.Object, REC_Library.Shared.Class.Object.ObjectConfigBuilder
-local Object, ObjectConfigBuilder = require "@REC_Library.client.class.object.cl_object", require "@REC_Library.shared.class.object.sh_objectConfigBuilder"
+---@type RecLib.Client.Class.Object.Object, RecLib.Shared.Class.Object.ObjectConfigBuilder
+local Object, ObjectConfigBuilder = require "@rec_lib.client.class.object.cl_object", require "@rec_lib.shared.class.object.sh_objectConfigBuilder"
 
----@class REC_Library.Client.Class.Animation.Manager.AnimationSceneManager
----@field info REC_Library.Client.Class.Animation.Manager.AnimationSceneManagerConfig
+---@class RecLib.Client.Class.Animation.Manager.AnimationSceneManager
+---@field info RecLib.Client.Class.Animation.Manager.AnimationSceneManagerConfig
 local AnimationSceneManager = {}
 AnimationSceneManager.__index = AnimationSceneManager
 
----@param config REC_Library.Client.Class.Animation.Manager.AnimationSceneManagerConfig
+---@param config RecLib.Client.Class.Animation.Manager.AnimationSceneManagerConfig
 ---@return self
 function AnimationSceneManager:new(config)
     local instance = setmetatable({}, self)
@@ -97,7 +97,7 @@ function AnimationSceneManager:setup()
     return true
 end
 
----@param animKey string|REC_Library.Shared.Enums.AnimationSceneTypes
+---@param animKey string|RecLib.Shared.Enums.AnimationSceneTypes
 ---@param goToObjActor boolean
 ---@param phase? number
 ---@return boolean
@@ -164,12 +164,12 @@ function AnimationSceneManager:clear()
     return true
 end
 
----@return string|REC_Library.Shared.Enums.AnimationSceneTypes|nil
+---@return string|RecLib.Shared.Enums.AnimationSceneTypes|nil
 function AnimationSceneManager:getCurrentAnimKey()
     return self.info.currentAnimKey
 end
 
----@return REC_Library.Client.Class.Camera.Camera|nil
+---@return RecLib.Client.Class.Camera.Camera|nil
 function AnimationSceneManager:getCamera()
     return self.info.camera
 end

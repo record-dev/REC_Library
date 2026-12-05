@@ -3,7 +3,7 @@ local callbacks, handlers, messages, events, timers, modules = {}, {}, {}, {}, {
 local invoking = "resource_a"
 local noFocusCalls = 0
 
-modules["@REC_Library.client.cl_utils"] = { debugPrint = function () end, }
+modules["@rec_lib.client.cl_utils"] = { debugPrint = function () end, }
 local config = {
     theme = "rec",
     language = "en",
@@ -15,17 +15,17 @@ local config = {
         menu = { offset = { x = 0, y = 0, }, keepInput = true, },
     },
 }
-modules["@REC_Library.shared.sh_config"] = config
+modules["@rec_lib.shared.sh_config"] = config
 
 function require(name)
     if modules[name] ~= nil then return modules[name] end
-    local path = name:gsub("^@REC_Library%.", ""):gsub("%.", "/") .. ".lua"
+    local path = name:gsub("^@rec_lib%.", ""):gsub("%.", "/") .. ".lua"
     local module = assert(loadfile(path))()
     modules[name] = module
     return module
 end
 function GetInvokingResource() return invoking end
-function GetCurrentResourceName() return "REC_Library" end
+function GetCurrentResourceName() return "rec_lib" end
 function RegisterNUICallback(name, handler) callbacks[name] = handler end
 function AddEventHandler(name, handler) handlers[name] = handler end
 function TriggerEvent(name, ...) events[#events+1] = { name = name, args = { ..., }, } end
@@ -96,7 +96,7 @@ nui:onReady(function ()
 end)
 callbacks.ready({}, function () end)
 check(actions() == "setTheme,setLocale", "ready sends theme and locale only")
-check(nui:isRemounting() == true and events[1].name == "REC_Library:themeChanged", "remounting and themeChanged at startup")
+check(nui:isRemounting() == true and events[1].name == "rec_lib:themeChanged", "remounting and themeChanged at startup")
 nui:send("helpText", { text = "queued", })
 nui:send("setLocale", {})
 check(count("helpText") == 0 and count("setLocale") == 2, "queue holds everything but theme and locale")
@@ -125,7 +125,7 @@ nui = boot()
 ready()
 check(lib.setTheme("farm") == true, "set farm")
 check(count("setTheme") == 1 and lastTheme().name == "farm" and lastTheme().owner == "resource_a", "farm sent with owner")
-check(events[1].name == "REC_Library:themeChanged" and events[1].args[1].name == "farm", "themeChanged on change")
+check(events[1].name == "rec_lib:themeChanged" and events[1].args[1].name == "farm", "themeChanged on change")
 mount()
 check(lib.getTheme().name == "farm" and lib.getTheme().owner == "resource_a", "getTheme is effective")
 check(lib.setTheme("farm") == true and count("setTheme") == 1, "same theme is not sent again")
@@ -272,7 +272,7 @@ check(nui:isRemounting() == false, "newest mounted ends it")
 -- an error inside a progress releases busy and progress
 nui = boot()
 ready()
-modules["@REC_Library.client.ui.cl_nui"] = nui
+modules["@rec_lib.client.ui.cl_nui"] = nui
 lib.addKeybind = function () end
 cache = { ped = 1, }
 promise = { new = function () return { resolve = function () end, } end, }

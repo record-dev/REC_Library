@@ -5,16 +5,16 @@
 ---     locales/web/<language>.json strings once the page is ready.
 ---]]
 
----@type REC_Library.Shared.Config
-local shCfg = require "@REC_Library.shared.sh_config"
+---@type RecLib.Shared.Config
+local shCfg = require "@rec_lib.shared.sh_config"
 
----@type REC_Library.Shared.Enums
-local shEnums = require "@REC_Library.shared.sh_enums"
+---@type RecLib.Shared.Enums
+local shEnums = require "@rec_lib.shared.sh_enums"
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@class REC_Library.Client.UI.Nui
+---@class RecLib.Client.UI.Nui
 local nui = {}
 
 ---@type table<string, boolean>
@@ -184,7 +184,7 @@ local function sameTheme(a, b)
     return true
 end
 
----@return REC_Library.Client.UI.Nui.Theme
+---@return RecLib.Client.UI.Nui.Theme
 local function effectiveTheme()
 
     local top = overrides[#overrides]
@@ -259,7 +259,7 @@ function nui:applyTheme()
         pending = false
         lastSent = { name = theme.name, options = copyOptions(theme.options), }
         self:send("setTheme", theme)
-        TriggerEvent("REC_Library:themeChanged", theme)
+        TriggerEvent("rec_lib:themeChanged", theme)
         return true
     end
 
@@ -271,7 +271,7 @@ function nui:applyTheme()
     pending = false
     lastSent = { name = theme.name, options = copyOptions(theme.options), }
     self:startRemount(theme)
-    TriggerEvent("REC_Library:themeChanged", theme)
+    TriggerEvent("rec_lib:themeChanged", theme)
     return true
 end
 
@@ -288,7 +288,7 @@ end
 ---     Every message that remounts the page gets the next sequence number
 ---     The page sends the last one back with mounted, an older one is ignored
 ---]]
----@param theme REC_Library.Client.UI.Nui.Theme
+---@param theme RecLib.Client.UI.Nui.Theme
 ---@param strings? table<string, string> sent as setLocale right after the theme
 function nui:startRemount(theme, strings)
 
@@ -402,7 +402,7 @@ end
 ---[[
 ---     The theme on screen, or the pending one while a dialog holds it
 ---]]
----@return REC_Library.Client.UI.Nui.Theme
+---@return RecLib.Client.UI.Nui.Theme
 function lib.getTheme()
     return effectiveTheme()
 end
@@ -482,7 +482,7 @@ RegisterNUICallback("ready", function (_, cb)
     lastSent = { name = theme.name, options = copyOptions(theme.options), }
     queue = {}
     nui:startRemount(theme, loadStrings(shCfg.language) or loadStrings("en") or {})
-    TriggerEvent("REC_Library:themeChanged", theme)
+    TriggerEvent("rec_lib:themeChanged", theme)
 end)
 
 ---[[
@@ -516,7 +516,7 @@ exports("setClipboard", lib.setClipboard)
 
 return nui
 
----@class REC_Library.Client.UI.Nui.Theme
----@field name REC_Library.Shared.Enums.Theme
+---@class RecLib.Client.UI.Nui.Theme
+---@field name RecLib.Shared.Enums.Theme
 ---@field options table|nil
 ---@field owner string|nil resource that set the override, nil for the config theme

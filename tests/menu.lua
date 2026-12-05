@@ -7,10 +7,10 @@ function nui:send(action, data) messages[#messages+1] = { action = action, data 
 function nui:focus(_, toggle) self.focused = toggle end
 function nui:isOnlyFocus() return self.focused == true and self.blocked == false end
 function nui:onReady(handler) readyHandler = handler end
-modules["@REC_Library.client.ui.cl_nui"] = nui
-modules["@REC_Library.client.cl_utils"] = { debugPrint = function () end, }
+modules["@rec_lib.client.ui.cl_nui"] = nui
+modules["@rec_lib.client.cl_utils"] = { debugPrint = function () end, }
 local sounds = {}
-modules["@REC_Library.shared.sh_config"] = { ui = { menu = {
+modules["@rec_lib.shared.sh_config"] = { ui = { menu = {
     color = "#8feb61", keepInput = true,
     sounds = { open = { name = "open", set = "test", }, navigate = { name = "navigate", set = "test", }, change = { name = "change", set = "test", }, select = { name = "select", set = "test", }, back = { name = "back", set = "test", }, close = false, },
 }, }, }
@@ -18,25 +18,25 @@ function PlaySoundFrontend(_, name) sounds[#sounds+1] = name end
 
 function require(name)
     if modules[name] ~= nil then return modules[name] end
-    local path = name:gsub("^@REC_Library%.", ""):gsub("%.", "/") .. ".lua"
+    local path = name:gsub("^@rec_lib%.", ""):gsub("%.", "/") .. ".lua"
     local module = assert(loadfile(path))()
     modules[name] = module
     return module
 end
 function GetInvokingResource() return invoking end
-function GetCurrentResourceName() return "REC_Library" end
+function GetCurrentResourceName() return "rec_lib" end
 function RegisterNUICallback(name, handler) callbacks[name] = handler end
 function AddEventHandler(name, handler) handlers[name] = handler end
 function CreateThread() end
 function exports() end
 lib = {}
 
----@type REC_Library.Client.Class.UI.MenuItemConfigBuilder
-local Item = require "@REC_Library.client.class.ui.cl_menuItemConfigBuilder"
----@type REC_Library.Client.Class.UI.MenuConfigBuilder
-local Config = require "@REC_Library.client.class.ui.cl_menuConfigBuilder"
----@type REC_Library.Client.Class.UI.Menu
-local Menu = require "@REC_Library.client.class.ui.cl_menu"
+---@type RecLib.Client.Class.UI.MenuItemConfigBuilder
+local Item = require "@rec_lib.client.class.ui.cl_menuItemConfigBuilder"
+---@type RecLib.Client.Class.UI.MenuConfigBuilder
+local Config = require "@rec_lib.client.class.ui.cl_menuConfigBuilder"
+---@type RecLib.Client.Class.UI.Menu
+local Menu = require "@rec_lib.client.class.ui.cl_menu"
 assert(loadfile("client/ui/cl_menu.lua"))()
 
 local passed = 0

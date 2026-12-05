@@ -1,9 +1,9 @@
 
----@type REC_Library.Server.Config
-local svCfg = require "@REC_Library.server.sv_config"
+---@type RecLib.Server.Config
+local svCfg = require "@rec_lib.server.sv_config"
 
----@type REC_Library.Server.Utils
-local utils = require "@REC_Library.server.sv_utils"
+---@type RecLib.Server.Utils
+local utils = require "@rec_lib.server.sv_utils"
 
 -- only enabled in debug mode
 if svCfg.debugMode == false then
@@ -21,10 +21,10 @@ end
 ---     /rl-sv-ui [playerId]  (everything at once)
 ---]]
 
----@type REC_Library.Lib.Command.Param
+---@type RecLib.Lib.Command.Param
 local playerParam = { name = "playerId", help = "target player (me / server id, defaults to yourself)", type = "playerId", optional = true, }
 
----@type REC_Library.Lib.Command.Param
+---@type RecLib.Lib.Command.Param
 local durationParam = { name = "duration", help = "display time in ms (omit for the default, 0 keeps it until cleared)", type = "number", optional = true, }
 
 ---@type string[]
@@ -102,7 +102,7 @@ lib.addCommand("rl-sv-subtitle", {
 
     lib.showSubtitle(playerId, {
         text     = "Get to the ~y~marked location~s~ before the timer runs out.",
-        name     = "REC_Library",
+        name     = "rec_lib",
         duration = args.duration,
     })
 
@@ -145,7 +145,7 @@ lib.addCommand("rl-sv-notify", {
         for _, notifyType in ipairs(types) do
             lib.notify(playerId, {
                 type         = notifyType,
-                title        = "REC_Library",
+                title        = "rec_lib",
                 description  = ("This is a %s notification."):format(notifyType),
                 duration     = 5000,
                 showDuration = true,
@@ -178,13 +178,13 @@ lib.addCommand("rl-sv-ui", {
 
     lib.showSubtitle(playerId, {
         text     = "Get to the ~y~marked location~s~ before the timer runs out.",
-        name     = "REC_Library",
+        name     = "rec_lib",
         duration = 8000,
     })
 
     lib.notify(playerId, {
         type         = "success",
-        title        = "REC_Library",
+        title        = "rec_lib",
         description  = "Help text, subtitle and notify are all up.",
         duration     = 8000,
         showDuration = true,

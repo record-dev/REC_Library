@@ -1,8 +1,8 @@
 
----@class REC_Library.Server.Class.Manager.SequenceManagerConfigBuilder
+---@class RecLib.Server.Class.Manager.SequenceManagerConfigBuilder
 ---@field currentId integer
----@field sequenceFunctions table<integer, REC_Library.Server.Class.Manager.SequenceManagerConfigBuilder.SequenceFunctions>
----@field onError? fun(self: REC_Library.Server.Class.Manager.SequenceManager, error: string)
+---@field sequenceFunctions table<integer, RecLib.Server.Class.Manager.SequenceManagerConfigBuilder.SequenceFunctions>
+---@field onError? fun(self: RecLib.Server.Class.Manager.SequenceManager, error: string)
 ---@field onFinallyCallback? function
 ---@field hasFinallyCallbackCalled boolean
 local SequenceManagerConfigBuilder = {}
@@ -19,8 +19,8 @@ function SequenceManagerConfigBuilder:new()
 end
 
 ---Function registration in sequence-by-sequence order
----@param canExecute fun(self: REC_Library.Server.Class.Manager.SequenceManager): boolean A function that determines whether the function specified as the first argument can be executed.
----@param main fun(self: REC_Library.Server.Class.Manager.SequenceManager): boolean Main processing
+---@param canExecute fun(self: RecLib.Server.Class.Manager.SequenceManager): boolean A function that determines whether the function specified as the first argument can be executed.
+---@param main fun(self: RecLib.Server.Class.Manager.SequenceManager): boolean Main processing
 ---@return self
 function SequenceManagerConfigBuilder:setSequenceFunction(canExecute, main)
     if main == nil then return self end
@@ -32,7 +32,7 @@ function SequenceManagerConfigBuilder:setSequenceFunction(canExecute, main)
 end
 
 ---Callback function when sequence function execution returns false
----@param onError fun(self: REC_Library.Server.Class.Manager.SequenceManager, error: string)|nil error callback
+---@param onError fun(self: RecLib.Server.Class.Manager.SequenceManager, error: string)|nil error callback
 ---@return self
 function SequenceManagerConfigBuilder:setOnErrorCallback(onError)
     if onError == nil then return self end
@@ -41,7 +41,7 @@ function SequenceManagerConfigBuilder:setOnErrorCallback(onError)
 end
 
 ---Callback function after the last sequence has finished executing
----@param onFinallyCallback fun(self: REC_Library.Server.Class.Manager.SequenceManager)|nil
+---@param onFinallyCallback fun(self: RecLib.Server.Class.Manager.SequenceManager)|nil
 ---@return self
 function SequenceManagerConfigBuilder:setOnFinallyCallback(onFinallyCallback)
     if onFinallyCallback == nil then return self end
@@ -59,8 +59,8 @@ function SequenceManagerConfigBuilder:build()
     return finalOptions
 end
 
----@class REC_Library.Server.Class.Manager.SequenceManagerConfigBuilder.SequenceFunctions
----@field main fun(self: REC_Library.Server.Class.Manager.SequenceManager)
----@field canExecute fun(self: REC_Library.Server.Class.Manager.SequenceManager): boolean
+---@class RecLib.Server.Class.Manager.SequenceManagerConfigBuilder.SequenceFunctions
+---@field main fun(self: RecLib.Server.Class.Manager.SequenceManager)
+---@field canExecute fun(self: RecLib.Server.Class.Manager.SequenceManager): boolean
 
 return SequenceManagerConfigBuilder

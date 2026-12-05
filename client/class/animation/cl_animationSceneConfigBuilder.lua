@@ -1,5 +1,5 @@
 
----@class REC_Library.Client.Class.Animation.AnimationSceneConfig
+---@class RecLib.Client.Class.Animation.AnimationSceneConfig
 ---@field scene integer
 ---@field localScene integer
 ---@field coords vector3
@@ -10,17 +10,17 @@
 ---@field propAnims table<string, { name: string, dict?: string, }>
 ---@field currentRate number
 ---@field currentPhase number
----@field firstCallback? fun(self: REC_Library.Client.Class.Animation.AnimationScene)
----@field tickCallback? fun(self: REC_Library.Client.Class.Animation.AnimationScene)
----@field phaseCallbacks table<integer, fun(self: REC_Library.Client.Class.Animation.AnimationScene)>
----@field finallyCallback? fun(self: REC_Library.Client.Class.Animation.AnimationScene)
+---@field firstCallback? fun(self: RecLib.Client.Class.Animation.AnimationScene)
+---@field tickCallback? fun(self: RecLib.Client.Class.Animation.AnimationScene)
+---@field phaseCallbacks table<integer, fun(self: RecLib.Client.Class.Animation.AnimationScene)>
+---@field finallyCallback? fun(self: RecLib.Client.Class.Animation.AnimationScene)
 ---@field goToForward boolean
 ---@field stopRequested boolean
 ---@field isLooped boolean
 ---@field isRunning boolean
 ---@field isSetuped boolean
 
----@class REC_Library.Client.Class.Animation.AnimationSceneConfigBuilder: REC_Library.Client.Class.Animation.AnimationSceneConfig
+---@class RecLib.Client.Class.Animation.AnimationSceneConfigBuilder: RecLib.Client.Class.Animation.AnimationSceneConfig
 local AnimationSceneConfigBuilder = {}
 AnimationSceneConfigBuilder.__index = AnimationSceneConfigBuilder
 
@@ -58,7 +58,7 @@ function AnimationSceneConfigBuilder:setGoToForward(goToForward)
     return self
 end
 
----@param cb fun(self: REC_Library.Client.Class.Animation.AnimationScene)|nil
+---@param cb fun(self: RecLib.Client.Class.Animation.AnimationScene)|nil
 ---@return self
 function AnimationSceneConfigBuilder:setTickCallback(cb)
     if cb == nil then return self end
@@ -66,7 +66,7 @@ function AnimationSceneConfigBuilder:setTickCallback(cb)
     return self
 end
 
----@param cb fun(self: REC_Library.Client.Class.Animation.AnimationScene)|nil
+---@param cb fun(self: RecLib.Client.Class.Animation.AnimationScene)|nil
 ---@return self
 function AnimationSceneConfigBuilder:setFirstCallback(cb)
     if cb == nil then return self end
@@ -75,7 +75,7 @@ function AnimationSceneConfigBuilder:setFirstCallback(cb)
 end
 
 ---@param phase number|nil
----@param cb fun(self: REC_Library.Client.Class.Animation.AnimationScene)|nil
+---@param cb fun(self: RecLib.Client.Class.Animation.AnimationScene)|nil
 ---@return self
 function AnimationSceneConfigBuilder:setPhaseCallback(phase, cb)
     if phase == nil or cb == nil then return self end
@@ -83,7 +83,7 @@ function AnimationSceneConfigBuilder:setPhaseCallback(phase, cb)
     return self
 end
 
----@param cb fun(self: REC_Library.Client.Class.Animation.AnimationScene)|nil
+---@param cb fun(self: RecLib.Client.Class.Animation.AnimationScene)|nil
 ---@return self
 function AnimationSceneConfigBuilder:setFinallyCallback(cb)
     if cb == nil then return self end

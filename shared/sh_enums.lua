@@ -1,22 +1,22 @@
 
----@class REC_Library.Shared.Enums
+---@class RecLib.Shared.Enums
 local enums = {}
 
----@enum REC_Library.Shared.Enums.Languages
+---@enum RecLib.Shared.Enums.Languages
 enums.Languages = {
     en = "en",
     ja = "ja",
     custom = "custom",
 }
 
----@enum REC_Library.Shared.Enums.Theme
+---@enum RecLib.Shared.Enums.Theme
 enums.Themes = {
     rec = "rec",
     ox = "ox",
     farm = "farm",
 }
 
----@enum REC_Library.Shared.Enums.Framework
+---@enum RecLib.Shared.Enums.Framework
 enums.FrameworkTypes = {
     ox = "ox",
     qbx = "qbx",
@@ -26,7 +26,7 @@ enums.FrameworkTypes = {
     custom = "custom",
 }
 
----@enum REC_Library.Shared.Enums.Bank
+---@enum RecLib.Shared.Enums.Bank
 enums.BankTypes = {
     rec = "rec",
     esx = "esx",
@@ -37,35 +37,35 @@ enums.BankTypes = {
     custom = "custom",
 }
 
----@enum REC_Library.Shared.Enums.Inventory
+---@enum RecLib.Shared.Enums.Inventory
 enums.InventoryTypes = {
     ox = "ox",
     qb = "qb",
     custom = "custom",
 }
 
----@enum REC_Library.Shared.Enums.Target
+---@enum RecLib.Shared.Enums.Target
 enums.TargetTypes = {
     ox = "ox",
     qb = "qb",
     custom = "custom",
 }
 
----@enum REC_Library.Shared.Enums.ZoneType
+---@enum RecLib.Shared.Enums.ZoneType
 enums.ZoneType = {
     PolyZone = "PolyZone",
     BoxZone = "BoxZone",
     SphereZone = "SphereZone",
 }
 
----@enum REC_Library.Shared.Enums.Doors
+---@enum RecLib.Shared.Enums.Doors
 enums.DoorTypes = {
     qb = "qb",
     ox = "ox",
     custom = "custom",
 }
 
----@enum REC_Library.Shared.Enums.Medicals
+---@enum RecLib.Shared.Enums.Medicals
 enums.MedicalTypes = {
     rec = "rec",
     qb = "qb",
@@ -75,7 +75,7 @@ enums.MedicalTypes = {
     custom = "custom",
 }
 
----@enum REC_Library.Shared.Enums.Vehiclekeys
+---@enum RecLib.Shared.Enums.Vehiclekeys
 enums.VehiclekeysTypes = {
     qb = "qb",
     qbx = "qbx",
@@ -83,7 +83,7 @@ enums.VehiclekeysTypes = {
     custom = "custom",
 }
 
----@enum REC_Library.Shared.Enums.Vehiclefuel
+---@enum RecLib.Shared.Enums.Vehiclefuel
 enums.VehiclefuelTypes = {
     ox = "ox",
     qb = "qb",
@@ -92,7 +92,7 @@ enums.VehiclefuelTypes = {
     custom = "custom",
 }
 
----@enum REC_Library.Shared.Enums.Dispatch
+---@enum RecLib.Shared.Enums.Dispatch
 enums.DispatchTypes = {
     rec = "rec",
     lb = "lb-tablet",
@@ -103,7 +103,7 @@ enums.DispatchTypes = {
 ---[[
 ---     where lib.showHelpText sits (the GTA help text lives at the top left)
 ---]]
----@enum REC_Library.Shared.Enums.HelpTextPosition
+---@enum RecLib.Shared.Enums.HelpTextPosition
 enums.HelpTextPosition = {
     top_left = "top-left",
     top_center = "top-center",
@@ -115,7 +115,7 @@ enums.HelpTextPosition = {
     bottom_right = "bottom-right",
 }
 
----@enum REC_Library.Shared.Enums.Notify
+---@enum RecLib.Shared.Enums.Notify
 enums.NotifyTypes = {
     rec = "rec",
     ox = "ox",
@@ -123,7 +123,7 @@ enums.NotifyTypes = {
     custom = "custom",
 }
 
----@enum REC_Library.Shared.Enums.Clothing
+---@enum RecLib.Shared.Enums.Clothing
 enums.ClothingTypes = {
     rec = "rec",
     illenium = "illenium",
@@ -131,7 +131,7 @@ enums.ClothingTypes = {
     custom = "custom",
 }
 
----@enum REC_Library.Shared.Enums.Garage
+---@enum RecLib.Shared.Enums.Garage
 enums.GarageTypes = {
     rec = "rec",
     qbx = "qbx",
@@ -139,7 +139,7 @@ enums.GarageTypes = {
     custom = "custom",
 }
 
----@enum REC_Library.Shared.Enums.NameTag
+---@enum RecLib.Shared.Enums.NameTag
 enums.NameTagTypes = {
     rec = "rec",
     custom = "custom",
@@ -147,33 +147,33 @@ enums.NameTagTypes = {
 
 enums.TargetType = {}
 
----@enum REC_Library.Shared.Enums.TargetType.QB
+---@enum RecLib.Shared.Enums.TargetType.QB
 enums.TargetType.QB = {
     Client = "client",
     Server = "server",
 }
 
----@enum REC_Library.Shared.Enums.EntityType
+---@enum RecLib.Shared.Enums.EntityType
 enums.EntityType = {
     object = "object",
     npc = "npc",
     vehicle = "vehicle",
 }
 
----@enum REC_Library.Shared.Enums.PedType
+---@enum RecLib.Shared.Enums.PedType
 enums.PedType = {
     Normal = "normal",
     Guard = "guard",
     Police = "police",
 }
 
----@enum REC_Library.Shared.Enums.EntitySyncType
+---@enum RecLib.Shared.Enums.EntitySyncType
 enums.EntitySyncType = {
     client = "client",
     server = "server",
 }
 
----@enum REC_Library.Shared.Enums.AnimationSceneTypes
+---@enum RecLib.Shared.Enums.AnimationSceneTypes
 enums.AnimationSceneTypes = {
     simple = "simple",
     enter = "enter",
@@ -181,25 +181,25 @@ enums.AnimationSceneTypes = {
     exit = "exit",
 }
 
----@enum REC_Library.Shared.Enums.ZoneEventType
+---@enum RecLib.Shared.Enums.ZoneEventType
 enums.ZoneEventType = {
     enter = "enter",
     exit = "exit",
 }
 
----@enum REC_Library.Shared.Enums.ZoneHistoryEventType
+---@enum RecLib.Shared.Enums.ZoneHistoryEventType
 enums.ZoneHistoryEventType = {
     enter = "enter",
     exit = "exit",
 }
 
----@enum REC_Library.Shared.Enums.CameraType
+---@enum RecLib.Shared.Enums.CameraType
 enums.cameraType = {
     static = "static",
     dynamic = "dynamic",
 }
 
----@enum REC_Library.Shared.Enums.CameraName
+---@enum RecLib.Shared.Enums.CameraName
 enums.cameraName = {
     DEFAULT_SCRIPTED_CAMERA = "DEFAULT_SCRIPTED_CAMERA",
     DEFAULT_ANIMATED_CAMERA = "DEFAULT_ANIMATED_CAMERA",
@@ -211,7 +211,7 @@ enums.cameraName = {
     SMOOTHED_SPLINE_CAMERA = "SMOOTHED_SPLINE_CAMERA",
 }
 
----@enum REC_Library.Shared.Enums.CameraShake
+---@enum RecLib.Shared.Enums.CameraShake
 enums.cameraShake = {
     ASSAULT_RIFLE_RECOIL_SHAKE = "ASSAULT_RIFLE_RECOIL_SHAKE",
     BOAT_WATER_ENTRY_SHAKE = "BOAT_WATER_ENTRY_SHAKE",
@@ -303,11 +303,11 @@ enums.cameraShake = {
 
 return enums
 
----@alias REC_Library.Shared.3DCoords { x: number, y: number, z: number }
+---@alias RecLib.Shared.3DCoords { x: number, y: number, z: number }
 
----@alias REC_Library.Shared.RGBA { r: number, g: number, b: number, a: number }
+---@alias RecLib.Shared.RGBA { r: number, g: number, b: number, a: number }
 
----@class REC_Library.Shared.Zone.Self
+---@class RecLib.Shared.Zone.Self
 ---@field coords vector3
 ---@field onExit fun()
 ---@field insideZone boolean
@@ -315,7 +315,7 @@ return enums
 ---@field distance number
 ---@field width number
 ---@field radius number
----@field debugColour REC_Library.Shared.RGBA
+---@field debugColour RecLib.Shared.RGBA
 ---@field __type string
 ---@field setDebug fun()
 ---@field length number
@@ -323,5 +323,5 @@ return enums
 ---@field id number
 ---@field inside fun()
 ---@field debug fun()
----@field contains fun(self: REC_Library.Shared.Zone.Self, coords: vector3): boolean
+---@field contains fun(self: RecLib.Shared.Zone.Self, coords: vector3): boolean
 ---@field remove fun()

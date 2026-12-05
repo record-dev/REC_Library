@@ -2,24 +2,24 @@
 ---     Shared defaults for the characters a REC_* resource leaves out of its figures
 ---     https://docs.re-cord.dev/en/resources/rec_library/staff-config
 ---]]
----@class REC_Library.Server.Class.Staff.StaffConfig
+---@class RecLib.Server.Class.Staff.StaffConfig
 local staffConfig = {}
 
----@type REC_Library.Server.Class.Staff.Staff
-local Staff = require "@REC_Library.server.class.staff.sv_staff"
+---@type RecLib.Server.Class.Staff.Staff
+local Staff = require "@rec_lib.server.class.staff.sv_staff"
 
 ---[[
 ---     Every default below lives in server/sv_config.lua, so one edit there moves
 ---     every REC_* resource that counts anything
 ---]]
----@type REC_Library.Server.Config
-local svCfg = require "@REC_Library.server.sv_config"
+---@type RecLib.Server.Config
+local svCfg = require "@rec_lib.server.sv_config"
 local defaults = svCfg.staffDefaults
 
 ---[[
 ---     Read a convar, preferring the one named after this resource
 ---     set REC:staffCitizenIds "..." for every resource,
----     set REC_Economy:staffCitizenIds "..." for one
+---     set rec_economy:staffCitizenIds "..." for one
 ---]]
 ---@param name string
 ---@return string
@@ -95,8 +95,8 @@ end
 ---     staffDefaults.citizenIds plus the convar. Pass useSharedList false
 ---     when a resource really has to stand alone.
 ---]]
----@param overrides? REC_Library.Server.Class.Staff.StaffConfig.Overrides
----@return REC_Library.Server.Class.Staff.Staff
+---@param overrides? RecLib.Server.Class.Staff.StaffConfig.Overrides
+---@return RecLib.Server.Class.Staff.Staff
 function staffConfig:build(overrides)
 
     overrides = overrides or {}
@@ -131,7 +131,7 @@ function staffConfig:build(overrides)
         aceGroups[index] = group
     end
 
-    ---@type REC_Library.Server.Class.Staff.StaffConfig.Result
+    ---@type RecLib.Server.Class.Staff.StaffConfig.Result
     local staff = {
         citizenIds = citizenIds,
         list = list,
@@ -147,13 +147,13 @@ return staffConfig
 ---[[
 ---     Every default a resource may replace, what is left out keeps the shared one
 ---]]
----@class REC_Library.Server.Class.Staff.StaffConfig.Overrides
+---@class RecLib.Server.Class.Staff.StaffConfig.Overrides
 ---@field citizenIds? string[] added on top of the shared list rather than replacing it, so an empty one changes nothing
 ---@field aceGroups? string[] replaces the default, because widening a permission boundary must be deliberate. An empty one is taken at its word and leaves hasSource() answering false for everyone
 ---@field enabled? boolean false counts staff like anyone else, so every figure covers the whole roster
 ---@field useSharedList? boolean false leaves the shared list out, only citizenIds counts then
 
----@class REC_Library.Server.Class.Staff.StaffConfig.Result
+---@class RecLib.Server.Class.Staff.StaffConfig.Result
 ---@field citizenIds table<string, true> lookup table, the DB walks index this directly
 ---@field list string[] the same ids in order, for a NOT IN (?) parameter
 ---@field aceGroups string[]

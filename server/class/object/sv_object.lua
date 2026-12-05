@@ -1,14 +1,14 @@
 
----@type REC_Library.Server.Utils
-local utils = require "@REC_Library.server.sv_utils"
+---@type RecLib.Server.Utils
+local utils = require "@rec_lib.server.sv_utils"
 
----@class REC_Library.Server.Class.Object.Object
----@field info REC_Library.Shared.Class.Object.ObjectConfigBuilder
+---@class RecLib.Server.Class.Object.Object
+---@field info RecLib.Shared.Class.Object.ObjectConfigBuilder
 local Object = {}
 Object.__index = Object
 
 ---instantiation
----@param config REC_Library.Shared.Class.Object.ObjectConfigBuilder
+---@param config RecLib.Shared.Class.Object.ObjectConfigBuilder
 ---@return self
 function Object:new(config)
     local instance = setmetatable({}, self)

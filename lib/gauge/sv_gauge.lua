@@ -1,24 +1,24 @@
 
 ---[[
 ---     gauge (server)
----     Shows and drives a gauge on one client through the REC_Library NUI.
+---     Shows and drives a gauge on one client through the rec_lib NUI.
 ---]]
 
 ---@param playerId integer
----@param data REC_Library.Lib.Gauge.Data
+---@param data RecLib.Lib.Gauge.Data
 function lib.showGauge(playerId, data)
-    TriggerClientEvent("REC_Library:showGauge", playerId, data)
+    TriggerClientEvent("rec_lib:showGauge", playerId, data)
 end
 
 ---@param playerId integer
 ---@param id string
----@param patch REC_Library.Lib.Gauge.Patch | number
+---@param patch RecLib.Lib.Gauge.Patch | number
 function lib.updateGauge(playerId, id, patch)
-    TriggerClientEvent("REC_Library:updateGauge", playerId, id, patch)
+    TriggerClientEvent("rec_lib:updateGauge", playerId, id, patch)
 end
 
 ---@param playerId integer
 ---@param id? string
 function lib.hideGauge(playerId, id)
-    TriggerClientEvent("REC_Library:hideGauge", playerId, id)
+    TriggerClientEvent("rec_lib:hideGauge", playerId, id)
 end

@@ -1,17 +1,17 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@type REC_Library.Client.Functions
-local clientFunctions = require "@REC_Library.client.cl_functions"
+---@type RecLib.Client.Functions
+local clientFunctions = require "@rec_lib.client.cl_functions"
 
----@class REC_Library.Client.Class.Object.Object
----@field info REC_Library.Shared.Class.Object.ObjectConfigBuilder
+---@class RecLib.Client.Class.Object.Object
+---@field info RecLib.Shared.Class.Object.ObjectConfigBuilder
 local Object = {}
 Object.__index = Object
 
 ---Instanasization
----@param config REC_Library.Shared.Class.Object.ObjectConfigBuilder
+---@param config RecLib.Shared.Class.Object.ObjectConfigBuilder
 ---@return self
 function Object:new(config)
     local instance = setmetatable({}, self)
@@ -76,7 +76,7 @@ function Object:newByFind(targetModel, targetCoords, targetRadius, isMission)
 
     local heading = GetEntityHeading(closestEntity)
 
-    ---@type REC_Library.Shared.Class.Object.ObjectConfigBuilder
+    ---@type RecLib.Shared.Class.Object.ObjectConfigBuilder
     local config = {
         handle = closestEntity,
         netId = (function ()
@@ -284,7 +284,7 @@ function Object:respawn()
 end
 
 ---Object replacement
----@param config REC_Library.Shared.Class.Object.ObjectConfigBuilder
+---@param config RecLib.Shared.Class.Object.ObjectConfigBuilder
 ---@return self|nil
 function Object:replace(config)
     local info = self.info
@@ -343,7 +343,7 @@ function Object:replace(config)
 end
 
 ---Grant interaction
----@param options? REC_Library.Client.Class.Target.OX.OXTargetConfigBuilder|REC_Library.Client.Class.Target.QB.QBTargetConfigBuilder If you want to overwrite existing targetOptions
+---@param options? RecLib.Client.Class.Target.OX.OXTargetConfigBuilder|RecLib.Client.Class.Target.QB.QBTargetConfigBuilder If you want to overwrite existing targetOptions
 ---@return boolean
 function Object:addTarget(options)
     local info = self.info

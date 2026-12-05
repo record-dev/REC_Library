@@ -1,15 +1,15 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@type REC_Library.Client.Class.Object.Object
-local Object = require "@REC_Library.client.class.object.cl_object"
+---@type RecLib.Client.Class.Object.Object
+local Object = require "@rec_lib.client.class.object.cl_object"
 
----@type REC_Library.Shared.Class.Object.DoorConfigBuilder
-local DoorConfigBuilder = require "@REC_Library.shared.class.object.sh_doorConfigBuilder"
+---@type RecLib.Shared.Class.Object.DoorConfigBuilder
+local DoorConfigBuilder = require "@rec_lib.shared.class.object.sh_doorConfigBuilder"
 
----@class REC_Library.Client.Class.Object.Door
----@field info REC_Library.Shared.Class.Object.DoorConfigBuilder
+---@class RecLib.Client.Class.Object.Door
+---@field info RecLib.Shared.Class.Object.DoorConfigBuilder
 local Door = {}
 setmetatable(Door, { __index = Object })
 Door.__index = Door
@@ -35,7 +35,7 @@ function Door:find(model, coords)
 
     local heading = GetEntityHeading(doorHandle)
 
-    ---@type REC_Library.Shared.Class.Object.DoorConfigBuilder
+    ---@type RecLib.Shared.Class.Object.DoorConfigBuilder
     local config = {
         handle = doorHandle,
         netId = 0,
@@ -51,7 +51,7 @@ function Door:find(model, coords)
     }
 
     local instance = Object:new(config)
-    ---@cast instance REC_Library.Client.Class.Object.Door
+    ---@cast instance RecLib.Client.Class.Object.Door
 
     setmetatable(instance, self)
     instance.info = config

@@ -1,13 +1,13 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@class REC_Library.Client.Class.Effect.Sound
----@field info REC_Library.Shared.Class.Effect.SoundConfig
+---@class RecLib.Client.Class.Effect.Sound
+---@field info RecLib.Shared.Class.Effect.SoundConfig
 local Sound = {}
 Sound.__index = Sound
 
----@param config REC_Library.Shared.Class.Effect.SoundConfig
+---@param config RecLib.Shared.Class.Effect.SoundConfig
 ---@return self
 function Sound:new(config)
     local instance = setmetatable({}, self)

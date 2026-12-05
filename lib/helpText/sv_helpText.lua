@@ -1,17 +1,17 @@
 
 ---[[
 ---     helpText (server)
----     Shows a help text on one client through the REC_Library NUI.
+---     Shows a help text on one client through the rec_lib NUI.
 ---]]
 
 ---@param playerId integer
----@param data REC_Library.Lib.HelpText.Data
+---@param data RecLib.Lib.HelpText.Data
 function lib.showHelpText(playerId, data)
-    TriggerClientEvent("REC_Library:showHelpText", playerId, data)
+    TriggerClientEvent("rec_lib:showHelpText", playerId, data)
 end
 
 ---@param playerId integer
 ---@param id? string
 function lib.hideHelpText(playerId, id)
-    TriggerClientEvent("REC_Library:hideHelpText", playerId, id)
+    TriggerClientEvent("rec_lib:hideHelpText", playerId, id)
 end

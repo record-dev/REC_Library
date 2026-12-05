@@ -1,22 +1,22 @@
 
----@type REC_Library.Client.Utils
-local utils = require "@REC_Library.client.cl_utils"
+---@type RecLib.Client.Utils
+local utils = require "@rec_lib.client.cl_utils"
 
----@type REC_Library.Shared.Validator
-local validator = require "@REC_Library.shared.sh_validator"
+---@type RecLib.Shared.Validator
+local validator = require "@rec_lib.shared.sh_validator"
 
----@type REC_Library.Shared.Enums
-local enums = require "@REC_Library.shared.sh_enums"
+---@type RecLib.Shared.Enums
+local enums = require "@rec_lib.shared.sh_enums"
 
 local zoneType = enums.ZoneType
 
----@class REC_Library.Client.Class.Zone.Zone
----@field info REC_Library.Shared.Class.Zone.ZoneConfigBuilder
+---@class RecLib.Client.Class.Zone.Zone
+---@field info RecLib.Shared.Class.Zone.ZoneConfigBuilder
 local Zone = {}
 Zone.__index = Zone
 
 ---instantiation
----@param config REC_Library.Shared.Class.Zone.ZoneConfigBuilder
+---@param config RecLib.Shared.Class.Zone.ZoneConfigBuilder
 ---@return self
 function Zone:new(config)
     assert(config ~= nil and type(config) == "table")

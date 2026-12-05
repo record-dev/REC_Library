@@ -1,18 +1,18 @@
 
----@type REC_Library.Server.Utils
-local utils = require "@REC_Library.server.sv_utils"
+---@type RecLib.Server.Utils
+local utils = require "@rec_lib.server.sv_utils"
 
 ---[[
 --- Class responsible for playing in sequence
 ---]]
 
----@class REC_Library.Server.Class.Manager.SequenceManager
----@field info REC_Library.Server.Class.Manager.SequenceManagerConfigBuilder
+---@class RecLib.Server.Class.Manager.SequenceManager
+---@field info RecLib.Server.Class.Manager.SequenceManagerConfigBuilder
 local SequenceManager = {}
 SequenceManager.__index = SequenceManager
 
 ---instantiation
----@param config REC_Library.Server.Class.Manager.SequenceManagerConfigBuilder
+---@param config RecLib.Server.Class.Manager.SequenceManagerConfigBuilder
 ---@return self
 function SequenceManager:new(config)
     local instance = setmetatable({}, self)

@@ -1,5 +1,5 @@
 
----@class REC_Library.Shared.Class.Object.ObjectConfig
+---@class RecLib.Shared.Class.Object.ObjectConfig
 ---@field uid? string
 ---@field handle number
 ---@field netId integer
@@ -15,7 +15,7 @@
 ---@field alpha? number
 ---@field lod? number
 ---@field textureVariation? number
----@field targetOptions? REC_Library.Client.Class.Target.OX.OXTargetConfigBuilder|REC_Library.Client.Class.Target.QB.QBTargetConfigBuilder
+---@field targetOptions? RecLib.Client.Class.Target.OX.OXTargetConfigBuilder|RecLib.Client.Class.Target.QB.QBTargetConfigBuilder
 ---@field spawnedCoords vector3
 ---@field spawnedHeading number
 ---@field spawnedRotation vector3
@@ -28,7 +28,7 @@
 ---@field isDoorFlag boolean
 ---@field isResolving boolean
 
----@class REC_Library.Shared.Class.Object.ObjectConfigBuilder: REC_Library.Shared.Class.Object.ObjectConfig
+---@class RecLib.Shared.Class.Object.ObjectConfigBuilder: RecLib.Shared.Class.Object.ObjectConfig
 local ObjectConfigBuilder = {}
 ObjectConfigBuilder.__index = ObjectConfigBuilder
 
@@ -129,7 +129,7 @@ function ObjectConfigBuilder:setRoomKey(roomKey)
     return self
 end
 
----@param targetOptions REC_Library.Client.Class.Target.OX.OXTargetConfigBuilder|REC_Library.Client.Class.Target.QB.QBTargetConfigBuilder|nil
+---@param targetOptions RecLib.Client.Class.Target.OX.OXTargetConfigBuilder|RecLib.Client.Class.Target.QB.QBTargetConfigBuilder|nil
 ---@return self ObjectConfigBuilder method chain
 function ObjectConfigBuilder:setTargetOptions(targetOptions)
     if targetOptions == nil then return self end

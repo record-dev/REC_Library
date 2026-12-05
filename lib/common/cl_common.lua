@@ -7,7 +7,7 @@
 ---     disableControls
 ---     lib.disableControls:Add(30, 31) once, then lib.disableControls() every frame.
 ---]]
----@class REC_Library.Lib.DisableControls
+---@class RecLib.Lib.DisableControls
 ---@overload fun()
 lib.disableControls = setmetatable({
     controls = {},
@@ -83,7 +83,7 @@ end
 ---[[
 ---     raycast
 ---]]
----@class REC_Library.Lib.Raycast
+---@class RecLib.Lib.Raycast
 lib.raycast = {}
 
 ---@param handle integer
@@ -154,7 +154,7 @@ lib.raycast.cam = lib.raycast.fromCamera
 ---[[
 ---     marker
 ---]]
----@class REC_Library.Lib.Marker.Options
+---@class RecLib.Lib.Marker.Options
 ---@field type integer | string marker id or its name ("CylinderMarker")
 ---@field coords vector3
 ---@field width? number
@@ -169,8 +169,8 @@ lib.raycast.cam = lib.raycast.fromCamera
 ---@field textureName? string
 ---@field invertAlpha? boolean
 
----@class REC_Library.Lib.Marker: REC_Library.Lib.Marker.Options
----@field draw fun(self: REC_Library.Lib.Marker)
+---@class RecLib.Lib.Marker: RecLib.Lib.Marker.Options
+---@field draw fun(self: RecLib.Lib.Marker)
 
 ---@type table<string, integer>
 local markerTypes = {
@@ -185,10 +185,10 @@ local markerTypes = {
     SawbladeSymbol = 42, Unknown43 = 43, CylinderMarker = 1,
 }
 
----@class REC_Library.Lib.MarkerModule
+---@class RecLib.Lib.MarkerModule
 lib.marker = {}
 
----@param self REC_Library.Lib.Marker
+---@param self RecLib.Lib.Marker
 local function drawMarker(self)
 
     local c = self.color
@@ -207,14 +207,14 @@ local function drawMarker(self)
     )
 end
 
----@param options REC_Library.Lib.Marker.Options
----@return REC_Library.Lib.Marker
+---@param options RecLib.Lib.Marker.Options
+---@return RecLib.Lib.Marker
 function lib.marker.new(options)
 
     assert(type(options) == "table", "options must be a table")
     assert(type(options.coords) == "vector3", "options.coords must be a vector3")
 
-    local marker = options --[[@as REC_Library.Lib.Marker]]
+    local marker = options --[[@as RecLib.Lib.Marker]]
 
     if type(options.type) == "string" then
         marker.type = markerTypes[options.type] or 1

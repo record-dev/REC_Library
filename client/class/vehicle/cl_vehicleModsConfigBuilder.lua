@@ -1,5 +1,5 @@
 
----@class REC_Library.Client.Class.Vehicle.VehicleModsConfigBuilder
+---@class RecLib.Client.Class.Vehicle.VehicleModsConfigBuilder
 local VehicleModsConfigBuilder = {}
 VehicleModsConfigBuilder.__index = VehicleModsConfigBuilder
 
