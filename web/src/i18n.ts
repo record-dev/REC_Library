@@ -12,6 +12,11 @@ export function setStrings(next: Strings | null | undefined) {
   strings = { ...strings, ...next }
 }
 
+/** the Intl locale of the loaded strings, e.g. ja-JP */
+export function currentLocale(): string {
+  return strings.LOCALE ?? 'en-US'
+}
+
 /** replace `{name}` placeholders and return the string */
 export function t(key: string, params?: Record<string, string | number>): string {
   const template = strings[key] ?? key

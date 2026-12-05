@@ -21,6 +21,23 @@ local isOpen = false
 ---@type string|nil
 local currentText = nil
 
+---@type REC_Library.Lib.TextUI.Options
+local currentOptions = {}
+
+---@param text string
+---@param options REC_Library.Lib.TextUI.Options
+local function sendTextUI(text, options)
+    nui:send("textUI", {
+        text = text,
+        position = options.position,
+        icon = options.icon,
+        iconColor = options.iconColor,
+        iconAnimation = options.iconAnimation,
+        alignIcon = options.alignIcon,
+        style = options.style,
+    })
+end
+
 ---@param text string
 ---@param options? REC_Library.Lib.TextUI.Options
 function lib.showTextUI(text, options)
@@ -33,18 +50,9 @@ function lib.showTextUI(text, options)
 
     isOpen = true
     currentText = text
+    currentOptions = options or {}
 
-    options = options or {}
-
-    nui:send("textUI", {
-        text = text,
-        position = options.position,
-        icon = options.icon,
-        iconColor = options.iconColor,
-        iconAnimation = options.iconAnimation,
-        alignIcon = options.alignIcon,
-        style = options.style,
-    })
+    sendTextUI(text, currentOptions)
 end
 
 function lib.hideTextUI()
@@ -55,6 +63,7 @@ function lib.hideTextUI()
 
     isOpen = false
     currentText = nil
+    currentOptions = {}
 
     nui:send("hideTextUI")
 end
@@ -64,6 +73,13 @@ end
 function lib.isTextUIOpen()
     return isOpen, currentText
 end
+
+-- send the box again after the page remounted
+nui:onReady(function ()
+    if isOpen == true and currentText ~= nil then
+        sendTextUI(currentText, currentOptions)
+    end
+end)
 
 exports("showTextUI", lib.showTextUI)
 exports("hideTextUI", lib.hideTextUI)

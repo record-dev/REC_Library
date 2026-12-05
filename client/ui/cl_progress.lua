@@ -223,24 +223,39 @@ local function run(data, circle)
 
     local p = promise.new()
     active = p
+    nui:setBusy("progress", true)
 
-    playAnimation(data)
-    attachProps(data)
-    watch(data)
+    -- cleanup, progress reset and busy release must run even when a step throws
+    local ok, result = pcall(function ()
+        playAnimation(data)
+        attachProps(data)
+        watch(data)
 
-    nui:send("progress", {
-        duration = data.duration,
-        label = data.label,
-        position = data.position,
-        circle = circle,
-    })
+        nui:send("progress", {
+            duration = data.duration,
+            label = data.label,
+            position = data.position,
+            circle = circle,
+        })
 
-    ---@type boolean
-    local completed = Citizen.Await(p)
+        return Citizen.Await(p)
+    end)
 
-    cleanup()
+    active = nil
+    local cleaned, cleanupError = pcall(cleanup)
+    progress = nil
+    nui:setBusy("progress", false)
 
-    return completed
+    if ok == false then
+        nui:send("progressCancel")
+        error(result, 0)
+    end
+
+    if cleaned == false then
+        error(cleanupError, 0)
+    end
+
+    return result
 end
 
 ---@param data REC_Library.Lib.Progress.Data

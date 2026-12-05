@@ -238,6 +238,8 @@ local uiExports = {
     isGaugeOpen = true,
     setClipboard = true,
     getTheme = true,
+    setTheme = true,
+    resetTheme = true,
 }
 
 ---@type table<string, boolean>

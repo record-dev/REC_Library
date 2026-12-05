@@ -540,3 +540,26 @@ lib.addCommand("rl-menuclose", {
         lib.hideMenu()
     end
 end)
+
+
+lib.addCommand("rectheme", {
+    help = "Switch the NUI theme at runtime, reset drops this resource's override (debug)",
+    params = {
+        { name = "name", help = "rec / ox / farm / reset (empty prints the current theme)", optional = true, },
+    },
+}, function (_, args)
+
+    local name = args.name
+    if name == nil then
+        local theme = lib.getTheme()
+        utils:debugPrint(("^5theme: %s (owner: %s)^0"):format(theme.name, tostring(theme.owner)))
+        return
+    end
+
+    if name == "reset" then
+        utils:debugPrint(("^5theme reset: %s^0"):format(tostring(lib.resetTheme())))
+        return
+    end
+
+    utils:debugPrint(("^5theme set %s: %s^0"):format(name, tostring(lib.setTheme(name))))
+end)

@@ -48,7 +48,8 @@ config.language = "ja"
 
 ---[[
 ---     NUI theme.
----     "rec" is the RE:CORD look, "ox" reproduces the classic ox_lib look
+---     "rec" is the RE:CORD look, "ox" reproduces the classic ox_lib look, "farm" is the ranch look
+---     Resources can switch it at runtime with lib.setTheme, this value is the fallback
 ---]]
 ---@type REC_Library.Shared.Enums.Theme
 config.theme = "rec"
@@ -63,6 +64,7 @@ config.themeOptions = {
         primaryColor = GetConvar("ox:primaryColor", "blue"),
         primaryShade = GetConvarInt("ox:primaryShade", 8),
     },
+    farm = {},
 }
 
 ---[[
@@ -475,3 +477,4 @@ return config
 
 ---@class REC_Library.Shared.Config.ThemeOptions
 ---@field ox { primaryColor: string, primaryShade: integer }
+---@field farm? table

@@ -152,6 +152,7 @@ const SAMPLES: { label: string; run: () => void }[] = [
   { label: 'locale ja', run: () => send('setLocale', { CONFIRM: '決定', CANCEL: 'キャンセル', SUBMIT: '送信' }) },
   { label: 'theme rec', run: () => send('setTheme', { name: 'rec' }) },
   { label: 'theme ox', run: () => send('setTheme', { name: 'ox', options: { primaryColor: 'blue', primaryShade: 8 } }) },
+  { label: 'theme farm', run: () => send('setTheme', { name: 'farm' }) },
   { label: 'theme ox teal', run: () => send('setTheme', { name: 'ox', options: { primaryColor: 'teal', primaryShade: 6 } }) },
 ]
 

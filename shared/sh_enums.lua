@@ -13,6 +13,7 @@ enums.Languages = {
 enums.Themes = {
     rec = "rec",
     ox = "ox",
+    farm = "farm",
 }
 
 ---@enum REC_Library.Shared.Enums.Framework

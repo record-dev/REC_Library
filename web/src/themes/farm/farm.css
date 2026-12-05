@@ -1,0 +1,1148 @@
+/* The farm skin: a ranch notice board. Dark wooden plates for the HUD, paper windows in a wooden
+   frame for the dialogs. Every class carries the farm- prefix and sits under .farm-root, which keeps it apart from rec and ox.
+   No backdrop-filter anywhere (CEF paints it black), the grain is gradients plus one SVG noise. */
+
+/* ─── Tokens ──────────────────────────────────────────────────────────────── */
+
+.farm-root {
+  --fm-wood: #6b4423;
+  --fm-wood-light: #a87543;
+  --fm-wood-shadow: #4a2f18;
+  --fm-paper: #f4e8cf;
+  --fm-paper-sunken: #e6d3ae;
+  --fm-paper-edge: #c9a571;
+  --fm-green: #3f6245;
+  --fm-ink: #34281f;
+  --fm-ink-soft: #6a5846;
+  --fm-gold: #d2a647;
+  --fm-select: #c8553d;
+  --fm-cream: #fff3d6;
+  --fm-danger: #a03426;
+  --fm-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+  /* the lit frame boards, text never sits on this one */
+  --fm-grain:
+    repeating-linear-gradient(90deg, rgb(52 40 31 / 0.1) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 17px),
+    linear-gradient(180deg, var(--fm-wood-light), var(--fm-wood));
+  /* the dark board of a HUD plate, cream text goes here */
+  --fm-board:
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.04) 0 2px, transparent 2px 19px),
+    linear-gradient(180deg, var(--fm-wood) 0%, var(--fm-wood-shadow) 75%);
+  --fm-paper-face: linear-gradient(180deg, #f9f0dc, #efe0c0);
+  --fm-stud: radial-gradient(circle at 35% 30%, #f3d98c, var(--fm-gold) 45%, #8a6a2a 70%, transparent 72%);
+  --fm-keycap: radial-gradient(circle at 35% 30%, #5a4636, var(--fm-ink));
+  --fm-shadow: rgb(52 40 31 / 0.45);
+
+  font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Yu Gothic', 'Noto Sans JP', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--fm-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.farm-root p {
+  margin: 0;
+}
+
+.farm-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* scrollbars: a wooden thumb, thin */
+.farm-root * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--fm-wood-light) transparent;
+}
+.farm-root *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.farm-root *::-webkit-scrollbar-thumb {
+  background: var(--fm-wood-light);
+  border-radius: 4px;
+}
+.farm-root *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ─── Wooden plate (HUD): dark board, lit frame, four gold studs ──────────── */
+
+.farm-textui,
+.farm-subtitle:not(.farm-subtitle--plain),
+.farm-gauge,
+.farm-progress,
+.farm-circle__label {
+  --fm-frame: 0.3rem;
+  position: relative;
+  color: var(--fm-cream);
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.5);
+  border: var(--fm-frame) solid transparent;
+  border-radius: 0.6rem;
+  background:
+    var(--fm-noise) padding-box,
+    var(--fm-board) padding-box,
+    var(--fm-grain) border-box;
+  box-shadow:
+    0 0 0 2px var(--fm-ink),
+    inset 0 0 0 2px rgb(0 0 0 / 0.35),
+    0 0.25rem 0 var(--fm-shadow);
+}
+
+.farm-textui::before,
+.farm-subtitle:not(.farm-subtitle--plain)::before,
+.farm-gauge::before,
+.farm-progress::before,
+.farm-circle__label::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--fm-frame) + 0.05rem);
+  z-index: 1;
+  pointer-events: none;
+  background:
+    var(--fm-stud) top left / 0.32rem 0.32rem no-repeat,
+    var(--fm-stud) top right / 0.32rem 0.32rem no-repeat,
+    var(--fm-stud) bottom left / 0.32rem 0.32rem no-repeat,
+    var(--fm-stud) bottom right / 0.32rem 0.32rem no-repeat;
+}
+
+/* the groove cut into a plate: wood-shadow with an inner shadow, gold or data.color inside */
+.farm-gauge__track,
+.farm-progress__track {
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--fm-wood-shadow);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6), inset 0 2px 4px rgb(0 0 0 / 0.7);
+}
+
+/* ─── textUI ──────────────────────────────────────────────────────────────── */
+
+.farm-textui-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  pointer-events: none;
+}
+.farm-textui {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 40vw;
+  margin: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  font-size: 16px;
+}
+.farm-textui--icon-top {
+  align-items: flex-start;
+}
+.farm-textui__icon {
+  font-size: 1.33em;
+  line-height: 1;
+}
+.farm-textui__text {
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+/* ─── help text / keycaps ─────────────────────────────────────────────────── */
+
+.farm-helptext-wrap {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+}
+.farm-helptext-wrap .farm-textui {
+  margin: 0;
+}
+
+/* a dark round tag with a #000 ring and a highlight on its upper edge */
+.farm-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  height: 1.6em;
+  margin: 0 0.15em;
+  padding: 0 0.4em;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.85em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--fm-paper);
+  text-shadow: none;
+  vertical-align: middle;
+  background: var(--fm-keycap);
+  box-shadow: 0 0 0 1.5px #000, inset 0 1px 0 rgb(255 255 255 / 0.3), 0 2px 0 rgb(0 0 0 / 0.4);
+}
+
+/* ─── subtitle ────────────────────────────────────────────────────────────── */
+
+.farm-subtitle-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.farm-subtitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0.5rem 1.4rem;
+  text-align: center;
+}
+/* no background: bare cream text, outlined so it reads on any scene */
+.farm-subtitle--plain {
+  color: var(--fm-cream);
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 0 3px rgb(0 0 0 / 0.8);
+}
+.farm-subtitle__name {
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.farm-subtitle__text {
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+/* ─── gauge ───────────────────────────────────────────────────────────────── */
+
+.farm-gauge-wrap {
+  position: fixed;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+.farm-gauge {
+  padding: 0.5rem 0.75rem;
+}
+.farm-gauge--ring {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.farm-gauge__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  line-height: 1;
+}
+.farm-gauge__icon {
+  font-size: 1.1em;
+}
+.farm-gauge__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.farm-gauge__value {
+  flex-shrink: 0;
+  font-size: 0.9em;
+  color: var(--fm-cream);
+}
+.farm-gauge__track {
+  height: 0.6rem;
+}
+.farm-gauge__bar {
+  height: 100%;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+  transition: width 150ms linear, background-color 200ms ease;
+}
+.farm-gauge__ring {
+  position: relative;
+  flex-shrink: 0;
+}
+.farm-gauge__ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.farm-gauge__ring-track {
+  fill: none;
+  stroke: rgb(0 0 0 / 0.45);
+  stroke-width: 5;
+}
+.farm-gauge__ring-bar {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 150ms linear, stroke 200ms ease;
+}
+.farm-gauge__ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.farm-gauge__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+/* ─── progress bar / circle ───────────────────────────────────────────────── */
+
+.farm-progress-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.farm-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 350px;
+  max-width: 90vw;
+  padding: 0.55rem 0.8rem 0.7rem;
+}
+.farm-progress__label {
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.farm-progress__track {
+  height: 0.9rem;
+}
+.farm-progress__bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e6c36e, var(--fm-gold) 55%, #b88a2e);
+  animation: rec-progress-fill linear forwards;
+}
+
+.farm-circle-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+.farm-circle-wrap--bottom {
+  align-items: flex-end;
+  padding-bottom: 8vh;
+}
+.farm-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.farm-circle--middle {
+  margin-top: 25px;
+}
+/* a round wooden disc, the gold ring runs on a dark track */
+.farm-circle__ring {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--fm-cream);
+  background: var(--fm-noise), radial-gradient(circle at 50% 35%, var(--fm-wood), var(--fm-wood-shadow));
+  box-shadow: 0 0 0 2px var(--fm-ink), inset 0 0 0 2px rgb(0 0 0 / 0.35), 0 0.25rem 0 var(--fm-shadow);
+}
+.farm-circle__ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.farm-circle__track {
+  fill: none;
+  stroke: rgb(0 0 0 / 0.5);
+  stroke-width: 7;
+}
+.farm-circle__bar {
+  fill: none;
+  stroke: var(--fm-gold);
+  stroke-width: 7;
+  stroke-dasharray: 245.04;
+  stroke-dashoffset: 245.04;
+  animation: farm-circle-fill linear forwards;
+}
+@keyframes farm-circle-fill {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.farm-circle__value {
+  position: relative;
+  text-align: center;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.5);
+}
+.farm-circle__label {
+  padding: 0.3rem 0.9rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* small progress bar inside context rows and the metadata card */
+.farm-bar {
+  width: 100%;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--fm-wood-shadow);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5), inset 0 1px 3px rgb(0 0 0 / 0.7);
+}
+.farm-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--fm-gold);
+}
+
+/* ─── Paper window: wooden frame (border-box) + paper (padding-box) ───────── */
+
+.farm-modal,
+.farm-context,
+.farm-context__dropdown {
+  --fm-frame: 0.6rem;
+  position: relative;
+  color: var(--fm-ink);
+  border: var(--fm-frame) solid transparent;
+  border-radius: 0.9rem;
+  background:
+    var(--fm-noise) padding-box,
+    var(--fm-paper-face) padding-box,
+    var(--fm-grain) border-box;
+  box-shadow:
+    0 0 0 2px var(--fm-ink),
+    inset 0 0 0 2px var(--fm-wood-shadow),
+    inset 0 0 0 4px var(--fm-paper-edge),
+    0 0.35rem 0 var(--fm-shadow);
+}
+
+.farm-modal::before,
+.farm-context::before,
+.farm-context__dropdown::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--fm-frame) + 0.15rem);
+  z-index: 3;
+  pointer-events: none;
+  background:
+    var(--fm-stud) top left / 0.4rem 0.4rem no-repeat,
+    var(--fm-stud) top right / 0.4rem 0.4rem no-repeat,
+    var(--fm-stud) bottom left / 0.4rem 0.4rem no-repeat,
+    var(--fm-stud) bottom right / 0.4rem 0.4rem no-repeat;
+}
+
+/* ─── Modal ───────────────────────────────────────────────────────────────── */
+
+.farm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 5vh 16px;
+  overflow-y: auto;
+  background: rgb(0 0 0 / 0.5);
+}
+.farm-overlay--centered {
+  align-items: center;
+}
+.farm-modal {
+  display: flex;
+  flex-direction: column;
+  width: 440px;
+  max-width: 100%;
+  max-height: 90vh;
+  padding: 0.9rem 1.1rem 1rem;
+}
+.farm-modal--xs { width: 340px; }
+.farm-modal--sm { width: 400px; }
+.farm-modal--md { width: 440px; }
+.farm-modal--lg { width: 620px; }
+.farm-modal--xl { width: 780px; }
+.farm-modal__header {
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--fm-paper-edge);
+}
+.farm-modal__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  color: var(--fm-ink);
+  overflow-wrap: break-word;
+}
+.farm-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-height: 0;
+  overflow-y: auto;
+  /* room for the focus outlines the scroll box would clip */
+  padding: 4px;
+  margin: -4px;
+}
+.farm-modal__content {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--fm-ink);
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+.farm-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.2rem;
+}
+
+/* ─── Buttons ─────────────────────────────────────────────────────────────── */
+
+.farm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.4rem;
+  padding: 0 1.3rem;
+  border: 0;
+  border-radius: 0.6rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 0 0 2px var(--fm-ink), inset 0 2px 0 rgb(255 255 255 / 0.28), 0 3px 0 2px var(--fm-wood-shadow);
+  transition: transform 80ms ease, filter 120ms ease;
+}
+.farm-btn--confirm {
+  color: var(--fm-cream);
+  background: linear-gradient(180deg, #4d7655, var(--fm-green));
+}
+.farm-btn--cancel {
+  color: var(--fm-ink);
+  background: linear-gradient(180deg, #fbf3df, #ecdcb8);
+}
+.farm-btn:hover {
+  filter: brightness(1.07);
+}
+.farm-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 2px var(--fm-ink), inset 0 2px 0 rgb(255 255 255 / 0.28), 0 1px 0 2px var(--fm-wood-shadow);
+}
+.farm-btn:disabled,
+.farm-btn:disabled:hover {
+  color: var(--fm-ink-soft);
+  background: var(--fm-paper-sunken);
+  filter: none;
+  cursor: not-allowed;
+  transform: none;
+  opacity: 0.7;
+}
+.farm-root button:focus-visible,
+.farm-root .farm-input:focus,
+.farm-root .cp__hex:focus {
+  outline: 2px solid var(--fm-gold);
+  outline-offset: 2px;
+}
+
+/* ─── Fields ──────────────────────────────────────────────────────────────── */
+
+.farm-field {
+  display: flex;
+  flex-direction: column;
+}
+.farm-field__label {
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--fm-ink);
+  overflow-wrap: break-word;
+}
+.farm-field__label--row {
+  display: flex;
+  align-items: center;
+}
+.farm-field__required {
+  margin-left: 0.2rem;
+  color: var(--fm-danger);
+}
+.farm-field__description {
+  margin: -0.1rem 0 0.3rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--fm-ink-soft);
+  overflow-wrap: break-word;
+}
+.farm-field__control {
+  position: relative;
+}
+.farm-field__icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fm-ink-soft);
+  pointer-events: none;
+}
+
+/* paper-sunken face, wood-shadow 2px frame */
+.farm-input {
+  width: 100%;
+  height: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 2px solid var(--fm-wood-shadow);
+  border-radius: 0.5rem;
+  background: var(--fm-paper-sunken);
+  box-shadow: inset 0 2px 3px rgb(52 40 31 / 0.2);
+  color: var(--fm-ink);
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+  color-scheme: light;
+}
+.farm-input::placeholder {
+  color: var(--fm-ink-soft);
+}
+.farm-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.farm-input--icon {
+  padding-left: 2.5rem;
+}
+.farm-input--select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+}
+.farm-input--select:disabled {
+  cursor: not-allowed;
+}
+.farm-input--open {
+  border-color: var(--fm-ink);
+}
+.farm-input__placeholder,
+.farm-input__value {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.farm-input__placeholder {
+  color: var(--fm-ink-soft);
+}
+.farm-input__chevron {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: var(--fm-ink-soft);
+}
+.farm-input--multi {
+  height: auto;
+  min-height: 2.5rem;
+  padding: 3px 0.75rem 3px 3px;
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.farm-input--multi.farm-input--icon {
+  padding-left: 2.5rem;
+}
+.farm-input__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.farm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  height: 1.55rem;
+  padding: 0 0.3rem 0 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--fm-paper);
+  background: var(--fm-keycap);
+  box-shadow: 0 0 0 1.5px #000, inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+.farm-chip > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.farm-chip__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  font-size: 0.65rem;
+  color: var(--fm-paper);
+  cursor: pointer;
+}
+.farm-chip__remove:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+textarea.farm-input {
+  height: auto;
+  padding: 0.45rem 0.75rem;
+  line-height: 1.55;
+  resize: none;
+}
+
+.farm-dropdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 4px;
+  border: 2px solid var(--fm-wood-shadow);
+  border-radius: 0.5rem;
+  background: var(--fm-paper);
+  box-shadow: 0 0.25rem 0 var(--fm-shadow);
+}
+.farm-dropdown__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--fm-ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.farm-dropdown__item:hover {
+  background: rgb(210 166 71 / 0.32);
+}
+.farm-dropdown__item--selected,
+.farm-dropdown__item--selected:hover {
+  color: var(--fm-cream);
+  background: var(--fm-green);
+}
+.farm-dropdown__empty {
+  padding: 0.4rem 0.7rem;
+  color: var(--fm-ink-soft);
+}
+.farm-root .farm-dropdown__item:focus-visible {
+  outline-offset: -2px;
+}
+
+/* checkbox */
+.farm-checkbox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+.farm-checkbox--disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.farm-checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.farm-checkbox__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  border: 2px solid var(--fm-wood-shadow);
+  border-radius: 0.35rem;
+  background: var(--fm-paper-sunken);
+  box-shadow: inset 0 2px 3px rgb(52 40 31 / 0.2);
+  color: transparent;
+  font-size: 0.8rem;
+}
+.farm-checkbox input:checked + .farm-checkbox__box {
+  color: var(--fm-cream);
+  background: var(--fm-green);
+}
+.farm-checkbox input:focus-visible + .farm-checkbox__box {
+  outline: 2px solid var(--fm-gold);
+  outline-offset: 2px;
+}
+.farm-checkbox__label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--fm-ink);
+}
+.farm-checkbox__description {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--fm-ink-soft);
+}
+
+/* slider: the fill is a gradient stop driven by --fm-slider-fill */
+.farm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 0.6rem;
+  margin: 0.5rem 0;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--fm-gold) var(--fm-slider-fill, 0%), var(--fm-wood-shadow) var(--fm-slider-fill, 0%));
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6), inset 0 2px 3px rgb(0 0 0 / 0.5);
+  outline: none;
+  cursor: pointer;
+}
+.farm-slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.farm-slider:focus-visible {
+  outline: 2px solid var(--fm-gold);
+  outline-offset: 4px;
+}
+.farm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2px solid var(--fm-ink);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--fm-cream) 55%, var(--fm-paper-edge));
+  box-sizing: border-box;
+  cursor: grab;
+}
+.farm-slider-value {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--fm-ink-soft);
+}
+
+/* date / time: the calendar and clock glyphs follow the colour scheme, the paper is light */
+.farm-root input[type='date'],
+.farm-root input[type='time'] {
+  color-scheme: light;
+}
+
+/* ─── ColorPicker (components/ColorPicker.tsx) ────────────────────────────── */
+
+/* the picker's base rules read these nexusui variables, redefine them as paper (H S% L%) */
+.farm-root .cp {
+  --nexusui-default-200: 35 45% 62%;
+  --nexusui-content1: 41 62% 88%;
+  --nexusui-divider: 35 45% 62%;
+  --nexusui-foreground: 26 25% 16%;
+}
+.farm-root .cp__row {
+  gap: 0.5rem;
+}
+.farm-root .cp__swatch {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--fm-wood-shadow);
+  border-radius: 0.5rem;
+}
+.farm-root .cp__hex {
+  height: 2.5rem;
+  border: 2px solid var(--fm-wood-shadow);
+  border-radius: 0.5rem;
+  background: var(--fm-paper-sunken);
+  box-shadow: inset 0 2px 3px rgb(52 40 31 / 0.2);
+  color: var(--fm-ink);
+  font-family: inherit;
+}
+.farm-root .cp__panel {
+  border: 2px solid var(--fm-wood-shadow);
+  border-radius: 0.5rem;
+  background: var(--fm-paper);
+  box-shadow: 0 0.25rem 0 var(--fm-shadow);
+}
+.farm-root .cp__sv {
+  border-radius: 0.35rem;
+  box-shadow: 0 0 0 2px var(--fm-wood-shadow);
+}
+
+/* ─── Context menu ────────────────────────────────────────────────────────── */
+
+.farm-context {
+  position: fixed;
+  top: 15%;
+  right: 25%;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  max-height: 70vh;
+  padding: 0.4rem;
+}
+.farm-context__header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+  padding: 0.1rem 0.1rem 0.45rem;
+  border-bottom: 2px solid var(--fm-paper-edge);
+}
+.farm-context__hbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--fm-ink);
+  background: linear-gradient(180deg, #fbf3df, #ecdcb8);
+  box-shadow: 0 0 0 2px var(--fm-ink), inset 0 2px 0 #fff, 0 2px 0 2px var(--fm-wood-shadow);
+  cursor: pointer;
+}
+.farm-context__hbtn:hover {
+  filter: brightness(1.06);
+}
+.farm-context__hbtn:active {
+  transform: translateY(1px);
+}
+.farm-context__hbtn:disabled {
+  color: var(--fm-ink-soft);
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}
+.farm-context__title {
+  flex: 1;
+  min-width: 0;
+}
+.farm-context__title p {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--fm-ink);
+  overflow-wrap: break-word;
+}
+.farm-context__list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+.farm-context__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem 0.7rem 0.5rem 1.4rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--fm-ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.farm-context__list > .farm-context__btn:nth-child(even) {
+  background: var(--fm-paper-sunken);
+}
+.farm-context__btn:hover,
+.farm-context__btn:focus-visible,
+.farm-context__list > .farm-context__btn:nth-child(even):hover,
+.farm-context__list > .farm-context__btn:nth-child(even):focus-visible {
+  background: rgb(210 166 71 / 0.32);
+}
+.farm-root .farm-context__btn:focus-visible {
+  outline-offset: -2px;
+}
+/* the selection cursor: a red triangle that sways */
+.farm-context__btn:hover::before,
+.farm-context__btn:focus-visible::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0.4rem;
+  width: 0.6rem;
+  height: 0.75rem;
+  margin-top: -0.375rem;
+  background: var(--fm-select);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  animation: farm-cursor 0.7s ease-in-out infinite;
+}
+.farm-context__btn:active {
+  transform: translateY(1px);
+}
+.farm-context__btn--readonly,
+.farm-context__btn--readonly:active {
+  cursor: default;
+  transform: none;
+}
+.farm-context__btn--readonly:hover::before {
+  content: none;
+}
+.farm-context__btn:disabled,
+.farm-context__btn:disabled:hover {
+  color: var(--fm-ink-soft);
+  cursor: not-allowed;
+  transform: none;
+}
+.farm-context__btn:disabled:hover::before {
+  content: none;
+}
+.farm-context__btn:disabled .farm-context__icon {
+  opacity: 0.55;
+}
+.farm-context__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+}
+.farm-context__group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: nowrap;
+}
+/* iconColor lands on a dark round tag so any colour from Lua stays readable on paper */
+.farm-context__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  color: var(--fm-paper);
+  font-size: 0.95rem;
+  background: var(--fm-keycap);
+  box-shadow: 0 0 0 1.5px #000, inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+.farm-context__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.farm-context__text {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.farm-context__desc {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--fm-ink-soft);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.farm-context__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  color: var(--fm-ink-soft);
+}
+.farm-context__dropdown {
+  --fm-frame: 0.4rem;
+  position: fixed;
+  z-index: 35;
+  width: fit-content;
+  max-width: 256px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+.farm-context__dropdown::before {
+  content: none;
+}
+.farm-context__dropdown img {
+  display: block;
+  max-width: 100%;
+  margin-bottom: 4px;
+}
+.farm-context__meta {
+  display: flex;
+  flex-direction: column;
+}
+.farm-context__meta .farm-bar {
+  margin: 2px 0 4px;
+}
+
+/* ─── Narrow screens ──────────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .farm-context {
+    right: 5%;
+    width: min(340px, 90vw);
+  }
+}
+
+/* ─── Keyframes ───────────────────────────────────────────────────────────── */
+
+@keyframes farm-cursor {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(0.25rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .farm-context__btn:hover::before,
+  .farm-context__btn:focus-visible::before {
+    animation: none;
+  }
+}
